@@ -40,7 +40,17 @@
 
 ---
 
-## 4. Sprint Outcome (Filled after closing `TASK-NN.99`)
+## 4. End-to-End Acceptance Scenarios (`Doctor E2E`)
+
+> Approved at `⛔ STOP #1` (before coding in `/l1-sprint`, or when opening `TASK-NN.99` in `/l1-task`). Template: `l1dder/templates/tasks/doctor-e2e-scenarios-template.md`.
+
+| ID | Name | Action Chain (screens / seams in order) | What to Verify (concrete numbers & facts) | Covers |
+|:--:|------|-----------------------------------------|-------------------------------------------|:------:|
+| E1 | [Scenario 1] | [user action chain] | [concrete numbers and observable facts] | US-1 |
+
+---
+
+## 5. Sprint Outcome (Filled after closing `TASK-NN.99`)
 
 - **Delivered for `FEAT-NNN` (`IDEA-NNN`):** [summary]
 - **Living Docs Updated (`concept` / `rules` / `specs`):** [files]

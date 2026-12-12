@@ -34,7 +34,7 @@ const phrases = {
     routerFastRow:
       "| Быстро сделать небольшую фичу продукта, когда нет активного спринта (**вызывает строго человек, агенту по своей инициативе запрещено**): две остановки «ок», полная проверка до приёмки, все документы с пометкой `режим: /l1-fast` после кода | `/l1-fast` | `l1dder/skills/l1-fast/SKILL.md` |",
     routerPlanningSuffix: ", или отклонить текущий спринт с откатом его изменений | `/l1-planning` |",
-    routerHowToUse: "в `/l1-task`, `/l1-fast`, `/l1-hotfix` или `/l1-chore`",
+    routerHowToUse: "в `/l1-sprint`, `/l1-task`, `/l1-fast`, `/l1-hotfix` или `/l1-chore`",
     glossaryArticle: "## Быстрый режим (`/l1-fast`)",
     twoApprovalsHeading: "## Правило двух согласований",
   },
@@ -65,7 +65,7 @@ const phrases = {
     routerFastRow:
       '| Quickly build a small product feature when no sprint is active (**strictly human-invoked, forbidden for the agent on its own**): two "ok" stops, full verification before acceptance, every document marked `mode: /l1-fast` after the code | `/l1-fast` | `l1dder/skills/l1-fast/SKILL.md` |',
     routerPlanningSuffix: ", or reject the current sprint and roll back its changes | `/l1-planning` |",
-    routerHowToUse: "in `/l1-task`, `/l1-fast`, `/l1-hotfix` or `/l1-chore`",
+    routerHowToUse: "in `/l1-sprint`, `/l1-task`, `/l1-fast`, `/l1-hotfix` or `/l1-chore`",
     glossaryArticle: "## Fast Mode (`/l1-fast`)",
     twoApprovalsHeading: "## Task (`TASK-NN.MM` ↔ `FEAT-NNN.MM`) & Two-Approval Rule",
   },

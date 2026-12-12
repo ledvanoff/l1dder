@@ -34,7 +34,7 @@ If you want manual step-by-step control over every single task (with two stops p
 
 1. Check whether `docs/sprints/SPRINT-NN-<slug>/README.md` already has an approved End-to-End E2E scenarios section:
    - **If no scenarios exist yet:** design **3–5 maximally autonomous end-to-end E2E scenarios** using `l1dder/templates/tasks/doctor-e2e-scenarios-template.md` (multi-screen / multi-seam user journeys with concrete numbers and facts, test data prefixed with `E2E-`).
-   - **If resuming an interrupted `/l1-sprint` with scenarios already saved in `README.md`:** show a brief resume summary (which tasks are closed, which task is next, and the approved scenarios).
+   - **Resuming after an interruption (if scenarios are already saved in `README.md` and at least one task is `✅ realized` or `🚧 in-progress`):** inspect `git status` and `git log -n 10 --oneline`, **do not ask for a second `⛔ STOP #1`** — state briefly which task you are resuming and what is in `git status`, and go straight to Step 3.
 2. Show the `SPRINT-NN` kickoff summary in chat: the list of tasks to execute autonomously (`TASK-NN.01..K` + `TASK-NN.99`) and the end-to-end E2E scenarios table.
 3. ⛔ **STOP #1:** Ask: *"Approve these end-to-end E2E scenarios and start autonomous execution of `SPRINT-NN` (ok / edits)?"* — and wait for the answer. Do not change project files before `"ok"`.
 4. Right after `"ok"`, save the approved E2E scenarios table into `docs/sprints/SPRINT-NN-<slug>/README.md`, add ``| **Mode** | `/l1-sprint` |`` to the sprint passport, and mark `SPRINT-NN` and `FEAT-NNN` as `🚧 in-progress` (`SPRINT README.md`, `docs/backlog.md`, `docs/roadmap.md`, `docs/specs/FEAT-NNN-<slug>/requirements.md`).
@@ -45,7 +45,9 @@ If you want manual step-by-step control over every single task (with two stops p
 
 Walk through every regular sprint task in order, **without stopping between tasks**:
 
-1. **Resumability:** if a task already has status `✅ realized` — skip it and move to the next one.
+1. **Resumability after an interruption:**
+   - if a task already has status `✅ realized` — skip it and move to the next one;
+   - if a task was interrupted in status `🚧 in-progress` — read its existing `plan.md`, check `git status` and `git diff`, and **finish the remaining work** (without rewriting completed code from scratch), then run `make ci`, write `summary.md`, sync trackers, and commit.
 2. For each pending task `TASK-NN.MM`, run the full engineering loop with no shortcuts:
    - **Full `plan.md`:** create `docs/sprints/SPRINT-NN-<slug>/tasks/TASK-NN.MM-<slug>/plan.md` from `l1dder/templates/tasks/plan-template.md` with all 5 passport IDs, ``| **Mode** | `/l1-sprint` |``, the `ponytail` filter, and `Pre-agreed Test Seams`.
    - **Mark in-progress:** set `TASK-NN.MM` to `🚧 in-progress` in `SPRINT README.md` and `docs/backlog.md`.

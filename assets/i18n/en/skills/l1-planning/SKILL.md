@@ -50,7 +50,7 @@ Show the recommended queue order in chat (with brief reasoning on priorities and
 ### Proposed Roadmap Update (`docs/roadmap.md`)
 
 #### 1. Active Pointer
-- **Current sprint for delivery (`/l1-task`):** `SPRINT-01` (`FEAT-001` ← `IDEA-001`)
+- **Current sprint for delivery (`/l1-sprint` by default or `/l1-task` manual mode):** `SPRINT-01` (`FEAT-001` ← `IDEA-001`)
 - **Next idea for spec grooming (`/l1-feature`):** `IDEA-002`
 
 #### 2. Delivery Queue
@@ -101,7 +101,7 @@ Check all 5 items:
 
 After checking, reply to the user:
 - *"Roadmap (`docs/roadmap.md`) updated. Active sprint: `SPRINT-NN` (feature `FEAT-NNN` ← idea `IDEA-NNN`)."*
-- *"Next step: run `/l1-task` to start the first task `TASK-NN.01`."*
+- *"Next step — choose one of two paths: `/l1-sprint` (default path: autonomous run through `TASK-NN.99` stopping at final UAT and automated E2E review) or `/l1-task` (manual mode: step by step from `TASK-NN.01` with stops on every task)."*
 
 ---
 

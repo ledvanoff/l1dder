@@ -91,6 +91,8 @@ describe.each(["ru", "en"] as const)("/l1-sprint skill (%s)", (language) => {
     expect(step3).toContain("make ci");
     expect(step3).toContain("ponytail-review");
     expect(step3).toContain("git commit");
+    expect(step3).toContain("git status");
+    expect(step3).toContain("git diff");
     expect(step3).toMatch(p.resume);
     expect(step3).toMatch(p.unplannedStop);
   });
@@ -126,5 +128,29 @@ describe("RU/EN structural parity for /l1-sprint skill", () => {
     const levels = (s: string) => [...s.matchAll(/^(#+) /gm)].map((m) => m[1]?.length);
     expect(levels(en)).toEqual(levels(ru));
     expect(en.match(/^## STEP \d+:/gm)?.length).toBe(ru.match(/^## ШАГ \d+:/gm)?.length);
+  });
+});
+
+describe.each(["ru", "en"] as const)("/l1-sprint in rules, glossary, l1-planning, and sprint template (%s)", (language) => {
+  const p = phrases[language];
+
+  it.each([
+    "rules/00-methodology.mdc",
+    "rules/20-workflow.mdc",
+    "rules/40-skills-router.mdc",
+    "GLOSSARY.md",
+    "skills/l1-planning/SKILL.md",
+  ])("names /l1-sprint as the default path alongside /l1-task in %s", (path) => {
+    const text = readAsset(language, path);
+    expect(text).toContain("/l1-sprint");
+    expect(text).toContain("/l1-task");
+    expect(text).toMatch(p.defaultPath);
+  });
+
+  it("adds an End-to-End E2E acceptance scenarios section to sprint-template.md", () => {
+    const template = readAsset(language, "templates/sprints/sprint-template.md");
+    expect(template).toContain("doctor-e2e-scenarios-template.md");
+    expect(template).toContain("Doctor E2E");
+    expect(template).toContain("| E1 |");
   });
 });

@@ -59,12 +59,15 @@ Operational tracker containing:
 
 ---
 
-## Sprint (`SPRINT-NN`) & `Doctor Checklist` (`TASK-NN.99`)
+## Sprint (`SPRINT-NN`), Autonomous Sprint (`/l1-sprint`) & `Doctor Checklist` (`TASK-NN.99`)
 
 An iterative delivery unit stored in `docs/sprints/SPRINT-NN-<slug>/README.md`.
+- **Autonomous sprint execution (`/l1-sprint`)** — the recommended default path after `/l1-planning`: the human approves end-to-end E2E scenarios at `⛔ STOP #1`, the agent autonomously completes every `TASK-NN.01..K` (with full `plan.md`, `summary.md`, `tdd`, `ponytail`, `make ci`, and per-task commits) and Blocks 1–3 of `TASK-NN.99` until a green E2E re-run, stopping at final Human UAT (`⛔ STOP #2`). For manual step-by-step control over every task, use `/l1-task`.
+- **End-to-end E2E scenario (`Doctor E2E`)** — a multi-screen or multi-seam user journey verifying concrete numbers and facts (`l1dder/templates/tasks/doctor-e2e-scenarios-template.md`), executed by the agent before Human UAT.
+
 Every sprint **must** end with task **`TASK-NN.99: Sprint Hygiene & Doctor Checklist`** (`tasks/TASK-NN.99-doctor/`) covering 4 blocks:
 1. **Code & Repo Doctor** (`make ci` + 2-axis `code-review` + `ponytail-audit` + `ponytail-debt`).
-2. **Agent E2E Verification** (`make test-e2e` + live verification).
+2. **Agent E2E Verification** (`make test-e2e` + live end-to-end verification until green re-run).
 3. **Living Docs Sync & Retro** (updating `docs/concept/*`, `docs/specs/*`, `l1dder/rules/*.mdc`).
 4. **Human UAT** (manual acceptance testing by the human before cascading closure).
 

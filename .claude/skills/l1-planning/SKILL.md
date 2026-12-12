@@ -50,7 +50,7 @@ description: Updates the L1DDER Roadmap (docs/roadmap.md — Single Source of Tr
 ### Проект обновления Роадмапа (`docs/roadmap.md`)
 
 #### 1. Текущий фокус (`Active Pointer`)
-- **Текущий спринт на реализацию (`/l1-task`):** `SPRINT-01` (`FEAT-001` ← `IDEA-001`)
+- **Текущий спринт на реализацию (`/l1-sprint` по умолчанию или `/l1-task` на ручнике):** `SPRINT-01` (`FEAT-001` ← `IDEA-001`)
 - **Следующая идея на проработку спеки (`/l1-feature`):** `IDEA-002`
 
 #### 2. Очередь реализации (`Delivery Queue`)
@@ -101,7 +101,7 @@ description: Updates the L1DDER Roadmap (docs/roadmap.md — Single Source of Tr
 
 После проверки сообщи пользователю:
 - *«Роадмап (`docs/roadmap.md`) обновлён. Активный спринт: `SPRINT-NN` (фича `FEAT-NNN` ← идея `IDEA-NNN`).»*
-- *«Следующий шаг: вызови `/l1-task`, чтобы взять в работу первую задачу `TASK-NN.01`.»*
+- *«Следующий шаг — выбери один из двух путей: `/l1-sprint` (по умолчанию: автономный прогон до финальной приёмки на `TASK-NN.99` с оценкой авто-E2E) или `/l1-task` (на ручнике: пошагово с `TASK-NN.01` и стопами на каждой задаче).»*
 
 ---
 
