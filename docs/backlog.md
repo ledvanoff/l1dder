@@ -3,7 +3,7 @@
 > **Методология:** L1DDER (100% Dogfooding)
 > **Скиллы управления:** пополняется через `/l1-feature`, привязывается к спринтам через `/l1-planning`, статусы задач обновляются через `/l1-task` и `/l1-hotfix`.
 > **Источник истины по очерёдности:** [`docs/roadmap.md`](./roadmap.md)
-> **Последнее обновление:** 2026-11-08
+> **Последнее обновление:** 2026-12-12
 
 ---
 
@@ -17,6 +17,7 @@
 | [`FEAT-004`](#feat-004) | Пошаговый онбординг и свежие встроенные скиллы | [`IDEA-006`](./ideas.md#idea-006) | P1 | ✅ реализована | [`FEAT-004`](./specs/FEAT-004-step-by-step-onboarding/) | [`SPRINT-03`](./sprints/SPRINT-03-step-by-step-onboarding/README.md) |
 | [`FEAT-005`](#feat-005) | Команда `/l1-chore` для служебных правок вне роадмапа | [`IDEA-004`](./ideas.md#idea-004) | P2 | ✅ реализована | [`FEAT-005`](./specs/FEAT-005-chore-command/) | [`SPRINT-04`](./sprints/SPRINT-04-chore-command/README.md) |
 | [`FEAT-006`](#feat-006) | Режим `/l1-fast` и отклонение текущего спринта | [`IDEA-005`](./ideas.md#idea-005) | P2 | ✅ реализована | [`FEAT-006`](./specs/FEAT-006-fast-mode/) | [`SPRINT-05`](./sprints/SPRINT-05-fast-mode/README.md) |
+| [`FEAT-007`](#feat-007) | Автономный прогон спринта (`/l1-sprint`) и сквозные E2E-сценарии Doctor | [`IDEA-010`](./ideas.md#idea-010) | P0 | 🗓 запланирована | [`FEAT-007`](./specs/FEAT-007-sprint-mode/) | [`SPRINT-06`](./sprints/SPRINT-06-sprint-mode/README.md) |
 
 ---
 
@@ -172,6 +173,33 @@
 | `FEAT-006.03` | `TASK-05.03` | Исключение `/l1-fast` в правилах `00/20/40`, словаре, шаблоне роадмапа, скиллах `l1-task` и `l1-hotfix`, сводке `AGENTS.md` / `CLAUDE.md`; сверка шагов `agent` для релиза; **обязательно:** синхронизация EN `/l1-planning` с RU (шаги 3–5 и Exit Gate) и страж RU/EN на весь скилл | `feat` | ✅ реализована | [plan](./sprints/SPRINT-05-fast-mode/tasks/TASK-05.03-fast-rules-and-glossary/plan.md) | [summary](./sprints/SPRINT-05-fast-mode/tasks/TASK-05.03-fast-rules-and-glossary/summary.md) |
 | `FEAT-006.04` | `TASK-05.04` | `/l1-fast` и отклонение спринта простым языком в `README`, `METHODOLOGY.md`, `user-guide/*` и на сайте | `docs` | ✅ реализована | [plan](./sprints/SPRINT-05-fast-mode/tasks/TASK-05.04-fast-docs/plan.md) | [summary](./sprints/SPRINT-05-fast-mode/tasks/TASK-05.04-fast-docs/summary.md) |
 | `FEAT-006.99` | `TASK-05.99` | **Гигиена спринта и Doctor Checklist (E2E + UAT + Docs Sync)** *(Обязательная)*: живой E2E-прогон `/l1-fast` субагентом в песочнице на двух быстрых моделях | `chore` | ✅ реализована | [plan](./sprints/SPRINT-05-fast-mode/tasks/TASK-05.99-doctor/plan.md) | [summary](./sprints/SPRINT-05-fast-mode/tasks/TASK-05.99-doctor/summary.md) |
+
+---
+
+### FEAT-007: Автономный прогон спринта (`/l1-sprint`) и сквозные E2E-сценарии Doctor {#feat-007}
+
+| Поле паспорта | Значение |
+|---------------|----------|
+| **ID фичи / спеки** | `FEAT-007` |
+| **Родительская идея** | [`IDEA-010`](./ideas.md#idea-010) |
+| **Папка спецификации** | [`docs/specs/FEAT-007-sprint-mode/`](./specs/FEAT-007-sprint-mode/) |
+| **Приоритет** | `P0` |
+| **Статус фичи** | `🗓 запланирована` |
+| **Назначенные спринты** | `SPRINT-06` |
+
+#### Спринт: `SPRINT-06` — Автономный режим `/l1-sprint` и сквозные E2E-сценарии в Doctor Checklist (`📋 запланирована`)
+- **ID спринта:** `SPRINT-06`
+- **Родительские ID:** `FEAT-007` → `IDEA-010`
+- **Документ спринта:** [`docs/sprints/SPRINT-06-sprint-mode/README.md`](./sprints/SPRINT-06-sprint-mode/README.md)
+- **Цель спринта:** пользователь любого проекта на `L1DDER` после `/l1-planning` получает путь по умолчанию `/l1-sprint` (утвердил сквозные E2E-сценарии → агент автономно выполнил все задачи спринта с подробными `plan.md`/`summary.md` и Блоки 1–3 `TASK-NN.99` до зелёного E2E → остановка на Human UAT), сохраняя `/l1-task` для ручного пошагового режима и получая обновлённый Doctor Checklist со сквозными E2E-сценариями и таблицей дефектов.
+
+| ID шага спеки | ID задачи спринта | Название задачи | Тип | Статус | Plan | Summary |
+|:-------------:|:-----------------:|-----------------|:---:|--------|------|---------|
+| `FEAT-007.01` | `TASK-06.01` | Шаблон `doctor-e2e-scenarios-template.md`, обновлённый `doctor-checklist-template.md` (сквозной E2E, таблица дефектов, UAT-разбор, логин/2FA) и Ветка Б `l1-task` на RU/EN + контрактные тесты | `feat` | 📋 запланирована | — | — |
+| `FEAT-007.02` | `TASK-06.02` | Скилл `/l1-sprint` на RU и EN, регистрация в `skills.json`, `src/agents.ts` и `src/installer.ts` + контрактные и CLI-тесты | `feat` | 📋 запланирована | — | — |
+| `FEAT-007.03` | `TASK-06.03` | Развилка `/l1-sprint` (по умолчанию) vs `/l1-task` (на ручнике) в `00/20/40`, `GLOSSARY.md`, `l1-planning`, `sprint-template.md` и сверка шагов `agent` для будущего релиза | `feat` | 📋 запланирована | — | — |
+| `FEAT-007.04` | `TASK-06.04` | Документация `/l1-sprint` и сквозного E2E простым языком в `README.md`, `METHODOLOGY.md`, `user-guide/*`, `onboarding/*` и на сайте | `docs` | 📋 запланирована | — | — |
+| `FEAT-007.99` | `TASK-06.99` | **Гигиена спринта и Doctor Checklist (E2E + UAT + Docs Sync)** *(Обязательная)*: автономные сквозные E2E-прогоны `/l1-sprint` и Doctor E2E в песочнице на 2 живых моделях | `chore` | 📋 запланирована | — | — |
 
 ---
 
