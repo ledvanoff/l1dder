@@ -6,7 +6,7 @@
 | **ID родительской фичи / спеки** | [`FEAT-007`](../../backlog.md#feat-007) ([`docs/specs/FEAT-007-sprint-mode/`](../../specs/FEAT-007-sprint-mode/)) |
 | **ID родительской идеи** | [`IDEA-010`](../../ideas.md#idea-010) |
 | **Позиция в Роадмапе** | [`docs/roadmap.md`](../../roadmap.md) (`1 (CURRENT)`) |
-| **Статус спринта** | `📋 запланирована` |
+| **Статус спринта** | `🚧 реализация` |
 | **Дата открытия / закрытия** | 2026-12-12 / — |
 
 ---
@@ -35,7 +35,7 @@
 
 | ID задачи спринта | ID шага спеки | Название задачи | Тип | Статус | Plan | Summary |
 |:-----------------:|:-------------:|-----------------|:---:|--------|------|---------|
-| `TASK-06.01` | `FEAT-007.01` | Шаблон `doctor-e2e-scenarios-template.md`, обновлённый `doctor-checklist-template.md` (сквозной E2E, таблица дефектов, UAT-разбор, логин/2FA) и Ветка Б `l1-task` на RU/EN + контрактные тесты | `feat` | 📋 запланирована | — | — |
+| `TASK-06.01` | `FEAT-007.01` | Шаблон `doctor-e2e-scenarios-template.md`, обновлённый `doctor-checklist-template.md` (сквозной E2E, таблица дефектов, UAT-разбор, логин/2FA) и Ветка Б `l1-task` на RU/EN + контрактные тесты | `feat` | ✅ реализована | [plan](tasks/TASK-06.01-doctor-e2e-templates/plan.md) | [summary](tasks/TASK-06.01-doctor-e2e-templates/summary.md) |
 | `TASK-06.02` | `FEAT-007.02` | Скилл `/l1-sprint` на RU и EN, регистрация в `skills.json`, `src/agents.ts` и `src/installer.ts` + контрактные и CLI-тесты | `feat` | 📋 запланирована | — | — |
 | `TASK-06.03` | `FEAT-007.03` | Развилка `/l1-sprint` (по умолчанию) vs `/l1-task` (на ручнике) в `00/20/40`, `GLOSSARY.md`, `l1-planning`, `sprint-template.md` и сверка шагов `agent` для будущего релиза | `feat` | 📋 запланирована | — | — |
 | `TASK-06.04` | `FEAT-007.04` | Документация `/l1-sprint` и сквозного E2E простым языком в `README.md`, `METHODOLOGY.md`, `user-guide/*`, `onboarding/*` и на сайте | `docs` | 📋 запланирована | — | — |

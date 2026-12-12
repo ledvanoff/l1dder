@@ -62,24 +62,30 @@ description: Executes the next scheduled task TASK-NN.MM from the active sprint 
 
 ## BRANCH B: Mandatory Final Sprint Task `TASK-NN.99` (`Doctor Checklist`)
 
-### Phase B.1 — Doctor Plan (`Plan`) + `⛔ STOP #1`
+### Phase B.1 — Doctor Plan & End-to-End E2E Scenarios (`Plan`) + `⛔ STOP #1`
 1. Create `docs/sprints/SPRINT-NN-<slug>/tasks/TASK-NN.99-doctor/plan.md` from `l1dder/templates/tasks/doctor-checklist-template.md` with all 5 IDs.
-2. ⛔ **STOP #1:** Show the Doctor Checklist plan and wait for `"ok"`.
+2. **End-to-end E2E scenarios:** if `docs/sprints/SPRINT-NN-<slug>/README.md` does not yet contain an approved scenarios table, design **3–5 end-to-end scenarios** using `l1dder/templates/tasks/doctor-e2e-scenarios-template.md` (multi-screen / multi-seam user journeys with concrete numbers and facts) and include them in `plan.md`.
+3. ⛔ **STOP #1:** Show the Doctor Checklist plan and E2E scenarios and wait for `"ok"` (or edits).
 
 ### Phase B.2 & B.3 — Execute All 4 `Doctor Checklist` Blocks + `⛔ STOP #2` *(after first `"ok"`)*
 1. **Block 1 (Code & Repo Doctor + Two-Axis `code-review`):**
    - Run `make ci` (0 errors).
    - Perform **Two-Axis Review**: **Axis 1 (`Standards`):** `10-conventions.mdc`, `30-tech-stack.mdc`, `ponytail-audit`; **Axis 2 (`Spec`):** verify every acceptance criterion in `docs/specs/FEAT-NNN-<slug>/requirements.md`.
    - Harvest `shortcut:` markers via `l1dder/skills/ponytail-debt/SKILL.md`.
-2. **Block 2 (Agent E2E Verification):**
-   - Run `make test-e2e` and verify all user scenarios of `FEAT-NNN` in a live environment/browser.
+2. **Block 2 (Agent End-to-End E2E Verification):**
+   - Run `make test-e2e` (if present) and rebuild the environment with fresh code.
+   - Execute **every approved end-to-end scenario** in a live environment/browser verifying concrete numbers and facts (prefix test data with `E2E-`; if you hit a login/sign-in/2FA form, stop and ask the human to sign in — never guess passwords).
+   - Log every ❌ in "Found Defects", fix via `diagnosing-bugs` (`RED → GREEN`), run `make ci`, rebuild, and **re-run all affected scenarios end-to-end until green strictly before Human UAT**.
 3. **Block 3 (Mandatory Living Docs Sync + `retro`):**
    - Check and update `docs/concept/*` (`vision.md`, `architecture.md`, `data-model.md`, `integrations.md`, `api-contracts.md`) and `l1dder/GLOSSARY.md`.
    - Check and update `docs/specs/FEAT-NNN-<slug>/{requirements,design,tasks}.md` to match the actual implementation.
    - **Agent Environment Retro (`retro`):** update `l1dder/rules/*.mdc` (and run `npx l1dder sync`), `Makefile`, or `docs/adrs/`.
 4. **Block 4 (Human UAT Guide):**
    - Write a step-by-step manual testing guide for the human.
-5. ⛔ **STOP #2:** Show the Block 1–3 report + Human UAT guide and ask: *"Please test sprint `SPRINT-NN` using the steps above and reply 'ok' (or share feedback to fix)."*
+5. ⛔ **STOP #2:** Show the Block 1–3 report (Standards & Spec verdicts, end-to-end E2E results, Found Defects table, synced docs, and `retro` findings) + Human UAT guide and ask: *"Please test sprint `SPRINT-NN` using the steps above and reply 'ok' (or share feedback to fix)."*
+6. **Triage human UAT feedback (if feedback arrives instead of `"ok"`):**
+   - **Defect** (broken or diverges from spec/expectation) → add a row to "Found Defects", fix here (`RED → GREEN`), run `make ci` and re-run E2E until green, then stop at `⛔ STOP #2` again.
+   - **New capability** (not in the spec) → do not implement in `TASK-NN.99`; ask the human whether to append it to a related idea tagged `(from UAT TASK-NN.99, date)` or capture a new idea via `/l1-idea`.
 
 ### Phase B.4 — Cascading Closure Across 6 Files *(ONLY after human `"ok"` on Human UAT)*
 1. **File 1 (`summary.md`):** Create `docs/sprints/SPRINT-NN-<slug>/tasks/TASK-NN.99-doctor/summary.md`.

@@ -17,7 +17,7 @@
 
 ## 1. Goal
 
-Perform a complete technical audit of `SPRINT-NN` (`FEAT-NNN` ← `IDEA-NNN`), run full automated & E2E verification, **mandatorily synchronize long-term documentation (`docs/concept/`, `docs/specs/`, `docs/adrs/`, `l1dder/rules/`)**, and hand over a clear Human UAT checklist.
+Perform a complete technical audit of `SPRINT-NN` (`FEAT-NNN` ← `IDEA-NNN`), execute approved end-to-end E2E scenarios until a green re-run, **mandatorily synchronize long-term documentation (`docs/concept/`, `docs/specs/`, `docs/adrs/`, `l1dder/rules/`)**, and hand over a clear Human UAT checklist.
 
 ---
 
@@ -30,9 +30,14 @@ Perform a complete technical audit of `SPRINT-NN` (`FEAT-NNN` ← `IDEA-NNN`), r
   - [ ] **Axis 2 (`Spec`):** verify every Acceptance Criterion in `docs/specs/FEAT-NNN-<slug>/requirements.md`.
 - [ ] 1.3. Harvest technical debt via **`ponytail-debt`** (`(#|//) ?(shortcut|ponytail):`) and ensure 0 `[no-trigger]` markers remain.
 
-### Block 2. Agent E2E Verification
-- [ ] 2.1. Run `make test-e2e` (if present).
-- [ ] 2.2. Walk through all user scenarios of `FEAT-NNN` in a live environment/browser with 0 console/runtime errors.
+### Block 2. Agent End-to-End E2E Verification (Full User Simulation)
+- [ ] 2.1. Run automated checks (`make test-e2e`, if present) and rebuild the environment with fresh code.
+- [ ] 2.2. Execute every approved end-to-end scenario from `l1dder/templates/tasks/doctor-e2e-scenarios-template.md` in a live environment/browser (tooling defined in `30-tech-stack.mdc`):
+  - [ ] Record each step ✅/❌ with concrete numbers and observed facts; check console and network for `4xx/5xx`.
+  - [ ] **Login / 2FA guard:** if you hit a sign-in form, 2FA, or captcha — stop and ask the human to sign in; never guess passwords.
+- [ ] 2.3. Every ❌ → add a row to "Found Defects" below → fix via `diagnosing-bugs` (`RED → GREEN`) → `make ci` → rebuild.
+- [ ] 2.4. **Re-run all affected scenarios end-to-end until green.** Handing off to Block 4 (Human UAT) is allowed only after a green re-run.
+- [ ] 2.5. Prefix test data with `E2E-`; write into external master systems only after human `"ok"`; list `E2E-` records for cleanup after UAT.
 
 ### Block 3. Mandatory Living Docs Sync & `retro`
 - [ ] 3.1. Update `docs/concept/{idea,vision,architecture,data-model,integrations,api-contracts}.md` and `l1dder/GLOSSARY.md`.
@@ -40,5 +45,35 @@ Perform a complete technical audit of `SPRINT-NN` (`FEAT-NNN` ← `IDEA-NNN`), r
 - [ ] 3.3. Update `docs/adrs/` and `l1dder/rules/*.mdc` (and run `npx l1dder sync`) based on sprint lessons (`retro`).
 
 ### Block 4. Human UAT & Cascading Closure
-- [ ] 4.1. Present the Block 1–3 report and step-by-step Human UAT instructions at `⛔ STOP #2`.
-- [ ] 4.2. After human `"ok"`, cascade `✅ realized` across all 6 files (`summary.md`, `SPRINT README.md`, `tasks.md`, `docs/backlog.md`, `docs/roadmap.md`, `docs/ideas.md`).
+- [ ] 4.1. Present the Block 1–3 report, Found Defects table, and step-by-step Human UAT instructions at `⛔ STOP #2`.
+- [ ] 4.2. ⛔ **STOP #2:** Wait for human UAT results and explicit `"ok"`. Triage feedback:
+  - **defect** (broken or diverges from spec/expectation) → log in "Found Defects", fix here (`RED → GREEN`), run `make ci`, and re-run E2E until green;
+  - **new capability** (not in the spec) → do not implement in `.99`; ask the human whether to append to a related idea or create a new one via `/l1-idea`.
+- [ ] 4.3. After human `"ok"`, cascade `✅ realized` across all 6 files (`summary.md`, `SPRINT README.md`, `tasks.md`, `docs/backlog.md`, `docs/roadmap.md`, `docs/ideas.md`).
+
+---
+
+## Found Defects
+
+| ID | Source (`review` / `E2E` / `UAT`) | Defect | Root Cause | Fix | Status |
+|:--:|:---------------------------------:|--------|------------|-----|:------:|
+| D1 | review | `[example: defect description]` | `[root cause]` | `[fix + test]` | ✅ |
+
+---
+
+## 3. Definition of Done (DoD)
+
+**Agent verifies:**
+
+| # | Criterion | Verification Method |
+|---|-----------|---------------------|
+| 1 | Full quality and build pipeline passes with 0 errors | `make ci` |
+| 2 | Automated checks pass | `make test-e2e` (if present) |
+| 3 | Approved end-to-end E2E scenarios pass with a green re-run and all defects closed | Live agent run per `doctor-e2e-scenarios-template.md` |
+| 4 | Long-term documentation (`concept/`, `specs/`, `adrs/`, `l1dder/rules/`) is synced | Block 3 audit + `git status` |
+
+**Human verifies (Human UAT — fill for the user):**
+
+1. **Run command:** `[e.g.: make dev -> open http://localhost:3000]`
+2. **Manual scenario 1:** `[step by step what to click → expected result]`
+3. **Manual scenario 2:** `[edge cases]`
