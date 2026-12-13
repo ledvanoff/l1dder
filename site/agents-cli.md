@@ -145,3 +145,5 @@ npx l1dder skills update
 > 🩹 Команды не появились в меню `/`? Смотри [пошаговую инструкцию](/troubleshooting).
 
 > 💡 **Безопасное слияние (`Marker Block`):** Если у тебя в проекте уже были свои `AGENTS.md`, `CLAUDE.md`, `.github/copilot-instructions.md` или `.gitignore`, `L1DDER` **никогда не затирает** твой текст — он аккуратно обновляет только блок внутри маркеров `<!-- l1dder:begin --> ... <!-- l1dder:end -->`.
+
+> **`## L1DDER Skill Adapter`.** Скиллы `ponytail*` и `mattpocock/skills` поставляются дословно. Пути и правила L1DDER собраны в одном блоке `## L1DDER Skill Adapter` внутри `AGENTS.md`, `CLAUDE.md` и входных файлов всех семи агентов (Cursor, Claude Code, Codex, Windsurf, Copilot, OpenCode, Cline). `npx l1dder skills update --remote` обновляет только тексты скиллов из апстрима: блок адаптера остаётся на месте, и пути L1DDER не ломаются.

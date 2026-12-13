@@ -36,10 +36,13 @@ L!DDER-REBORN/
 │   └── cli.ts                  # Парсер аргументов и точка входа CLI
 ├── assets/
 │   ├── releases.json           # ЕДИНСТВЕННЫЙ источник истины по версиям, чейнджлогу и BREAKING CHANGES (RU + EN)
-│   └── i18n/{ru,en}/           # Эталонные шаблоны, правила, 20 скиллов и документация
+│   ├── upstream-skills.json    # Лок: закреплённые коммиты апстрима и отсортированные sha256 файлов skills-core/
+│   ├── skills-core/            # 13 встроенных скиллов verbatim (ponytail + mattpocock/skills)
+│   └── i18n/{ru,en}/           # Эталонные шаблоны, правила, скиллы `/l1-*` и документация
 ├── scripts/
 │   ├── sync-release-meta.mjs   # Автосинхронизация version в package.json и package-lock.json, генерация CHANGELOG.md из assets/releases.json
 │   ├── sync-root-l1dder.mjs    # Синхронизация догфудинг-инстанса ./l1dder/ и папок агентов
+│   ├── sync-upstream-skills.mjs # Verbatim-синк assets/skills-core/ и запись sha256 (make skills-sync)
 │   ├── sync-site-docs.mjs      # Синхронизация страниц VitePress сайта ./site/ из assets/i18n/{ru,en}/
 │   ├── check-site.mjs          # Проверка готовой сборки сайта: ссылки, якоря, файлы, sitemap.xml, llms.txt, SEO-теги и сравнение со снимком
 │   ├── check-site-ref.mjs      # Остановка деплоя сайта без релиза, если в ветке есть невыпущенные продуктовые правки
@@ -69,6 +72,7 @@ make site-gate      # make test-e2e + сравнение сайта со сни�
 make site-baseline  # make test-e2e + запись нового снимка (только осознанно, с причиной в коммите)
 make site-check     # make site-gate + проверка ветки REF перед деплоем сайта без релиза (раздел 4)
 make hooks-update   # заменить .git/hooks/pre-push версией из репозитория, старый файл сохраняется как pre-push.bak
+make skills-sync    # scripts/sync-upstream-skills.mjs (LATEST=1 — свежие коммиты апстрима)
 make doctor         # node dist/cli.js doctor (проверка целостности l1dder/ и docs/)
 make ci             # typecheck + build + test + test-e2e + doctor
 make release        # npm run release (выкатка новой версии из assets/releases.json в main, GitHub Pages и npm)

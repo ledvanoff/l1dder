@@ -5,7 +5,7 @@
 | **ID решения** | `ADR-0001` |
 | **Связанная фича (`FEAT-NNN`)** | [`FEAT-004`](../backlog.md#feat-004) |
 | **Связанная идея (`IDEA-NNN`)** | [`IDEA-006`](../ideas.md#idea-006) |
-| **Статус** | `✅ Accepted` |
+| **Статус** | `🔁 Superseded by [ADR-0003](./ADR-0003-skills-adapter-layer.md)` |
 | **Дата** | 2026-11-07 |
 
 ---

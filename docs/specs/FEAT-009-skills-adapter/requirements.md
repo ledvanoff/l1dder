@@ -103,7 +103,7 @@ AND   у каждого из 23 итоговых скиллов валидный
 ```
 GIVEN завершённая реализация US-1..US-3
 WHEN  проверяется документация репозитория
-THEN  создан `docs/adrs/ADR-0002-skills-adapter-layer.md`, а в `ADR-0001` статус обновлён на `Superseded by ADR-0002`
+THEN  создан `docs/adrs/ADR-0003-skills-adapter-layer.md`, а в `ADR-0001` статус обновлён на `Superseded by ADR-0003`
 AND   в `Makefile`, `l1dder/rules/30-tech-stack.mdc` и `docs/concept/architecture.md` описаны `assets/skills-core/`, `assets/upstream-skills.json`, `make skills-sync` и блок `L1DDER Skill Adapter`
 AND   в гайдах/сайте уточнено, что `npx l1dder skills update --remote` сохраняет адаптацию L1DDER
 ```

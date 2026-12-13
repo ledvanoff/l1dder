@@ -140,3 +140,5 @@ Inside `l1dder/` sits **`l1dder/skills.json`**, organizing all skills into 3 cle
 > 💡 `l1dder/skills/` is the single source of truth: `npx l1dder@latest sync` copies it into the skills folders of the selected agents, so edit skills there rather than in agent folders. Cursor always reads `.agents/skills/` and reads `.claude/skills/` only with Third-Party Imports enabled, so `cursor` + `claude` installs both; `.cursor/skills/` is used only when Cursor is the only agent with a skills folder.
 
 > 🩹 Commands didn't appear in the `/` menu? See the [step-by-step guide](/en/troubleshooting).
+
+> **`## L1DDER Skill Adapter`.** Skills `ponytail*` and `mattpocock/skills` ship verbatim. L1DDER paths and rules live in one `## L1DDER Skill Adapter` block inside `AGENTS.md`, `CLAUDE.md`, and the entry files of all seven agents (Cursor, Claude Code, Codex, Windsurf, Copilot, OpenCode, Cline). `npx l1dder skills update --remote` refreshes only the upstream skill texts: the adapter block stays in place, so L1DDER paths keep working.
