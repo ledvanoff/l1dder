@@ -1,4 +1,4 @@
-# 🩹 Slash Commands `/l1-*` Not Showing
+# Slash Commands `/l1-*` Not Showing
 
 > `/l1-*` commands are regular files in your AI agent's folder. If they are missing from the `/` menu, the agent did not find them in the folder it reads.
 
@@ -20,7 +20,7 @@ Then start a new agent session or restart the agent: a session that is already o
 | **Cursor** | `.agents/skills/l1-task/SKILL.md` or `.cursor/skills/l1-task/SKILL.md` |
 | **OpenAI Codex** (commands are invoked as `$l1-task`) | `.agents/skills/l1-task/SKILL.md` |
 | **OpenCode** | `.agents/skills/l1-task/SKILL.md` |
-| **Windsurf** | `.windsurf/workflows/l1-task.md` |
+| **Devin (Windsurf)** | `.windsurf/workflows/l1-task.md` |
 | **GitHub Copilot** | `.github/prompts/l1-task.prompt.md` |
 | **Cline / Roo Code** | There are no separate commands: `L1DDER` installs only rules for them. Write in chat: `Follow l1dder/skills/l1-task/SKILL.md` |
 

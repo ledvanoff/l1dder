@@ -1,4 +1,4 @@
-# 🤖 Supported AI Agents, Skills Manifest & CLI Reference
+# Supported AI Agents, Skills Manifest & CLI Reference
 
 `L1DDER` works across all major AI coding agents from a single canonical `l1dder/` directory in your repository.
 
@@ -31,7 +31,7 @@ npx l1dder@latest update
 2. **Framework Update:** updates `00-methodology.mdc`, `10-conventions.mdc`, `20-workflow.mdc`, all bundled `/l1-*`, `ponytail*`, `mattpocock/skills`, `templates/`, `user-guide/`, `METHODOLOGY.md`, and refreshes all configured AI agent folders.
 3. **Post-Update AI Agent Steps (`🤖`):** when your agent runs the update for you ("update l1dder"), the CLI prints a `🤖 AI Agent Instruction after L1DDER update` block so the agent can add any new entries to protected project files (such as a new command in `l1dder/rules/40-skills-router.mdc`) without overwriting your custom settings.
 
-> 🔒 **Stack Protection:** `npx l1dder@latest update` **never overwrites** your project-specific stack files (`l1dder/rules/30-tech-stack.mdc`, `l1dder/rules/40-skills-router.mdc`, `l1dder/ci/*`, and the `"stack"` array in `l1dder/skills.json`). Use `--force` only if you want to reset stack files to the default template.
+> **Stack Protection:** `npx l1dder@latest update` **never overwrites** your project-specific stack files (`l1dder/rules/30-tech-stack.mdc`, `l1dder/rules/40-skills-router.mdc`, `l1dder/ci/*`, and the `"stack"` array in `l1dder/skills.json`). Use `--force` only if you want to reset stack files to the default template.
 
 ### Safe Updates: `.l1dder-manifest.json`, `--dry-run`, and Downgrade Protection
 
@@ -83,7 +83,7 @@ Runs a fast, non-blocking check of your `l1dder/` installation and the three `do
 
 ---
 
-## 2. 📦 Skills Manifest `l1dder/skills.json` ("`package.json` for Skills")
+## 2. Skills Manifest `l1dder/skills.json` ("`package.json` for Skills") {#skills-manifest}
 
 Inside `l1dder/` sits **`l1dder/skills.json`**, organizing all skills into 3 clear tiers:
 
@@ -132,7 +132,7 @@ Inside `l1dder/` sits **`l1dder/skills.json`**, organizing all skills into 3 cle
 | **Cursor** | `cursor` | • `.cursor/rules/l1dder/*.mdc` (5 rules with `alwaysApply: true`)<br/>• `.cursor/skills/<skill>/*` (all skills `/l1-*`, `ponytail*`, `mattpocock/skills` & `stack`)<br/>• `AGENTS.md` (managed `<!-- l1dder:begin -->` block) |
 | **Claude Code** | `claude` | • `CLAUDE.md` (managed `<!-- l1dder:begin -->` block)<br/>• `.claude/rules/l1dder/*.md` (modular rules)<br/>• `.claude/skills/<skill>/*` (complete skill folders) |
 | **OpenAI Codex** | `codex` | • `AGENTS.md`<br/>• `.agents/skills/<skill>/*` (complete folders for all skills) |
-| **Windsurf** | `windsurf` | • `.windsurf/rules/l1dder.md`<br/>• `.windsurf/workflows/<skill>.md` (slash workflows)<br/>• `AGENTS.md` |
+| **Devin (Windsurf)** | `windsurf` | • `.windsurf/rules/l1dder.md`<br/>• `.windsurf/workflows/<skill>.md` (slash workflows)<br/>• `AGENTS.md` |
 | **GitHub Copilot** | `copilot` | • `.github/copilot-instructions.md` (managed marker block)<br/>• `.github/prompts/<skill>.prompt.md` (prompt files) |
 | **OpenCode** | `opencode` | • `AGENTS.md`<br/>• `.agents/skills/<skill>/*` |
 | **Cline / Roo Code** | `cline` | • `.clinerules/l1dder.md`<br/>• `.roo/rules/l1dder.md`<br/>• `AGENTS.md` |
@@ -141,4 +141,4 @@ Inside `l1dder/` sits **`l1dder/skills.json`**, organizing all skills into 3 cle
 
 > 🩹 Commands didn't appear in the `/` menu? See the [step-by-step guide](/en/troubleshooting).
 
-> 💡 **Built-in Skills Adapter (`## L1DDER Skill Adapter`):** the bundled engineering skills (`ponytail*` and `mattpocock/skills`) ship unmodified from upstream. All L1DDER paths and conventions live in a single compact `## L1DDER Skill Adapter` block inside `AGENTS.md`, `CLAUDE.md`, and the entry files of all seven supported agents (Cursor, Claude Code, Codex, Windsurf, Copilot, OpenCode, Cline). Running `npx l1dder skills update --remote` refreshes only the upstream skill files while the adapter block stays intact, so L1DDER paths keep working automatically.
+> **Built-in Skills Adapter (`## L1DDER Skill Adapter`):** the bundled engineering skills (`ponytail*` and `mattpocock/skills`) ship unmodified from upstream. All L1DDER paths and conventions live in a single compact `## L1DDER Skill Adapter` block inside `AGENTS.md`, `CLAUDE.md`, and the entry files of all seven supported agents (Cursor, Claude Code, Codex, Devin / Windsurf, Copilot, OpenCode, Cline). Running `npx l1dder skills update --remote` refreshes only the upstream skill files while the adapter block stays intact, so L1DDER paths keep working automatically.

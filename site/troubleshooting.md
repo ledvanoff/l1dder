@@ -1,4 +1,4 @@
-# 🩹 Не видны слэш-команды `/l1-*`
+# Не видны слэш-команды `/l1-*`
 
 > Команды `/l1-*` — это обычные файлы в папке твоего ИИ-агента. Если команд нет в меню `/`, значит, агент не нашёл их в той папке, которую читает.
 
@@ -20,7 +20,7 @@ npx l1dder@latest update
 | **Cursor** | `.agents/skills/l1-task/SKILL.md` или `.cursor/skills/l1-task/SKILL.md` |
 | **OpenAI Codex** (команды вызываются как `$l1-task`) | `.agents/skills/l1-task/SKILL.md` |
 | **OpenCode** | `.agents/skills/l1-task/SKILL.md` |
-| **Windsurf** | `.windsurf/workflows/l1-task.md` |
+| **Devin (Windsurf)** | `.windsurf/workflows/l1-task.md` |
 | **GitHub Copilot** | `.github/prompts/l1-task.prompt.md` |
 | **Cline / Roo Code** | Отдельных команд нет: `L1DDER` устанавливает для них только правила. Напиши в чат: `Выполни l1dder/skills/l1-task/SKILL.md` |
 

@@ -63,9 +63,9 @@
     "templates/tasks/doctor-e2e-scenarios-template.md": "1ec16627ca70040194f3573b3d65b5e5b8bba07db46e3f15d17c00ba3d4752de",
     "templates/tasks/plan-template.md": "204245f495608d9e0ca920ee7a144683197728bd76cba15eaa8d01306ef18729",
     "templates/tasks/summary-template.md": "3c0663614d825093c2659ee016efd53900fa736aee1cec428aafeb3e6ba774fc",
-    "user-guide/01-QUICKSTART.md": "8ebccd3a331210803275815fbdb12c91df5dd7ad677bd7e75086aa1b7955d1d6",
-    "user-guide/02-FLOWS-IN-DETAIL.md": "2b08e37babd53ce93db410c955ba4426d4e0755150281f1f73cb6df5b95161ff",
-    "user-guide/03-CHEATSHEET.md": "fece3cbea074e53f90e401eaa61f1f76808a1dd522fdb92a65469fdd68494536",
-    "user-guide/README.md": "747922cbda76018f3753dd0b300e630814577823f778a495adb7c61b2a8ca0e3"
+    "user-guide/01-QUICKSTART.md": "03fad6a6deef244c76f70f08eab83ac7a4c532c5791d77bef4ccd4dd2f20bb0f",
+    "user-guide/02-FLOWS-IN-DETAIL.md": "a9460f46db19de69e2d120e02f7e7abb8ef05e697cbbb8a18e532b683201a7ed",
+    "user-guide/03-CHEATSHEET.md": "c32c90ca0975cfe555806d48e3147b583371cb40514c9afbc22e482f5ba5b41e",
+    "user-guide/README.md": "615e88b24a594ce1aa58665095f0a150a16af98308e9814d2ffd31162d54dbeb"
   }
 }

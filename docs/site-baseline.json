@@ -2,8 +2,8 @@
   "pages": [
     {
       "path": "/l1dder/",
-      "h1": "L1DDER Spec-Driven & Roadmap-Gated AI Development",
-      "textLength": 3158,
+      "h1": "Строй сложные продукты с ИИ стабильно и под полным контролем.",
+      "textLength": 5122,
       "mermaidCount": 0,
       "navLinks": [
         "/l1dder/",
@@ -18,8 +18,8 @@
     },
     {
       "path": "/l1dder/agents-cli",
-      "h1": "🤖 Поддерживаемые ИИ-агенты, Манифест скиллов и Справочник CLI",
-      "textLength": 8595,
+      "h1": "Поддерживаемые ИИ-агенты, манифест скиллов и справочник CLI",
+      "textLength": 11102,
       "mermaidCount": 0,
       "navLinks": [
         "/l1dder/",
@@ -37,8 +37,8 @@
     },
     {
       "path": "/l1dder/cheatsheet",
-      "h1": "📋 3. Шпаргалка на 1 экран и FAQ ( L1DDER )",
-      "textLength": 5637,
+      "h1": "3. Шпаргалка на 1 экран и FAQ ( L1DDER )",
+      "textLength": 7597,
       "mermaidCount": 0,
       "navLinks": [
         "/l1dder/",
@@ -56,8 +56,8 @@
     },
     {
       "path": "/l1dder/en/",
-      "h1": "L1DDER Spec-Driven & Roadmap-Gated AI Development",
-      "textLength": 3033,
+      "h1": "Build complex software with AI — steadily and under control.",
+      "textLength": 4904,
       "mermaidCount": 0,
       "navLinks": [
         "/l1dder/",
@@ -72,8 +72,8 @@
     },
     {
       "path": "/l1dder/en/agents-cli",
-      "h1": "🤖 Supported AI Agents, Skills Manifest &amp; CLI Reference",
-      "textLength": 7735,
+      "h1": "Supported AI Agents, Skills Manifest &amp; CLI Reference",
+      "textLength": 10106,
       "mermaidCount": 0,
       "navLinks": [
         "/l1dder/agents-cli",
@@ -91,8 +91,8 @@
     },
     {
       "path": "/l1dder/en/cheatsheet",
-      "h1": "📋 3. One-Page Cheatsheet &amp; FAQ ( L1DDER )",
-      "textLength": 3244,
+      "h1": "3. One-Page Cheatsheet &amp; FAQ ( L1DDER )",
+      "textLength": 4957,
       "mermaidCount": 0,
       "navLinks": [
         "/l1dder/cheatsheet",
@@ -110,9 +110,9 @@
     },
     {
       "path": "/l1dder/en/flows",
-      "h1": "🔍 2. Deep Dive into All L1DDER Flows",
-      "textLength": 2894,
-      "mermaidCount": 7,
+      "h1": "2. Deep Dive into All L1DDER Flows",
+      "textLength": 6794,
+      "mermaidCount": 8,
       "navLinks": [
         "/l1dder/en/",
         "/l1dder/en/agents-cli",
@@ -130,7 +130,7 @@
     {
       "path": "/l1dder/en/glossary",
       "h1": "Glossary (L1DDER)",
-      "textLength": 5300,
+      "textLength": 9127,
       "mermaidCount": 0,
       "navLinks": [
         "/l1dder/en/",
@@ -148,8 +148,8 @@
     },
     {
       "path": "/l1dder/en/guide",
-      "h1": "🚀 L1DDER — Human Guide (Vibe-Coder Friendly)",
-      "textLength": 3912,
+      "h1": "L1DDER — Human Guide",
+      "textLength": 4558,
       "mermaidCount": 2,
       "navLinks": [
         "/l1dder/en/",
@@ -168,7 +168,7 @@
     {
       "path": "/l1dder/en/methodology",
       "h1": "L1DDER — Development Methodology",
-      "textLength": 5884,
+      "textLength": 9950,
       "mermaidCount": 1,
       "navLinks": [
         "/l1dder/en/",
@@ -186,8 +186,8 @@
     },
     {
       "path": "/l1dder/en/quickstart",
-      "h1": "⚡ 1. Quickstart &amp; Live Walkthrough in L1DDER",
-      "textLength": 3530,
+      "h1": "1. Quickstart &amp; Live Walkthrough in L1DDER",
+      "textLength": 3737,
       "mermaidCount": 0,
       "navLinks": [
         "/l1dder/en/",
@@ -205,8 +205,8 @@
     },
     {
       "path": "/l1dder/en/troubleshooting",
-      "h1": "🩹 Slash Commands /l1-* Not Showing",
-      "textLength": 2952,
+      "h1": "Slash Commands /l1-* Not Showing",
+      "textLength": 2857,
       "mermaidCount": 0,
       "navLinks": [
         "/l1dder/en/",
@@ -224,9 +224,9 @@
     },
     {
       "path": "/l1dder/flows",
-      "h1": "🔍 2. Подробный разбор всех цепочек L1DDER",
-      "textLength": 5950,
-      "mermaidCount": 7,
+      "h1": "2. Подробный разбор всех цепочек L1DDER",
+      "textLength": 9662,
+      "mermaidCount": 8,
       "navLinks": [
         "/l1dder/",
         "/l1dder/agents-cli",
@@ -244,7 +244,7 @@
     {
       "path": "/l1dder/glossary",
       "h1": "Словарь терминов (L1DDER)",
-      "textLength": 9558,
+      "textLength": 12992,
       "mermaidCount": 0,
       "navLinks": [
         "/l1dder/",
@@ -262,8 +262,8 @@
     },
     {
       "path": "/l1dder/guide",
-      "h1": "🚀 L1DDER — Путеводитель для человека (Vibe-Coder Friendly)",
-      "textLength": 5129,
+      "h1": "L1DDER — Путеводитель для человека",
+      "textLength": 5925,
       "mermaidCount": 2,
       "navLinks": [
         "/l1dder/",
@@ -282,7 +282,7 @@
     {
       "path": "/l1dder/methodology",
       "h1": "L1DDER — Методология разработки",
-      "textLength": 12224,
+      "textLength": 16430,
       "mermaidCount": 1,
       "navLinks": [
         "/l1dder/",
@@ -300,8 +300,8 @@
     },
     {
       "path": "/l1dder/quickstart",
-      "h1": "⚡ 1. Быстрый старт и живой пример работы в L1DDER",
-      "textLength": 7228,
+      "h1": "1. Быстрый старт и живой пример работы в L1DDER",
+      "textLength": 7864,
       "mermaidCount": 0,
       "navLinks": [
         "/l1dder/",
@@ -319,8 +319,8 @@
     },
     {
       "path": "/l1dder/troubleshooting",
-      "h1": "🩹 Не видны слэш-команды /l1-*",
-      "textLength": 2944,
+      "h1": "Не видны слэш-команды /l1-*",
+      "textLength": 2871,
       "mermaidCount": 0,
       "navLinks": [
         "/l1dder/",

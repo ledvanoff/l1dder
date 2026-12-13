@@ -12,6 +12,25 @@ export default withMermaid(
     base: new URL(SITE_URL).pathname,
     cleanUrls: true,
     sitemap: { hostname: SITE_URL },
+    head: [
+      ["link", { rel: "icon", type: "image/svg+xml", href: "/l1dder/favicon.svg" }],
+      ["link", { rel: "preconnect", href: "https://fonts.googleapis.com" }],
+      ["link", { rel: "preconnect", href: "https://fonts.gstatic.com", crossorigin: "" }],
+      [
+        "link",
+        {
+          rel: "stylesheet",
+          href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap",
+        },
+      ],
+    ],
+    mermaid: {
+      theme: "neutral",
+      flowchart: {
+        curve: "basis",
+        htmlLabels: true,
+      },
+    },
     buildEnd(siteConfig) {
       writeFileSync(join(siteConfig.outDir, "llms.txt"), renderLlmsTxt(), "utf-8");
     },
@@ -32,27 +51,27 @@ export default withMermaid(
             { text: "Главная", link: "/" },
             { text: "Быстрый старт", link: "/quickstart" },
             { text: "Потоки /l1-*", link: "/flows" },
-            { text: "ИИ-Агенты и CLI", link: "/agents-cli" },
+            { text: "CLI и агенты", link: "/agents-cli" },
             { text: "Методология", link: "/methodology" },
             { text: "Шпаргалка", link: "/cheatsheet" },
           ],
           sidebar: [
             {
-              text: "Путеводитель (Vibe-Coder Friendly)",
+              text: "Путеводитель",
               items: [
                 { text: "Обзор и главная схема", link: "/guide" },
-                { text: "Быстрый старт за 3 минуты", link: "/quickstart" },
-                { text: "Разбор кнопок /l1-*", link: "/flows" },
+                { text: "Быстрый старт", link: "/quickstart" },
+                { text: "Разбор команд /l1-*", link: "/flows" },
                 { text: "Шпаргалка и FAQ", link: "/cheatsheet" },
                 { text: "Не видны слэш-команды", link: "/troubleshooting" },
               ],
             },
             {
-              text: "Справочник и Архитектура",
+              text: "Справочник",
               items: [
-                { text: "ИИ-Агенты и команды CLI", link: "/agents-cli" },
-                { text: "Полная спецификация L1DDER", link: "/methodology" },
-                { text: "Словарь терминов (Glossary)", link: "/glossary" },
+                { text: "ИИ-агенты и CLI", link: "/agents-cli" },
+                { text: "Спецификация L1DDER", link: "/methodology" },
+                { text: "Словарь терминов", link: "/glossary" },
               ],
             },
           ],
@@ -68,27 +87,27 @@ export default withMermaid(
             { text: "Home", link: "/en/" },
             { text: "Quickstart", link: "/en/quickstart" },
             { text: "Flows /l1-*", link: "/en/flows" },
-            { text: "AI Agents & CLI", link: "/en/agents-cli" },
+            { text: "CLI & Agents", link: "/en/agents-cli" },
             { text: "Methodology", link: "/en/methodology" },
             { text: "Cheatsheet", link: "/en/cheatsheet" },
           ],
           sidebar: [
             {
-              text: "Human Guide (Vibe-Coder Friendly)",
+              text: "Guide",
               items: [
                 { text: "Overview & Visual Map", link: "/en/guide" },
-                { text: "3-Minute Quickstart", link: "/en/quickstart" },
+                { text: "Quickstart", link: "/en/quickstart" },
                 { text: "Deep Dive into /l1-*", link: "/en/flows" },
-                { text: "One-Page Cheatsheet & FAQ", link: "/en/cheatsheet" },
+                { text: "Cheatsheet & FAQ", link: "/en/cheatsheet" },
                 { text: "Slash Commands Not Showing", link: "/en/troubleshooting" },
               ],
             },
             {
-              text: "Reference & Architecture",
+              text: "Reference",
               items: [
-                { text: "AI Agents & CLI Reference", link: "/en/agents-cli" },
-                { text: "Full L1DDER Specification", link: "/en/methodology" },
-                { text: "Domain Glossary", link: "/en/glossary" },
+                { text: "AI Agents & CLI", link: "/en/agents-cli" },
+                { text: "Full Specification", link: "/en/methodology" },
+                { text: "Glossary", link: "/en/glossary" },
               ],
             },
           ],
@@ -96,9 +115,11 @@ export default withMermaid(
       },
     },
     themeConfig: {
-      socialLinks: [
-        { icon: "github", link: "https://github.com/ledvanoff/l1dder" },
-      ],
+      logo: {
+        light: "/logo-light.svg",
+        dark: "/logo-dark.svg",
+      },
+      socialLinks: [{ icon: "github", link: "https://github.com/ledvanoff/l1dder" }],
       search: {
         provider: "local",
       },

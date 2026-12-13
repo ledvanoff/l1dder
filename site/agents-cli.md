@@ -1,4 +1,4 @@
-# 🤖 Поддерживаемые ИИ-агенты, Манифест скиллов и Справочник CLI
+# Поддерживаемые ИИ-агенты, манифест скиллов и справочник CLI
 
 `L1DDER` спроектирован так, чтобы работать с любым современным ИИ-агентом из единой корневой папки `l1dder/` в твоём проекте.
 
@@ -31,7 +31,7 @@ npx l1dder@latest update
 2. **Обновление фреймворка:** обновляет `00-methodology.mdc`, `10-conventions.mdc`, `20-workflow.mdc`, все встроенные скиллы `/l1-*`, `ponytail*`, `mattpocock/skills`, шаблоны `templates/`, `user-guide/`, `METHODOLOGY.md` и синхронизирует папки всех агентов.
 3. **Инструкция для ИИ-агента после обновления (`🤖`):** если обновление запускает агент по твоей просьбе («обнови l1dder»), CLI печатает в конце блок «🤖 Инструкция для ИИ-агента после обновления», чтобы агент сам дописал нужные строки в защищённые проектные файлы (например, новую команду в `l1dder/rules/40-skills-router.mdc`), не трогая твои кастомные настройки.
 
-> 🔒 **Защита стека проекта:** При обновлении `npx l1dder@latest update` **никогда не перезаписывает** твой проектный стек (`l1dder/rules/30-tech-stack.mdc`, `l1dder/rules/40-skills-router.mdc`, `l1dder/ci/*` и секцию `"stack"` в `l1dder/skills.json`), а наоборот — сохраняет их и прокидывает во все подключённые агенты!
+> **Защита стека проекта:** При обновлении `npx l1dder@latest update` **никогда не перезаписывает** твой проектный стек (`l1dder/rules/30-tech-stack.mdc`, `l1dder/rules/40-skills-router.mdc`, `l1dder/ci/*` и секцию `"stack"` в `l1dder/skills.json`), а наоборот — сохраняет их и прокидывает во все подключённые агенты!
 > Если нужно принудительно сбросить стек к заводскому шаблону — добавь флаг `--force`.
 
 ### Безопасное обновление: `.l1dder-manifest.json`, `--dry-run` и защита от отката версии
@@ -84,7 +84,7 @@ npx l1dder skills update
 
 ---
 
-## 2. 📦 Манифест скиллов `l1dder/skills.json` («`package.json` для скиллов»)
+## 2. Манифест скиллов `l1dder/skills.json` («`package.json` для скиллов») {#skills-manifest}
 
 Внутри папки `l1dder/` лежит файл **`l1dder/skills.json`**, который делит все скиллы проекта на 3 прозрачных слоя:
 
@@ -135,7 +135,7 @@ npx l1dder skills update
 | **Cursor** | `cursor` | • `.cursor/rules/l1dder/*.mdc` (5 правил с `alwaysApply: true`)<br/>• `.cursor/skills/<skill>/*` (все скиллы `/l1-*`, `ponytail*`, `mattpocock/skills` и `stack`)<br/>• `AGENTS.md` (управляемый блок `<!-- l1dder:begin -->`) |
 | **Claude Code** | `claude` | • `CLAUDE.md` (управляемый блок `<!-- l1dder:begin -->`)<br/>• `.claude/rules/l1dder/*.md` (модульные правила проекта)<br/>• `.claude/skills/<skill>/*` (полные папки всех скиллов) |
 | **OpenAI Codex** | `codex` | • `AGENTS.md` (точка входа Codex)<br/>• `.agents/skills/<skill>/*` (полные папки всех скиллов) |
-| **Windsurf** | `windsurf` | • `.windsurf/rules/l1dder.md` (сводные правила)<br/>• `.windsurf/workflows/<skill>.md` (слэш-воркфлоу)<br/>• `AGENTS.md` |
+| **Devin (Windsurf)** | `windsurf` | • `.windsurf/rules/l1dder.md` (сводные правила)<br/>• `.windsurf/workflows/<skill>.md` (слэш-воркфлоу)<br/>• `AGENTS.md` |
 | **GitHub Copilot** | `copilot` | • `.github/copilot-instructions.md` (управляемый блок инструкций)<br/>• `.github/prompts/<skill>.prompt.md` (промт-команды) |
 | **OpenCode** | `opencode` | • `AGENTS.md`<br/>• `.agents/skills/<skill>/*` |
 | **Cline / Roo Code** | `cline` | • `.clinerules/l1dder.md`<br/>• `.roo/rules/l1dder.md`<br/>• `AGENTS.md` |
@@ -146,4 +146,4 @@ npx l1dder skills update
 
 > 💡 **Безопасное слияние (`Marker Block`):** Если у тебя в проекте уже были свои `AGENTS.md`, `CLAUDE.md`, `.github/copilot-instructions.md` или `.gitignore`, `L1DDER` **никогда не затирает** твой текст — он аккуратно обновляет только блок внутри маркеров `<!-- l1dder:begin --> ... <!-- l1dder:end -->`.
 
-> 💡 **Адаптер встроенных скиллов (`## L1DDER Skill Adapter`):** встроенные инженерные скиллы (`ponytail*` и `mattpocock/skills`) поставляются в оригинальном виде, без ручных правок внутри текстов. Все пути и правила L1DDER собраны в одном компактном блоке `## L1DDER Skill Adapter` внутри `AGENTS.md`, `CLAUDE.md` и входных файлов всех семи агентов (Cursor, Claude Code, Codex, Windsurf, Copilot, OpenCode, Cline). Поэтому команда `npx l1dder skills update --remote` обновляет только исходные тексты скиллов — блок адаптера остаётся на месте, и привязка к путям L1DDER не ломается.
+> **Адаптер встроенных скиллов (`## L1DDER Skill Adapter`):** встроенные инженерные скиллы (`ponytail*` и `mattpocock/skills`) поставляются в оригинальном виде, без ручных правок внутри текстов. Все пути и правила L1DDER собраны в одном компактном блоке `## L1DDER Skill Adapter` внутри `AGENTS.md`, `CLAUDE.md` и входных файлов всех семи агентов (Cursor, Claude Code, Codex, Devin / Windsurf, Copilot, OpenCode, Cline). Поэтому команда `npx l1dder skills update --remote` обновляет только исходные тексты скиллов — блок адаптера остаётся на месте, и привязка к путям L1DDER не ломается.
