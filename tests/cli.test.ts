@@ -519,11 +519,11 @@ describe("L1DDER CLI — Cursor, Claude Code & OpenAI Codex Installation", () =>
 
     const fakeCatalog = [
       {
-        version: "2.0.0",
+        version: "99.0.0",
         date: "2026-11-01",
         summary: {
-          ru: "Крупный релиз 2.0",
-          en: "Major release 2.0",
+          ru: "Крупный релиз 99.0",
+          en: "Major release 99.0",
         },
         changes: {
           ru: ["Улучшен роутер скиллов"],
@@ -539,7 +539,7 @@ describe("L1DDER CLI — Cursor, Claude Code & OpenAI Codex Installation", () =>
     // 1. User answers "нет" -> update must abort and NOT touch coreRulePath
     let askedQuestion = "";
     const codeDeclined = await runCli(["node", "l1dder", "update", "--cwd", dir], {
-      targetVersion: "2.0.0",
+      targetVersion: "99.0.0",
       releasesCatalog: fakeCatalog,
       confirmPrompt: async (q) => {
         askedQuestion = q;
@@ -553,7 +553,7 @@ describe("L1DDER CLI — Cursor, Claude Code & OpenAI Codex Installation", () =>
 
     // 2. User answers "да" -> update proceeds and updates coreRulePath
     const codeApproved = await runCli(["node", "l1dder", "update", "--cwd", dir], {
-      targetVersion: "2.0.0",
+      targetVersion: "99.0.0",
       releasesCatalog: fakeCatalog,
       confirmPrompt: async () => "да",
     });
@@ -844,9 +844,9 @@ describe("agent steps after npx l1dder update", () => {
   }
 
   it("prints the agent steps of the new version after the update report", async () => {
-    const output = await updateOutput("en", [release("2.0.0", { ru: ["Шаг А", "Шаг Б"], en: ["Step A", "Step B"] })], "2.0.0");
+    const output = await updateOutput("en", [release("99.0.0", { ru: ["Шаг А", "Шаг Б"], en: ["Step A", "Step B"] })], "99.0.0");
     const block = output.slice(output.indexOf("🤖 AI Agent Instruction after updating"));
-    expect(block).toContain(`v${PACKAGE_VERSION} → v2.0.0`);
+    expect(block).toContain(`v${PACKAGE_VERSION} → v99.0.0`);
     expect(block.indexOf("Step A")).toBeGreaterThan(-1);
     expect(block.indexOf("Step B")).toBeGreaterThan(block.indexOf("Step A"));
     expect(block).toContain("tell the user what was done");
@@ -854,17 +854,17 @@ describe("agent steps after npx l1dder update", () => {
   });
 
   it("says there are no manual steps when the version's agent list is empty", async () => {
-    const output = await updateOutput("ru", [release("2.0.0", { ru: [], en: [] })], "2.0.0");
+    const output = await updateOutput("ru", [release("99.0.0", { ru: [], en: [] })], "99.0.0");
     const block = output.slice(output.indexOf("🤖 Инструкция для ИИ-агента после обновления"));
-    expect(block).toContain("Версия v2.0.0: ручных шагов нет");
+    expect(block).toContain("Версия v99.0.0: ручных шагов нет");
   });
 
   it("lists skipped versions from old to new and flags old versions that have no instruction", async () => {
-    const catalog = [release("2.1.0", { ru: [], en: ["Step of 2.1.0"] }), release("2.0.0")];
-    const output = await updateOutput("en", catalog, "2.1.0");
+    const catalog = [release("99.1.0", { ru: [], en: ["Step of 99.1.0"] }), release("99.0.0")];
+    const output = await updateOutput("en", catalog, "99.1.0");
     const block = output.slice(output.indexOf("🤖 AI Agent Instruction after updating"));
-    expect(block).toContain("Version v2.0.0: no instruction for this version");
-    expect(block.indexOf("Step of 2.1.0")).toBeGreaterThan(block.indexOf("Version v2.0.0"));
+    expect(block).toContain("Version v99.0.0: no instruction for this version");
+    expect(block.indexOf("Step of 99.1.0")).toBeGreaterThan(block.indexOf("Version v99.0.0"));
   });
 
   it("prints no agent block when the version does not change", async () => {
@@ -873,7 +873,7 @@ describe("agent steps after npx l1dder update", () => {
   });
 
   it("does not print framework agent steps after a skills-only update, because config.json version stays", async () => {
-    const output = await updateOutput("en", [release("2.0.0", { ru: ["Шаг"], en: ["Step"] })], "2.0.0", ["--skills"]);
+    const output = await updateOutput("en", [release("99.0.0", { ru: ["Шаг"], en: ["Step"] })], "99.0.0", ["--skills"]);
     expect(output).not.toContain("🤖 AI Agent Instruction after updating");
     expect(output).toContain("config.json version remains unchanged");
   });

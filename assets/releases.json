@@ -1,6 +1,48 @@
 {
   "releases": [
     {
+      "version": "2.0.0",
+      "date": "2026-12-14",
+      "summary": {
+        "ru": "Команда /l1-sprint для автономного выполнения спринта до ручной приёмки, безопасное обновление с защитой локальных правок и случайного отката версии, разделение словаря методологии и доменного словаря проекта (ломающее изменение), а также единый блок адаптера для встроенных инженерных скиллов.",
+        "en": "Autonomous /l1-sprint execution through Human UAT, safe updates that preserve local edits and prevent accidental downgrades, separate methodology and project domain glossaries (breaking change), and a single adapter block for bundled engineering skills."
+      },
+      "changes": {
+        "ru": [
+          "FEAT-007: Добавлена команда /l1-sprint как путь по умолчанию после /l1-planning: человек утверждает сквозные E2E-сценарии в начале и принимает результат на финальном Human UAT, а агент самостоятельно выполняет все задачи спринта (с подробными plan.md, summary.md, тестами и коммитами) и Блоки 1–3 задачи TASK-NN.99. Пошаговый режим с подтверждением каждой задачи сохранён в /l1-task. В шаблон финальной проверки добавлены таблица найденных дефектов, правило остановки на формах входа/2FA и разделение замечаний на дефекты и новые идеи.",
+          "FEAT-008: Безопасное обновление в CLI — npx l1dder@latest update и sync сверяют системные файлы ядра с l1dder/.l1dder-manifest.json: локальные правки остаются на месте, а новая версия из пакета записывается рядом как *.l1dder-new. Добавлен предпросмотр --dry-run (-n), защита от случайного отката на более старую версию CLI (без --force) и сохранение версии в config.json при update --skills. Из 20-workflow.mdc убрано дублирование алгоритмов из SKILL.md, в копиях правил для агентов появились пометки DO NOT EDIT, добавлены раздел Doctor additions в 30-tech-stack.mdc, правило подтверждения коммитов Ask Before Commit и правило начинать обсуждение фичи с простого объяснения проблемы и решения.",
+          "FEAT-009: Все 13 встроенных инженерных скиллов (ponytail* и mattpocock/skills) теперь поставляются в оригинальном виде без ручных правок внутри файлов (в общей папке assets/skills-core/ с проверкой sha256 и командой make skills-sync), а привязка к путям L1DDER вынесена в один блок ## L1DDER Skill Adapter в AGENTS.md, CLAUDE.md и входных файлах всех семи агентов. Команда npx l1dder skills update --remote больше не ломает настройку под L1DDER."
+        ],
+        "en": [
+          "FEAT-007: Added /l1-sprint as the default path after /l1-planning: the human approves end-to-end E2E scenarios upfront and reviews the finished result at Human UAT, while the agent autonomously completes every sprint task (with full plan.md, summary.md, tests, and per-task commits) plus Blocks 1–3 of TASK-NN.99. Step-by-step manual control remains in /l1-task. The Doctor Checklist template now includes a Found Defects table, a login/2FA stop rule, and clear separation between defects and new feature ideas.",
+          "FEAT-008: Safe CLI updates — npx l1dder@latest update and sync compare core files against l1dder/.l1dder-manifest.json so local edits stay untouched while incoming versions are written beside them as *.l1dder-new. Added --dry-run (-n) preview, protection against accidental downgrades (unless --force is passed), and config.json version preservation during update --skills. Removed duplicated step-by-step chains from 20-workflow.mdc, added DO NOT EDIT banners to generated agent rule copies, added a Doctor additions section to 30-tech-stack.mdc, unified Ask Before Commit across control skills, and added a plain-language problem-to-solution framing rule before technical spec details.",
+          "FEAT-009: All 13 bundled engineering skills (ponytail* and mattpocock/skills) now ship unmodified from upstream in a shared assets/skills-core/ folder (verified by sha256 and synced via make skills-sync), while L1DDER path mappings live in a single ## L1DDER Skill Adapter block inside AGENTS.md, CLAUDE.md, and the entry files of all seven agents. Running npx l1dder skills update --remote no longer overwrites L1DDER's path configuration."
+        ]
+      },
+      "breaking": {
+        "ru": [
+          "Словарь терминов методологии переименован из l1dder/GLOSSARY.md в l1dder/METHODOLOGY-GLOSSARY.md, а для доменного словаря самого проекта теперь используется корневой GLOSSARY.md. При полном обновлении CLI автоматически перенесёт пользовательские разделы из старого l1dder/GLOSSARY.md в корневой GLOSSARY.md без дублей и удалит старый файл."
+        ],
+        "en": [
+          "The L1DDER methodology glossary was renamed from l1dder/GLOSSARY.md to l1dder/METHODOLOGY-GLOSSARY.md, while the project's own domain glossary now lives in the root GLOSSARY.md. During a full update, the CLI automatically migrates custom sections from a legacy l1dder/GLOSSARY.md into the root GLOSSARY.md without duplicates and removes the old file."
+        ]
+      },
+      "agent": {
+        "ru": [
+          "В защищённом `l1dder/rules/40-skills-router.mdc`, в таблице раздела 0, перед строкой `/l1-task` добавь строку: `| Выполнить весь текущий спринт SPRINT-NN автономно (**путь по умолчанию после /l1-planning**): утвердить сквозные E2E-сценарии, пройти все TASK-NN.01..K с подробными plan.md/summary.md и Блоки 1–3 TASK-NN.99, остановиться на Human UAT | /l1-sprint | l1dder/skills/l1-sprint/SKILL.md |`, а в строке `/l1-task` уточни, что это пошаговый режим «на ручнике» (и добавь `/l1-sprint` рядом с `/l1-task` в пункте 3 раздела «Как использовать»).",
+          "Проверь, что пользовательские доменные термины проекта перенесены в корневой `GLOSSARY.md` (если был старый `l1dder/GLOSSARY.md`), и обнови проектные ссылки в `docs/` с `l1dder/GLOSSARY.md` на `GLOSSARY.md` (для терминов проекта) или `l1dder/METHODOLOGY-GLOSSARY.md` (для терминов L1DDER).",
+          "В защищённый `l1dder/rules/30-tech-stack.mdc` добавь раздел «## 4. Дополнительные проверки проекта (Doctor additions)» (если его ещё нет) для проектных проверок в `TASK-NN.99`, замени упоминания `npx l1dder sync` на `npx l1dder@latest sync` в `30-tech-stack.mdc` и `40-skills-router.mdc`, затем запусти `npx l1dder@latest sync`.",
+          "Если при обновлении появились файлы `*.l1dder-new` (твои локальные правки системных файлов сохранены), покажи их список пользователю и помоги перенести нужные изменения."
+        ],
+        "en": [
+          "In protected `l1dder/rules/40-skills-router.mdc`, in the section 0 table, add this row before `/l1-task`: `| Execute the entire current SPRINT-NN autonomously (**default path after /l1-planning**): approve end-to-end E2E scenarios, complete all TASK-NN.01..K with full plan.md/summary.md and Blocks 1–3 of TASK-NN.99, stop at Human UAT | /l1-sprint | l1dder/skills/l1-sprint/SKILL.md |`, clarify in the `/l1-task` row that it is the step-by-step manual mode, and add `/l1-sprint` next to `/l1-task` in point 3 of \"How to use\" (if present).",
+          "Verify that any custom project domain terms were moved to the root `GLOSSARY.md` (if a legacy `l1dder/GLOSSARY.md` existed), and update any project links in `docs/` from `l1dder/GLOSSARY.md` to `GLOSSARY.md` (project terms) or `l1dder/METHODOLOGY-GLOSSARY.md` (L1DDER terms).",
+          "In protected `l1dder/rules/30-tech-stack.mdc`, add a '## 4. Project Doctor Additions (Doctor additions)' section (if missing) for project-specific checks in `TASK-NN.99`, update any bare `npx l1dder sync` mentions in `30-tech-stack.mdc` and `40-skills-router.mdc` to `npx l1dder@latest sync`, then run `npx l1dder@latest sync`.",
+          "If any `*.l1dder-new` files were created (local edits to core files were preserved), show the list to the user and help merge the desired changes."
+        ]
+      }
+    },
+    {
       "version": "1.3.0",
       "date": "2026-11-08",
       "summary": {
