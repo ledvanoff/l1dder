@@ -79,7 +79,7 @@ description: Executes the next scheduled task TASK-NN.MM from the active sprint 
 3. **Block 3 (Mandatory Living Docs Sync + `retro`):**
    - Check and update `docs/concept/*` (`vision.md`, `architecture.md`, `data-model.md`, `integrations.md`, `api-contracts.md`) and the root `GLOSSARY.md`.
    - Check and update `docs/specs/FEAT-NNN-<slug>/{requirements,design,tasks}.md` to match the actual implementation.
-   - **Agent Environment Retro (`retro`):** update `l1dder/rules/*.mdc` (and run `npx l1dder sync`), `Makefile`, or `docs/adrs/`.
+   - **Agent Environment Retro (`retro`):** update `l1dder/rules/*.mdc` (and run `npx l1dder@latest sync`), `Makefile`, or `docs/adrs/`.
 4. **Block 4 (Human UAT Guide):**
    - Write a step-by-step manual testing guide for the human.
 5. ⛔ **STOP #2:** Show the Block 1–3 report (Standards & Spec verdicts, end-to-end E2E results, Found Defects table, synced docs, and `retro` findings) + Human UAT guide and ask: *"Please test sprint `SPRINT-NN` using the steps above and reply 'ok' (or share feedback to fix)."*

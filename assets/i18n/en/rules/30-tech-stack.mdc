@@ -5,7 +5,7 @@ alwaysApply: true
 
 # Project Technology Stack (Stack Rules)
 
-> **This file belongs to the `Stack` layer** and is customized for your project during `/l1-onboard`. Running `npx l1dder sync` preserves your changes to this file.
+> **This file belongs to the `Stack` layer** and is customized for your project during `/l1-onboard`. Running `npx l1dder@latest sync` preserves your changes to this file.
 
 ---
 
@@ -48,3 +48,9 @@ make test           # run unit / integration tests
 make test-e2e       # run E2E tests (if applicable)
 make ci             # lint + typecheck + test + build
 ```
+
+---
+
+## 4. Project Doctor Additions (Doctor additions)
+
+List project-specific checks that run during `TASK-NN.99` (`Doctor Checklist`) beyond the baseline `make ci`. The Doctor Checklist picks this list up. Examples: property-based tests, visual and responsive audits, security scans, database migration checks. An empty section means there are no extra checks.

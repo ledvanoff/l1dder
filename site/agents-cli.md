@@ -20,7 +20,7 @@ npx l1dder init --lang ru --agents cursor,claude --yes
 npx l1dder init --lang en --agents all --yes
 ```
 
-### `npx l1dder@latest update` (или `npx l1dder sync`) — Обновить весь фреймворк с проверкой `BREAKING CHANGES`
+### `npx l1dder@latest update` (или `npx l1dder@latest sync`) — Обновить весь фреймворк с проверкой `BREAKING CHANGES`
 Когда выходит новая версия `l1dder`, выполни одну команду:
 ```bash
 npx l1dder@latest update
@@ -106,13 +106,13 @@ npx l1dder skills update
    - **[DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail)**: `ponytail`, `ponytail-review`, `ponytail-audit`, `ponytail-debt`.
    - **[mattpocock/skills](https://github.com/mattpocock/skills)** (`Model-invoked` дисциплины): `grilling`, `domain-modeling`, `codebase-design`, `tdd`, `diagnosing-bugs`, `code-review`, `retro`, `prototype`, `writing-for-agents` (вместе со всеми их вспомогательными файлами `DEEPENING.md`, `DESIGN-IT-TWICE.md`, `tests.md`, `mocking.md`, `LOGIC.md`, `UI.md`, `GLOSSARY-FORMAT.md`, `ADR-FORMAT.md`).
    - Благодаря гибридному подходу (`bundled: true`) они **уже лежат внутри npm-пакета `l1dder`** и устанавливаются за долю секунды без интернета и VPN, но при желании легко обновляются из апстрима командой `npx l1dder skills update`.
-3. **`stack` (скиллы под конкретный стек проекта):** настраиваются во время `/l1-onboard` (или командой `npx l1dder skills add <repo> --skill <name>`), сохраняются в `l1dder/skills.json` и не затираются при `npx l1dder sync`.
+3. **`stack` (скиллы под конкретный стек проекта):** настраиваются во время `/l1-onboard` (или командой `npx l1dder skills add <repo> --skill <name>`), сохраняются в `l1dder/skills.json` и не затираются при `npx l1dder@latest sync`.
 
 ---
 
 ## 3. Куда именно устанавливаются файлы для каждого ИИ-агента
 
-При вызове `npx l1dder init --agents ...` (или `npx l1dder sync` / `npx l1dder skills install`) инсталлятор раскладывает нативные форматы правил и всех скиллов под каждый инструмент:
+При вызове `npx l1dder init --agents ...` (или `npx l1dder@latest sync` / `npx l1dder skills install`) инсталлятор раскладывает нативные форматы правил и всех скиллов под каждый инструмент:
 
 | ИИ-Агент | Флаг `--agents` | Какие файлы создаются в проекте |
 |----------|:---------------:|---------------------------------|
@@ -124,7 +124,7 @@ npx l1dder skills update
 | **OpenCode** | `opencode` | • `AGENTS.md`<br/>• `.agents/skills/<skill>/*` |
 | **Cline / Roo Code** | `cline` | • `.clinerules/l1dder.md`<br/>• `.roo/rules/l1dder.md`<br/>• `AGENTS.md` |
 
-> 💡 `l1dder/skills/` — единственный первоисточник: `npx l1dder sync` копирует его в папки скиллов выбранных агентов, поэтому правь скиллы там, а не в папках агентов. Cursor всегда читает `.agents/skills/`, а `.claude/skills/` — только с включённым Third-Party Imports, поэтому `cursor` + `claude` получает обе папки; `.cursor/skills/` используется, только если папка скиллов нужна одному Cursor.
+> 💡 `l1dder/skills/` — единственный первоисточник: `npx l1dder@latest sync` копирует его в папки скиллов выбранных агентов, поэтому правь скиллы там, а не в папках агентов. Cursor всегда читает `.agents/skills/`, а `.claude/skills/` — только с включённым Third-Party Imports, поэтому `cursor` + `claude` получает обе папки; `.cursor/skills/` используется, только если папка скиллов нужна одному Cursor.
 
 > 🩹 Команды не появились в меню `/`? Смотри [пошаговую инструкцию](/troubleshooting).
 

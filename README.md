@@ -57,7 +57,7 @@ Then open your AI agent chat and run `/l1-onboard`.
 | **Cline / Roo Code** | `cline` | `.clinerules/l1dder.md` + `.roo/rules/l1dder.md` + `AGENTS.md` |
 | **All Agents** | `all` | Installs for all supported agents at once |
 
-`l1dder/skills/` is the single source of truth: `npx l1dder sync` copies it into the skills folders of the selected agents, so edit skills there rather than in agent folders. Cursor always reads `.agents/skills/` and reads `.claude/skills/` only with Third-Party Imports enabled, so `cursor` + `claude` installs both; `.cursor/skills/` is used only when Cursor is the only agent with a skills folder.
+`l1dder/skills/` is the single source of truth: `npx l1dder@latest sync` copies it into the skills folders of the selected agents, so edit skills there rather than in agent folders. Cursor always reads `.agents/skills/` and reads `.claude/skills/` only with Third-Party Imports enabled, so `cursor` + `claude` installs both; `.cursor/skills/` is used only when Cursor is the only agent with a skills folder.
 
 ---
 

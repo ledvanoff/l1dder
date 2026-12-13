@@ -24,6 +24,7 @@ alwaysApply: true
      - **Risk:** `[1 line]`
   4. **Never cut:** validation at trust boundaries, error handling against data loss, security, memory cleanup, and explicit user requirements.
 - **Deep Modules (`codebase-design`):** maximize useful behavior behind a small, simple public interface (`Interface`) at a clean `Seam`. Apply the **Deletion Test** (delete pass-through wrappers; 1 adapter = speculative seam, 2 adapters = real seam).
+- **Module cohesion:** keep each module scannable and cohesive, without artificial file splitting just to hit an arbitrary line-count limit. The coherent logic of one module stays readable in one place, without jumping across a dozen tiny files.
 - **Ubiquitous Language (`domain-modeling`):** use identical domain terms across the root `GLOSSARY.md`, `docs/concept/`, specs, modules, and tests.
 
 ---
@@ -78,6 +79,8 @@ For every modified file:
 ---
 
 ## 7. Git Conventions
+
+Project-specific Git rules in `l1dder/rules/30-tech-stack.mdc` take precedence over the baseline defaults in this file.
 
 - Branches: `<type>/<scope>-TASK-NN.MM-<short-description>` (`feat`, `fix`, `chore`, `docs`, `refactor`).
 - Commits: `<type>(<scope>): <imperative description>`.

@@ -54,7 +54,7 @@ Cursor reads `.claude/skills/` only with the **Third-Party Imports** setting ena
 
 ### A teammate cloned the project and has no commands
 
-The agent folders were not committed. Commit them, or ask your teammate to run `npx l1dder sync` after cloning.
+The agent folders were not committed. Commit them, or ask your teammate to run `npx l1dder@latest sync` after cloning.
 
 ### Windows
 

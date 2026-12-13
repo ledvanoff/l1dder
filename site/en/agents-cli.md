@@ -20,7 +20,7 @@ npx l1dder init --lang en --agents cursor,claude --yes
 npx l1dder init --lang en --agents all --yes
 ```
 
-### `npx l1dder@latest update` (or `npx l1dder sync`) — Update Entire Framework with `BREAKING CHANGES` Guard
+### `npx l1dder@latest update` (or `npx l1dder@latest sync`) — Update Entire Framework with `BREAKING CHANGES` Guard
 When a new version of `l1dder` is released, run a single command:
 ```bash
 npx l1dder@latest update
@@ -105,7 +105,7 @@ Inside `l1dder/` sits **`l1dder/skills.json`**, organizing all skills into 3 cle
    - **[DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail)**: `ponytail`, `ponytail-review`, `ponytail-audit`, `ponytail-debt`.
    - **[mattpocock/skills](https://github.com/mattpocock/skills)** (`Model-invoked` engineering primitives): `grilling`, `domain-modeling`, `codebase-design`, `tdd`, `diagnosing-bugs`, `code-review`, `retro`, `prototype`, `writing-for-agents` (along with all companion reference files `DEEPENING.md`, `DESIGN-IT-TWICE.md`, `tests.md`, `mocking.md`, `LOGIC.md`, `UI.md`, `GLOSSARY-FORMAT.md`, `ADR-FORMAT.md`).
    - Because they are bundled (`bundled: true`), `npx l1dder init` installs them offline in milliseconds, while `npx l1dder skills update` lets you pull fresh upstream updates from GitHub anytime.
-3. **`stack` (project stack skills):** configured during `/l1-onboard` (or via `npx l1dder skills add <repo> --skill <name>`), stored in `l1dder/skills.json`, and preserved across `npx l1dder sync`.
+3. **`stack` (project stack skills):** configured during `/l1-onboard` (or via `npx l1dder skills add <repo> --skill <name>`), stored in `l1dder/skills.json`, and preserved across `npx l1dder@latest sync`.
 
 ---
 
@@ -121,6 +121,6 @@ Inside `l1dder/` sits **`l1dder/skills.json`**, organizing all skills into 3 cle
 | **OpenCode** | `opencode` | • `AGENTS.md`<br/>• `.agents/skills/<skill>/*` |
 | **Cline / Roo Code** | `cline` | • `.clinerules/l1dder.md`<br/>• `.roo/rules/l1dder.md`<br/>• `AGENTS.md` |
 
-> 💡 `l1dder/skills/` is the single source of truth: `npx l1dder sync` copies it into the skills folders of the selected agents, so edit skills there rather than in agent folders. Cursor always reads `.agents/skills/` and reads `.claude/skills/` only with Third-Party Imports enabled, so `cursor` + `claude` installs both; `.cursor/skills/` is used only when Cursor is the only agent with a skills folder.
+> 💡 `l1dder/skills/` is the single source of truth: `npx l1dder@latest sync` copies it into the skills folders of the selected agents, so edit skills there rather than in agent folders. Cursor always reads `.agents/skills/` and reads `.claude/skills/` only with Third-Party Imports enabled, so `cursor` + `claude` installs both; `.cursor/skills/` is used only when Cursor is the only agent with a skills folder.
 
 > 🩹 Commands didn't appear in the `/` menu? See the [step-by-step guide](/en/troubleshooting).

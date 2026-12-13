@@ -49,7 +49,7 @@
 | `l1dder/rules/00-methodology.mdc` | Core | Стандарт сквозных ID, список скиллов `/l1-*`, структура `docs/` |
 | `l1dder/rules/10-conventions.mdc` | Core | Универсальная философия кода (`ponytail` + `codebase-design`), секреты, `Makefile`, `diagnosing-bugs`, `tdd`, Git |
 | `l1dder/rules/20-workflow.mdc` | Core | Пошаговые алгоритмы всех цепочек, `Roadmap Gate`, матрица статусов |
-| `l1dder/rules/30-tech-stack.mdc` | **Stack** | Конкретный стек проекта (заполняется в `/l1-onboard`, не затирается при `npx l1dder sync`) |
+| `l1dder/rules/30-tech-stack.mdc` | **Stack** | Конкретный стек проекта (заполняется в `/l1-onboard`, не затирается при `npx l1dder@latest sync`) |
 | `l1dder/rules/40-skills-router.mdc` | **Stack** | Маршрутизатор управляющих, инженерных и стек-скиллов |
 | `l1dder/skills/l1-*/SKILL.md` | Core | 7 скиллов `L1DDER`: `l1-onboard`, `l1-idea`, `l1-feature`, `l1-planning`, `l1-task`, `l1-hotfix`, `l1-evo` |
 | `l1dder/skills/ponytail*/SKILL.md` | Core | 4 скилла `ponytail`: `ponytail`, `ponytail-review`, `ponytail-audit`, `ponytail-debt` |

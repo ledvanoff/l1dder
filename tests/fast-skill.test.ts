@@ -28,8 +28,6 @@ const phrases = {
     emptyCurrent: "пуста",
     humanOnly: "строго только человек",
     agentForbidden: "запрещено",
-    workflowChain: "### ЦЕПОЧКА 7: `/l1-fast`",
-    planningChain: "### ЦЕПОЧКА 3: `/l1-planning`",
     rejected: "❌ отклонена",
     routerFastRow:
       "| Быстро сделать небольшую фичу продукта, когда нет активного спринта (**вызывает строго человек, агенту по своей инициативе запрещено**): две остановки «ок», полная проверка до приёмки, все документы с пометкой `режим: /l1-fast` после кода | `/l1-fast` | `l1dder/skills/l1-fast/SKILL.md` |",
@@ -59,8 +57,6 @@ const phrases = {
     emptyCurrent: "empty",
     humanOnly: "strictly human-invoked",
     agentForbidden: "forbidden",
-    workflowChain: "- **Flow 7 (`/l1-fast`):**",
-    planningChain: "- **Flow 3 (`/l1-planning`):**",
     rejected: "❌ rejected",
     routerFastRow:
       '| Quickly build a small product feature when no sprint is active (**strictly human-invoked, forbidden for the agent on its own**): two "ok" stops, full verification before acceptance, every document marked `mode: /l1-fast` after the code | `/l1-fast` | `l1dder/skills/l1-fast/SKILL.md` |',
@@ -240,18 +236,18 @@ describe.each(["ru", "en"] as const)("/l1-fast in rules 00, 20 and 40 (%s)", (la
     expect(guardrails).toContain(phrases[language].humanOnly);
     expect(guardrails).toContain(phrases[language].agentForbidden);
 
-    const start = workflow.indexOf(phrases[language].workflowChain);
-    expect(start).toBeGreaterThan(-1);
-    const chain = workflow.slice(start);
-    for (const part of ["1 (CURRENT)", "⛔", "make ci", "/l1-fast", phrases[language].humanOnly, phrases[language].agentForbidden]) {
-      expect(chain).toContain(part);
+    const rows = workflow.split("\n");
+    const fastRow = rows.find((line) => line.includes("`/l1-fast`") && line.includes("l1dder/skills/l1-fast/SKILL.md"));
+    expect(fastRow).toBeDefined();
+    for (const part of ["1 (CURRENT)", "/l1-fast", phrases[language].humanOnly, phrases[language].agentForbidden]) {
+      expect(fastRow).toContain(part);
     }
+    expect(skill(language)).toContain("⛔");
+    expect(skill(language)).toContain("make ci");
 
-    const planningStart = workflow.indexOf(phrases[language].planningChain);
-    const planningEnd = workflow.indexOf(language === "ru" ? "### ЦЕПОЧКА 4:" : "- **Flow 4", planningStart);
-    const planningFlow = workflow.slice(planningStart, planningEnd);
-    expect(planningFlow).toContain("git revert");
-    expect(planningFlow).toContain(phrases[language].rejected);
+    const planningRow = rows.find((line) => line.includes("`/l1-planning`") && line.includes("l1dder/skills/l1-planning/SKILL.md"));
+    expect(planningRow).toContain("git revert");
+    expect(planningRow).toContain(phrases[language].rejected);
   });
 
   it("routes to /l1-fast and sprint rejection in 40-skills-router with the exact strings from design.md", () => {

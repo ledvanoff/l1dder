@@ -88,7 +88,7 @@ Created once at project start (via `/l1-onboard`) and **mandatorily kept up to d
 The single entry point after `npx l1dder init`. It runs six stages, one file each, and waits for "ok" at each:
 1. Detects `from-scratch` or `existing-code` mode and the first unfinished stage. In `existing-code` mode the code is the primary source of facts.
 2. Works out the concept: `docs/concept/idea.md` → `vision.md` → `architecture.md` (plus `integrations.md` and `api-contracts.md` if needed) → `data-model.md`. Each stage runs rounds of up to 7 questions with recommendations and the question "Move on or another round?".
-3. Derives the stack from the architecture: `l1dder/rules/30-tech-stack.mdc`, `40-skills-router.mdc`, `Makefile`, then runs `npx l1dder sync`.
+3. Derives the stack from the architecture: `l1dder/rules/30-tech-stack.mdc`, `40-skills-router.mdc`, `Makefile`, then runs `npx l1dder@latest sync`.
 4. Creates `docs/ideas.md`, `docs/backlog.md`, `docs/roadmap.md`, and `docs/README.md`.
 
 ### Flow 1: Idea Flow (`/l1-idea` → `docs/ideas.md`)

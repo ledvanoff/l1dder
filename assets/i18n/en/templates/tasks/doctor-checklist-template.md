@@ -24,7 +24,8 @@ Perform a complete technical audit of `SPRINT-NN` (`FEAT-NNN` ← `IDEA-NNN`), e
 ## 2. 4 Mandatory Blocks of the Doctor Checklist
 
 ### Block 1. Code & Repo Doctor + Two-Axis `code-review`
-- [ ] 1.1. Run `make ci` (`lint` + `typecheck` + `test` + `build`) with 0 errors.
+- [ ] 1.1. Run `make ci` (`lint` + `typecheck` + `test` + `build`) with 0 errors; every warning is either fixed or recorded in tech debt.
+  - [ ] Run the project checks listed under `Doctor additions` in `l1dder/rules/30-tech-stack.mdc` (property-based tests, visual audits, security scans, migration checks — whatever the project lists).
 - [ ] 1.2. Perform **Two-Axis Review**:
   - [ ] **Axis 1 (`Standards`):** compliance with `10-conventions.mdc`, `30-tech-stack.mdc`, Deep Modules (`codebase-design`), and `ponytail-audit` (0 leftover debug logs, dead files, or memory leaks).
   - [ ] **Axis 2 (`Spec`):** verify every Acceptance Criterion in `docs/specs/FEAT-NNN-<slug>/requirements.md`.
@@ -42,14 +43,17 @@ Perform a complete technical audit of `SPRINT-NN` (`FEAT-NNN` ← `IDEA-NNN`), e
 ### Block 3. Mandatory Living Docs Sync & `retro`
 - [ ] 3.1. Update `docs/concept/{idea,vision,architecture,data-model,integrations,api-contracts}.md` and the root `GLOSSARY.md`.
 - [ ] 3.2. Update `docs/specs/FEAT-NNN-<slug>/{requirements,design,tasks}.md` to match the actual implementation.
-- [ ] 3.3. Update `docs/adrs/` and `l1dder/rules/*.mdc` (and run `npx l1dder sync`) based on sprint lessons (`retro`).
+- [ ] 3.3. **Agent environment retro (`retro`):** record where the sprint wasted time (navigation, missing `Makefile` checks, wrong rules).
+  - **Project rules** — only `l1dder/rules/30-tech-stack.mdc` and `l1dder/rules/40-skills-router.mdc`, then `npx l1dder@latest sync`. Domain terms stay in the root `GLOSSARY.md`.
+  - **Methodology rules** (`00-methodology.mdc`, `10-conventions.mdc`, `20-workflow.mdc`, bundled skills) — only via `/l1-evo`. Do not edit core rules in place: `sync` overwrites them or raises a manifest conflict.
+  - Update `docs/adrs/` when the sprint made an architectural decision.
 
 ### Block 4. Human UAT & Cascading Closure
 - [ ] 4.1. Present the Block 1–3 report, Found Defects table, and step-by-step Human UAT instructions at `⛔ STOP #2`.
 - [ ] 4.2. ⛔ **STOP #2:** Wait for human UAT results and explicit `"ok"`. Triage feedback:
   - **defect** (broken or diverges from spec/expectation) → log in "Found Defects", fix here (`RED → GREEN`), run `make ci`, and re-run E2E until green;
   - **new capability** (not in the spec) → do not implement in `.99`; ask the human whether to append to a related idea or create a new one via `/l1-idea`.
-- [ ] 4.3. After human `"ok"`, cascade `✅ realized` across all 6 files (`summary.md`, `SPRINT README.md`, `tasks.md`, `docs/backlog.md`, `docs/roadmap.md`, `docs/ideas.md`).
+- [ ] 4.3. After human `"ok"`, cascade `✅ realized` across all 6 files (`summary.md`, `SPRINT README.md`, `tasks.md`, `docs/backlog.md`, `docs/roadmap.md`, `docs/ideas.md`). In `docs/roadmap.md`, move `SPRINT-NN` into the table `4. Completed Sprints` and promote the next sprint to `1 (CURRENT)`.
 
 ---
 
@@ -67,7 +71,7 @@ Perform a complete technical audit of `SPRINT-NN` (`FEAT-NNN` ← `IDEA-NNN`), e
 
 | # | Criterion | Verification Method |
 |---|-----------|---------------------|
-| 1 | Full quality and build pipeline passes with 0 errors | `make ci` |
+| 1 | Full quality and build pipeline passes with 0 errors; every warning is either fixed or recorded in tech debt | `make ci` |
 | 2 | Automated checks pass | `make test-e2e` (if present) |
 | 3 | Approved end-to-end E2E scenarios pass with a green re-run and all defects closed | Live agent run per `doctor-e2e-scenarios-template.md` |
 | 4 | Long-term documentation (`concept/`, `specs/`, `adrs/`, `l1dder/rules/`) is synced | Block 3 audit + `git status` |

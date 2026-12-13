@@ -33,7 +33,7 @@ Present the evolution plan:
 
 ## STEP 3: Phase 2 (`Implement` with Full Sync) *(ONLY after first `"ok"`)*
 
-Update the approved files in `l1dder/` and run `npx l1dder sync` so all configured agent folders stay in sync.
+Update the approved files in `l1dder/` and run `npx l1dder@latest sync` so all configured agent folders stay in sync.
 
 ---
 

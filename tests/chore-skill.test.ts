@@ -16,7 +16,6 @@ const phrases = {
     atTheEnd: "в конец `docs/backlog.md`",
     glossaryArticle: "## Служебная правка (`CHORE-NNN` и `/l1-chore`)",
     glossaryBacklogItem: "4. **Журнал служебных правок (`CHORE-NNN`)**",
-    workflowChain: "### ЦЕПОЧКА 6: `/l1-chore`",
   },
   en: {
     purpose: "## What this command is for",
@@ -27,7 +26,6 @@ const phrases = {
     atTheEnd: "to the end of `docs/backlog.md`",
     glossaryArticle: "## Chore (`CHORE-NNN` & `/l1-chore`)",
     glossaryBacklogItem: "4. **Chore Log (`CHORE-NNN`)**",
-    workflowChain: "- **Flow 6 (`/l1-chore`):**",
   },
 };
 
@@ -121,14 +119,14 @@ describe.each(["ru", "en"] as const)("CHORE-NNN in templates, rules and glossary
     expect(glossary).toContain(phrases[language].glossaryBacklogItem);
   });
 
-  it("describes the /l1-chore flow in 20-workflow", () => {
-    const workflow = asset(language, "rules/20-workflow.mdc");
-    const start = workflow.indexOf(phrases[language].workflowChain);
-    expect(start).toBeGreaterThan(-1);
-    const chain = workflow.slice(start);
-    expect(chain).toContain("CHORE-NNN");
-    expect(chain).toContain("⛔");
-    expect(chain).toContain("make ci");
+  it("points /l1-chore at its skill and CHORE-NNN in the 20-workflow map", () => {
+    const row = asset(language, "rules/20-workflow.mdc")
+      .split("\n")
+      .find((line) => line.includes("`/l1-chore`") && line.includes("l1dder/skills/l1-chore/SKILL.md"));
+    expect(row).toBeDefined();
+    expect(row).toContain("CHORE-NNN");
+    expect(skill(language)).toContain("⛔");
+    expect(skill(language)).toContain("make ci");
   });
 });
 

@@ -46,7 +46,7 @@ npx l1dder init --lang ru --agents cursor,claude --yes
 - `cline` — Cline / Roo Code (`.clinerules/l1dder.md` + `.roo/rules/l1dder.md`)
 - `all` — установить сразу для всех популярных агентов
 
-`l1dder/skills/` — единственный первоисточник: `npx l1dder sync` копирует его в папки скиллов выбранных агентов, поэтому правь скиллы там, а не в папках агентов. Cursor всегда читает `.agents/skills/`, а `.claude/skills/` — только с включённым Third-Party Imports, поэтому `cursor` + `claude` получает обе папки; `.cursor/skills/` используется, только если папка скиллов нужна одному Cursor.
+`l1dder/skills/` — единственный первоисточник: `npx l1dder@latest sync` копирует его в папки скиллов выбранных агентов, поэтому правь скиллы там, а не в папках агентов. Cursor всегда читает `.agents/skills/`, а `.claude/skills/` — только с включённым Third-Party Imports, поэтому `cursor` + `claude` получает обе папки; `.cursor/skills/` используется, только если папка скиллов нужна одному Cursor.
 
 ### Шаг 2. Запустить онбординг в чате агента
 

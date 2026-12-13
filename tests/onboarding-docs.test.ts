@@ -7,18 +7,15 @@ import { buildEntryPointSummary } from "../src/agents.js";
 const asset = (language: string, path: string) =>
   readFileSync(fileURLToPath(new URL(`../assets/i18n/${language}/${path}`, import.meta.url)), "utf-8");
 
-// RU keeps a full section per chain, EN keeps a one-line summary per flow.
-const chainZero = {
-  ru: (rules: string) => rules.slice(rules.indexOf("### ЦЕПОЧКА 0"), rules.indexOf("### ЦЕПОЧКА 1")),
-  en: (rules: string) => rules.split("\n").find((line) => line.startsWith("- **Flow 0")) ?? "",
-};
+const onboardRow = (rules: string) =>
+  rules.split("\n").find((line) => line.includes("`/l1-onboard`") && line.includes("l1dder/skills/l1-onboard/SKILL.md")) ?? "";
 
 describe.each([
   ["ru", "концепт", ["Фаза концепта", "Этап концепта", "Разбор ответа"]],
   ["en", "concept", ["Concept phase", "Concept stage", "Answer review"]],
 ] as const)("onboarding docs (%s)", (language, concept, terms) => {
   it("workflow rule describes the concept before the stack", () => {
-    const chain = chainZero[language](asset(language, "rules/20-workflow.mdc"));
+    const chain = onboardRow(asset(language, "rules/20-workflow.mdc"));
     expect(chain).toContain("idea.md");
     expect(chain.indexOf("idea.md")).toBeLessThan(chain.indexOf("30-tech-stack.mdc"));
   });

@@ -88,7 +88,7 @@ flowchart TB
 Единая точка старта после `npx l1dder init`. Проходит шесть этапов, по одному файлу, и на каждом ждёт «ок»:
 1. Определяет режим (`from-scratch` для нового проекта или `existing-code` для существующего репозитория) и первый незавершённый этап. В режиме `existing-code` первоисточник фактов — код.
 2. Прорабатывает концепт: `docs/concept/idea.md` → `vision.md` → `architecture.md` (при необходимости `integrations.md` и `api-contracts.md`) → `data-model.md`. На каждом этапе раунды до 7 вопросов с рекомендациями и вопрос «Идём дальше или ещё раунд?».
-3. Выводит из архитектуры стек: `l1dder/rules/30-tech-stack.mdc`, `40-skills-router.mdc`, `Makefile`, затем `npx l1dder sync`.
+3. Выводит из архитектуры стек: `l1dder/rules/30-tech-stack.mdc`, `40-skills-router.mdc`, `Makefile`, затем `npx l1dder@latest sync`.
 4. Создаёт `docs/ideas.md`, `docs/backlog.md`, `docs/roadmap.md` и `docs/README.md`.
 
 ---
@@ -180,7 +180,7 @@ flowchart TB
 3. **Обязательное обновление долгосрочной документации (Living Docs Sync + `retro`):**
    - актуализация `docs/concept/*` (`vision.md`, `architecture.md`, `data-model.md`, `integrations.md`, `api-contracts.md`);
    - актуализация спеки `docs/specs/FEAT-NNN-<slug>/` под фактическую реализацию;
-   - актуализация правил `l1dder/rules/*.mdc` (с синхронизацией через `npx l1dder sync`) и ADR (`docs/adrs/`).
+   - актуализация правил `l1dder/rules/*.mdc` (с синхронизацией через `npx l1dder@latest sync`) и ADR (`docs/adrs/`).
 4. **Приёмочное тестирование человеком (Human UAT):**
    - Агент показывает отчёт по Блокам 1–3, таблицу найденных и закрытых дефектов и пошаговый сценарий ручной проверки на ⛔ **СТОП №2**. Замечания человека делятся на дефект (фикс здесь же) и новую возможность (не делается в `.99`, оформляется через `/l1-idea`).
    - После ручной проверки и «ок» от человека спринт закрывается (`✅ реализована`), а статусы каскадно обновляются в `docs/backlog.md`, `docs/roadmap.md` и `docs/ideas.md`.
