@@ -38,7 +38,7 @@
 | `TASK-06.01` | `FEAT-007.01` | Шаблон `doctor-e2e-scenarios-template.md`, обновлённый `doctor-checklist-template.md` (сквозной E2E, таблица дефектов, UAT-разбор, логин/2FA) и Ветка Б `l1-task` на RU/EN + контрактные тесты | `feat` | ✅ реализована | [plan](tasks/TASK-06.01-doctor-e2e-templates/plan.md) | [summary](tasks/TASK-06.01-doctor-e2e-templates/summary.md) |
 | `TASK-06.02` | `FEAT-007.02` | Скилл `/l1-sprint` на RU и EN, регистрация в `skills.json`, `src/agents.ts` и `src/installer.ts` + контрактные и CLI-тесты | `feat` | ✅ реализована | [plan](tasks/TASK-06.02-sprint-skill/plan.md) | [summary](tasks/TASK-06.02-sprint-skill/summary.md) |
 | `TASK-06.03` | `FEAT-007.03` | Развилка `/l1-sprint` (по умолчанию) vs `/l1-task` (на ручнике) в `00/20/40`, `GLOSSARY.md`, `l1-planning`, `sprint-template.md` и сверка шагов `agent` для будущего релиза | `feat` | ✅ реализована | [plan](tasks/TASK-06.03-sprint-rules-and-planning/plan.md) | [summary](tasks/TASK-06.03-sprint-rules-and-planning/summary.md) |
-| `TASK-06.04` | `FEAT-007.04` | Документация `/l1-sprint` и сквозного E2E простым языком в `README.md`, `METHODOLOGY.md`, `user-guide/*`, `onboarding/*` и на сайте | `docs` | 📋 запланирована | — | — |
+| `TASK-06.04` | `FEAT-007.04` | Документация `/l1-sprint` и сквозного E2E простым языком в `README.md`, `METHODOLOGY.md`, `user-guide/*`, `onboarding/*` и на сайте | `docs` | ✅ реализована | [plan](tasks/TASK-06.04-sprint-docs/plan.md) | [summary](tasks/TASK-06.04-sprint-docs/summary.md) |
 | `TASK-06.99` | `FEAT-007.99` | **Гигиена спринта и Doctor Checklist (E2E + UAT + Docs Sync)** *(Обязательная)*: автономные сквозные E2E-прогоны `/l1-sprint` и Doctor E2E в песочнице на 2 живых моделях | `chore` | 📋 запланирована | — | — |
 
 ---

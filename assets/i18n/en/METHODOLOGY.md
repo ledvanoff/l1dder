@@ -3,7 +3,7 @@
 > **Philosophy:** The AI agent handles execution mechanics and self-verification. The human owns intent, priorities, and quality acceptance.
 > **Core Invariant:** The Roadmap (`docs/roadmap.md`) is the Single Source of Truth. Nothing is built outside the Roadmap (except `/l1-hotfix` for urgent bugs, `/l1-chore` for changes to the project itself, and `/l1-fast` — strictly human-invoked for a small product feature while position `1 (CURRENT)` is empty).
 
-**L1DDER** defines a closed-loop Spec-driven development lifecycle with AI coding agents: from onboarding (`/l1-onboard`) and raw ideas in the Idea Bank (`/l1-idea`) to specifications in the Backlog (`/l1-feature`), scheduling in the Roadmap (`/l1-planning`), step-by-step sprint execution (`/l1-task`), and mandatory sprint hygiene (`Doctor Checklist`) at the end of every sprint.
+**L1DDER** defines a closed-loop Spec-driven development lifecycle with AI coding agents: from onboarding (`/l1-onboard`) and raw ideas in the Idea Bank (`/l1-idea`) to specifications in the Backlog (`/l1-feature`), scheduling in the Roadmap (`/l1-planning`), sprint execution (autonomously by default via `/l1-sprint`, or step by step in manual mode via `/l1-task`), and mandatory sprint hygiene (`Doctor Checklist`) at the end of every sprint.
 
 ---
 
@@ -107,17 +107,19 @@ The single entry point after `npx l1dder init`. It runs six stages, one file eac
 3. After `"ok"`, updates `docs/roadmap.md`, assigns `SPRINT-NN` and `TASK-NN.01..99` in `docs/backlog.md` (`🗓 scheduled`), and creates `docs/sprints/SPRINT-NN-<slug>/README.md`.
 4. **Rejecting the current sprint:** if the team decides to abandon the active sprint at `1 (CURRENT)`, `/l1-planning` shows its commits and uncommitted changes (`⛔ STOP`), and after `"ok"` rolls back the code with `git revert` without rewriting history, keeps the sprint and task documents as a record with status `❌ rejected`, and frees `1 (CURRENT)`.
 
-### Flow 4: Task & Sprint Hygiene Flow (`/l1-task`)
-- **Regular tasks (`TASK-NN.01 .. TASK-NN.K`)** follow the **Two-Approval Rule**:
+### Flow 4: Sprint Execution & Hygiene (`/l1-sprint` default path & `/l1-task` manual mode)
+Once `SPRINT-NN` sits at `1 (CURRENT)` in `docs/roadmap.md`, you have two paths:
+- **`/l1-sprint` (default path — autonomous sprint execution):** the human approves 3–5 end-to-end E2E scenarios at `⛔ STOP #1` (saved in `SPRINT README.md`) → the agent autonomously completes every `TASK-NN.01 .. TASK-NN.K` (writing full `plan.md` & `summary.md` marked `Mode | /l1-sprint`, `tdd`, `ponytail`, `make ci`, `ponytail-review`, tracker sync, and per-task commits) plus Blocks 1–3 of `TASK-NN.99` until a green E2E re-run → stops at `⛔ STOP #2` (Human UAT). If interrupted mid-sprint, re-running `/l1-sprint` inspects `SPRINT README.md`, `git status`, and `git log` and resumes from the unfinished task without repeating `⛔ STOP #1`.
+- **`/l1-task` (manual mode):** regular tasks (`TASK-NN.01 .. TASK-NN.K`) follow the **Two-Approval Rule**:
   1. `Plan` (`plan.md`) → `⛔ STOP #1` (wait for `"ok"`).
   2. `Implement` (strictly within Scope, `Edit → Sanitize → Verify`, vertical TDD at seams).
   3. `Self-check` (DoD commands + `ponytail-review`) → `⛔ STOP #2` (DoD table + 2-line `Ponytail skipped / Risk` footer, wait for `"ok"`).
   4. `Confirm & Record` (`summary.md` + status sync across 4 files).
 - **Mandatory final sprint task (`TASK-NN.99` — `Doctor Checklist`):**
   1. *Code & Repo Doctor* (`make ci` + 2-axis `code-review` + `ponytail-audit` + `ponytail-debt`).
-  2. *Agent E2E Verification* (`make test-e2e` + live scenario walk-through).
+  2. *Agent End-to-End E2E Verification* (`make test-e2e` if present + all approved scenarios from `doctor-e2e-scenarios-template.md` with concrete numbers, `E2E-` data prefix, login/2FA stop guard, Found Defects table, `RED → GREEN`, and a green re-run strictly before Human UAT).
   3. *Living Docs Sync + `retro`* (mandatory update of `docs/concept/*`, `docs/specs/*`, `docs/adrs/*`, and `l1dder/rules/*.mdc`).
-  4. *Human UAT* (step-by-step manual test guide for the human at `⛔ STOP #2`, followed by cascading closure `TASK-NN.99 ✅ → SPRINT-NN ✅ → FEAT-NNN ✅ → IDEA-NNN ✅`).
+  4. *Human UAT* (Found Defects table + step-by-step manual test guide at `⛔ STOP #2`; defects are fixed here, new capabilities go to `/l1-idea`; after `"ok"`, cascading closure `TASK-NN.99 ✅ → SPRINT-NN ✅ → FEAT-NNN ✅ → IDEA-NNN ✅`).
 
 ### Flow 5: Hotfix Exception (`/l1-hotfix`)
 Reproduces an urgent bug first (`RED Gate` — `diagnosing-bugs`), gets `"ok"` on a concise chat plan, applies the minimal fix (`GREEN` + `make ci`), and logs `HOTFIX-NNN` in `docs/backlog.md`.

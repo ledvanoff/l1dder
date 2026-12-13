@@ -66,9 +66,20 @@ flowchart LR
 
 ---
 
-## ⚙️ Button 4: `/l1-task` — Task Execution & Mandatory `Doctor Checklist`
+## 🏃 Button 4: `/l1-sprint` (Default Path) & `/l1-task` (Manual Mode) — Sprint Execution & `Doctor Checklist`
 
-### Part A: Regular Task (`TASK-NN.01 .. TASK-NN.K`) — Two-Approval Rule
+Once `SPRINT-NN` is placed at `1 (CURRENT)` via `/l1-planning`, you have **two paths**:
+
+1. **`/l1-sprint` — default path (autonomous through final acceptance):**
+   - You approve 3–5 end-to-end E2E scenarios (`⛔ STOP #1`, saved in `SPRINT README.md`).
+   - The agent then **autonomously** completes every `TASK-NN.01 .. TASK-NN.K` (writing full `plan.md` & `summary.md` marked `Mode | /l1-sprint`, following `tdd`, `ponytail`, `make ci`, `ponytail-review`, and committing each task) plus Blocks 1–3 of `TASK-NN.99` (two-axis `code-review`, audit, end-to-end E2E fixing defects until a green re-run, living docs sync, and `retro`).
+   - It stops at **`⛔ STOP #2` (`TASK-NN.99` Human UAT)** so you can review the automated E2E results and test the finished sprint.
+   - **What if `/l1-sprint` gets interrupted mid-sprint (internet disconnect, timeout, IDE closed):**
+     - in the same chat, simply say *"you stopped, please continue"*;
+     - in a fresh chat, run **`/l1-sprint`** again — the agent inspects `SPRINT README.md`, `git status`, and `git log`, **skips a duplicate `⛔ STOP #1`** for already approved scenarios, skips closed tasks (`✅ realized`), and resumes the interrupted `🚧 in-progress` task from where it stopped.
+2. **`/l1-task` — manual mode:** step-by-step execution one task at a time with two stops per task if you want full control over every plan and code diff. You can switch between `/l1-sprint` and `/l1-task` anytime.
+
+### Part A: Regular Task (`TASK-NN.01 .. TASK-NN.K`) in `/l1-task` — Two-Approval Rule
 
 ```mermaid
 flowchart LR
@@ -90,7 +101,7 @@ flowchart LR
 ```mermaid
 flowchart TB
     B1["🧹 BLOCK 1: Code & Repo Doctor<br/>• make ci (0 errors)<br/>• Two-axis review (Standards vs Spec)<br/>• ponytail-audit & ponytail-debt"]
-    B2["🌐 BLOCK 2: Agent E2E Verification<br/>• Agent launches app & verifies all sprint scenarios"]
+    B2["🌐 BLOCK 2: Agent End-to-End E2E Verification<br/>• 3–5 end-to-end scenarios with concrete numbers (E2E-)<br/>• Every ❌ → Found Defects → RED→GREEN → green re-run before UAT<br/>• Login/2FA wall → stop & ask human to sign in"]
     B3["📚 BLOCK 3: Living Docs Sync & Retro<br/>• Updates docs/concept/ & docs/specs/<br/>• Updates l1dder/rules/ & syncs agents"]
     B4["👤 BLOCK 4: Human UAT<br/>• Step-by-step manual testing instructions<br/>• ⛔ STOP #2: waits for your 'ok'"]
     CLOSE["🎉 CASCADING CLOSURE<br/>TASK-NN.99 ✅ → SPRINT-NN ✅ → FEAT-NNN ✅ → IDEA-NNN ✅"]

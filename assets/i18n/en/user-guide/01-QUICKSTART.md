@@ -26,7 +26,7 @@ Then open your agent chat and run:
 ```text
 /l1-onboard
 ```
-The agent walks you through six stages: idea, vision, architecture, data model, stack, Idea Bank and roadmap. At each stage it asks up to 7 questions with ready recommendations and asks whether to move on or discuss more. It proposes the stack only after the architecture and records it in `l1dder/rules/30-tech-stack.mdc`. All slash commands (`/l1-onboard`, `/l1-idea`, `/l1-feature`, `/l1-planning`, `/l1-task`, `/l1-hotfix`, `/l1-chore`, `/l1-fast`, `/l1-evo`) are ready in your chat.
+The agent walks you through six stages: idea, vision, architecture, data model, stack, Idea Bank and roadmap. At each stage it asks up to 7 questions with ready recommendations and asks whether to move on or discuss more. It proposes the stack only after the architecture and records it in `l1dder/rules/30-tech-stack.mdc`. All slash commands (`/l1-onboard`, `/l1-idea`, `/l1-feature`, `/l1-planning`, `/l1-sprint`, `/l1-task`, `/l1-hotfix`, `/l1-chore`, `/l1-fast`, `/l1-evo`) are ready in your chat.
 
 ---
 
@@ -49,7 +49,7 @@ Suppose we are building a knowledge base web app and you get an idea: *"I want i
 - **Agent:** Places **`SPRINT-02`** (`FEAT-002` ← `IDEA-002`) at **`1 (CURRENT)`** in `docs/roadmap.md` and assigns `TASK-02.01`, `TASK-02.02`, `TASK-02.99`.
 - **You:** `ok` → `docs/roadmap.md` updated and `docs/sprints/SPRINT-02-catalog-search/README.md` created.
 
-### 💬 Scene 4: Executing Tasks & Sprint Doctor (`/l1-task`)
-- **You:** `/l1-task`
-- **Agent:** Reads `docs/roadmap.md`, writes `plan.md` for `TASK-02.01`, stops at **⛔ STOP #1** (`ok`), implements code & tests, runs self-check, stops at **⛔ STOP #2** (`ok`), writes `summary.md`, and marks `TASK-02.01` as `✅ realized`.
-- When regular tasks finish, `/l1-task` runs **`TASK-02.99` (`Doctor Checklist`)**: runs `make ci`, 2-axis review, E2E checks, syncs living docs (`docs/concept/`, `l1dder/rules/`), and gives you a Human UAT checklist. After your `"ok"`, `SPRINT-02`, `FEAT-002`, and `IDEA-002` cascade to `✅ realized`!
+### 💬 Scene 4: Sprint Execution & Doctor (`/l1-sprint` default path or `/l1-task` manual mode)
+- **Default path (`/l1-sprint`):** the agent proposes 3–5 end-to-end E2E acceptance scenarios (`⛔ STOP #1`), after your `"ok"` autonomously completes every task `TASK-02.01 .. TASK-02.02` (with full `plan.md`, `summary.md`, and per-task commits) plus Blocks 1–3 of `TASK-02.99` (review, audit, automated E2E with fixes until a green re-run), and stops at `⛔ STOP #2` (Human UAT).
+- **Manual mode (`/l1-task`):** if you want to approve every task one by one (two `"ok"` stops per task), invoke `/l1-task` for each task in order.
+- After your final `"ok"` on Human UAT in `TASK-02.99`, `SPRINT-02`, `FEAT-002`, and `IDEA-002` cascade to `✅ realized`!

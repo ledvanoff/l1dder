@@ -154,3 +154,40 @@ describe.each(["ru", "en"] as const)("/l1-sprint in rules, glossary, l1-planning
     expect(template).toContain("| E1 |");
   });
 });
+
+describe.each(["ru", "en"] as const)("/l1-sprint and resume guidance in docs (%s)", (language) => {
+  const resumeMention = language === "ru" ? /прервал|обрыв|продолжай/iu : /interrupt|disconnect|resume/iu;
+
+  it.each([
+    "README.md",
+    "METHODOLOGY.md",
+    "onboarding/continue-project.md",
+    "user-guide/README.md",
+    "user-guide/01-QUICKSTART.md",
+    "user-guide/02-FLOWS-IN-DETAIL.md",
+    "user-guide/03-CHEATSHEET.md",
+  ])("mentions /l1-sprint alongside /l1-task in %s", (path) => {
+    const text = readAsset(language, path);
+    expect(text).toContain("/l1-sprint");
+    expect(text).toContain("/l1-task");
+  });
+
+  it("explains what to do if /l1-sprint is interrupted mid-sprint in 02-FLOWS-IN-DETAIL and 03-CHEATSHEET", () => {
+    for (const path of ["user-guide/02-FLOWS-IN-DETAIL.md", "user-guide/03-CHEATSHEET.md"]) {
+      const text = readAsset(language, path);
+      expect(text).toMatch(resumeMention);
+    }
+  });
+});
+
+describe("/l1-sprint in root README and site files", () => {
+  it.each([
+    "README.md",
+    "site/agents-cli.md",
+    "site/en/agents-cli.md",
+    "site/.vitepress/seo.mts",
+  ])("mentions /l1-sprint in %s", (path) => {
+    const text = readFileSync(fileURLToPath(new URL(`../${path}`, import.meta.url)), "utf-8");
+    expect(text).toContain("/l1-sprint");
+  });
+});
