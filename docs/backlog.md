@@ -19,7 +19,7 @@
 | [`FEAT-006`](#feat-006) | Режим `/l1-fast` и отклонение текущего спринта | [`IDEA-005`](./ideas.md#idea-005) | P2 | ✅ реализована | [`FEAT-006`](./specs/FEAT-006-fast-mode/) | [`SPRINT-05`](./sprints/SPRINT-05-fast-mode/README.md) |
 | [`FEAT-007`](#feat-007) | Автономный прогон спринта (`/l1-sprint`) и сквозные E2E-сценарии Doctor | [`IDEA-010`](./ideas.md#idea-010) | P0 | ✅ реализована | [`FEAT-007`](./specs/FEAT-007-sprint-mode/) | [`SPRINT-06`](./sprints/SPRINT-06-sprint-mode/README.md) |
 | [`FEAT-008`](#feat-008) | Боевая полировка L1DDER: безопасный `sync`, разделение словарей, гигиена правил/скиллов, похудение контекста и простое объяснение фич | [`IDEA-009`](./ideas.md#idea-009) | P0 | ✅ реализована | [`FEAT-008`](./specs/FEAT-008-battle-polish/) | [`SPRINT-07`](./sprints/SPRINT-07-battle-polish/README.md) |
-| [`FEAT-009`](#feat-009) | Адаптерный слой для встроенных скиллов (`L1DDER Skill Adapter`), `assets/skills-core/` и `make skills-sync` | [`IDEA-007`](./ideas.md#idea-007) | P1 | 🗓 запланирована | [`FEAT-009`](./specs/FEAT-009-skills-adapter/) | [`SPRINT-08`](./sprints/SPRINT-08-skills-adapter/README.md) |
+| [`FEAT-009`](#feat-009) | Адаптерный слой для встроенных скиллов (`L1DDER Skill Adapter`), `assets/skills-core/` и `make skills-sync` | [`IDEA-007`](./ideas.md#idea-007) | P1 | 🚧 реализация | [`FEAT-009`](./specs/FEAT-009-skills-adapter/) | [`SPRINT-08`](./sprints/SPRINT-08-skills-adapter/README.md) |
 
 ---
 
@@ -240,10 +240,10 @@
 | **Родительская идея** | [`IDEA-007`](./ideas.md#idea-007) |
 | **Папка спецификации** | [`docs/specs/FEAT-009-skills-adapter/`](./specs/FEAT-009-skills-adapter/) |
 | **Приоритет** | `P1` |
-| **Статус фичи** | `🗓 запланирована` |
+| **Статус фичи** | `🚧 реализация` |
 | **Назначенные спринты** | `SPRINT-08` |
 
-#### Спринт: `SPRINT-08` — Адаптерный слой `L1DDER Skill Adapter`, `assets/skills-core/` и `make skills-sync` (`📋 запланирована`)
+#### Спринт: `SPRINT-08` — Адаптерный слой `L1DDER Skill Adapter`, `assets/skills-core/` и `make skills-sync` (`🚧 реализация`)
 - **ID спринта:** `SPRINT-08`
 - **Родительские ID:** `FEAT-009` → `IDEA-007`
 - **Документ спринта:** [`docs/sprints/SPRINT-08-skills-adapter/README.md`](./sprints/SPRINT-08-skills-adapter/README.md)
@@ -251,7 +251,7 @@
 
 | ID шага спеки | ID задачи спринта | Название задачи | Тип | Статус | Plan | Summary |
 |:-------------:|:-----------------:|-----------------|:---:|--------|------|---------|
-| `FEAT-009.01` | `TASK-08.01` | Блок `## L1DDER Skill Adapter` в `src/agents.ts` (`buildEntryPointSummary` RU/EN) + перенос проверок `retro` из `workflow-hygiene.test.ts` + тесты `Seam 1` (`tests/skills-adapter.test.ts`) | `feat` | 📋 запланирована | — | — |
+| `FEAT-009.01` | `TASK-08.01` | Блок `## L1DDER Skill Adapter` в `src/agents.ts` (`buildEntryPointSummary` RU/EN) + перенос проверок `retro` из `workflow-hygiene.test.ts` + тесты `Seam 1` (`tests/skills-adapter.test.ts`) | `feat` | ✅ реализована | [plan](./sprints/SPRINT-08-skills-adapter/tasks/TASK-08.01-skill-adapter-block/plan.md) | [summary](./sprints/SPRINT-08-skills-adapter/tasks/TASK-08.01-skill-adapter-block/summary.md) |
 | `FEAT-009.02` | `TASK-08.02` | Поддержка общей папки `assets/skills-core/` в `src/assets.ts`, скрипт `scripts/sync-upstream-skills.mjs`, лок-файл `assets/upstream-skills.json`, цель `make skills-sync` и тесты `Seam 3` | `feat` | 📋 запланирована | — | — |
 | `FEAT-009.03` | `TASK-08.03` | Прогон `make skills-sync` на свежих коммитах `DietrichGebert/ponytail` и `mattpocock/skills`, удаление дублей из `assets/i18n/{ru,en}/skills/`, аудит frontmatter и раскладки по всем 7 агентам (`tests/bundled-skills.test.ts`, `Seam 2`) | `feat` | 📋 запланирована | — | — |
 | `FEAT-009.04` | `TASK-08.04` | `ADR-0002` (supersedes `ADR-0001`), обновление `docs/concept/architecture.md`, `l1dder/rules/30-tech-stack.mdc`, гайдов/сайта (`skills update --remote`) и сверка заготовки релиза | `docs` | 📋 запланирована | — | — |

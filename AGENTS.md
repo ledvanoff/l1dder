@@ -80,4 +80,14 @@
 - `l1dder/rules/20-workflow.mdc` — пошаговые алгоритмы цепочек и статусы
 - `l1dder/rules/30-tech-stack.mdc` — технологический стек проекта и команды `Makefile`
 - `l1dder/rules/40-skills-router.mdc` — маршрутизатор скиллов
+
+## L1DDER Skill Adapter
+При работе встроенных скиллов (`ponytail*`, `mattpocock/skills`) всегда применяй пути и правила L1DDER:
+- **Tracker:** `docs/backlog.md` (`FEAT-NNN`, `TASK-NN.MM`, `HOTFIX-NNN`, `CHORE-NNN`)
+- **Specs:** `docs/specs/FEAT-NNN-<slug>/{requirements,design,tasks}.md`
+- **Domain Glossary:** корневой `GLOSSARY.md` (словарь методологии — `l1dder/METHODOLOGY-GLOSSARY.md`, в проекте не править)
+- **ADRs:** `docs/adrs/ADR-NNNN-<slug>.md` (шаблон `l1dder/templates/adrs/`)
+- **Standards:** `l1dder/rules/10-conventions.mdc` и `l1dder/rules/30-tech-stack.mdc`
+- **Retro target:** проектные правила пиши только в `l1dder/rules/30-tech-stack.mdc` и `l1dder/rules/40-skills-router.mdc` (+ `npx l1dder@latest sync`); правки методологии — через `/l1-evo`
+- **Debt scan (`ponytail-debt`):** исключай `l1dder/`, `docs/`, `.cursor/`, `.claude/`, `.agents/`
 <!-- l1dder:end -->

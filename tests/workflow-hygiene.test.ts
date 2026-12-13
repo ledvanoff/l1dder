@@ -3,6 +3,8 @@ import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 
+import { buildEntryPointSummary } from "../src/agents.js";
+
 const asset = (language: "ru" | "en", path: string) =>
   readFileSync(fileURLToPath(new URL(`../assets/i18n/${language}/${path}`, import.meta.url)), "utf-8");
 
@@ -138,15 +140,13 @@ describe.each(["ru", "en"] as const)("workflow hygiene (%s)", (language) => {
     expect(checklist).toContain(phrase.completed);
   });
 
-  it("sends project rules to 30/40 and methodology changes to /l1-evo in retro", () => {
-    const retro = asset(language, "skills/retro/SKILL.md");
-    expect(retro).toContain("l1dder/rules/30-tech-stack.mdc");
-    expect(retro).toContain("l1dder/rules/40-skills-router.mdc");
-    expect(retro).toContain("npx l1dder@latest sync");
-    expect(retro).toContain("/l1-evo");
-    expect(retro).not.toContain(
-      "Reserve `l1dder/rules/10-conventions.mdc` and `l1dder/rules/30-tech-stack.mdc`",
-    );
+  it("sends project rules to 30/40 and methodology changes to /l1-evo in the skill adapter", () => {
+    const summary = buildEntryPointSummary(language, "l1dder");
+    const adapter = summary.slice(summary.indexOf("## L1DDER Skill Adapter"));
+    expect(adapter).toContain("l1dder/rules/30-tech-stack.mdc");
+    expect(adapter).toContain("l1dder/rules/40-skills-router.mdc");
+    expect(adapter).toContain("npx l1dder@latest sync");
+    expect(adapter).toContain("/l1-evo");
   });
 
   it("requires Ask Before Commit with explicit git add and 30-tech-stack precedence in every control skill", () => {

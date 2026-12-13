@@ -278,6 +278,16 @@ export function buildEntryPointSummary(lang: Language, rootDir: string): string 
       `- \`${rootDir}/rules/20-workflow.mdc\` — пошаговые алгоритмы цепочек и статусы`,
       `- \`${rootDir}/rules/30-tech-stack.mdc\` — технологический стек проекта и команды \`Makefile\``,
       `- \`${rootDir}/rules/40-skills-router.mdc\` — маршрутизатор скиллов`,
+      "",
+      "## L1DDER Skill Adapter",
+      "При работе встроенных скиллов (`ponytail*`, `mattpocock/skills`) всегда применяй пути и правила L1DDER:",
+      "- **Tracker:** `docs/backlog.md` (`FEAT-NNN`, `TASK-NN.MM`, `HOTFIX-NNN`, `CHORE-NNN`)",
+      "- **Specs:** `docs/specs/FEAT-NNN-<slug>/{requirements,design,tasks}.md`",
+      `- **Domain Glossary:** корневой \`GLOSSARY.md\` (словарь методологии — \`${rootDir}/METHODOLOGY-GLOSSARY.md\`, в проекте не править)`,
+      `- **ADRs:** \`docs/adrs/ADR-NNNN-<slug>.md\` (шаблон \`${rootDir}/templates/adrs/\`)`,
+      `- **Standards:** \`${rootDir}/rules/10-conventions.mdc\` и \`${rootDir}/rules/30-tech-stack.mdc\``,
+      `- **Retro target:** проектные правила пиши только в \`${rootDir}/rules/30-tech-stack.mdc\` и \`${rootDir}/rules/40-skills-router.mdc\` (+ \`npx l1dder@latest sync\`); правки методологии — через \`/l1-evo\``,
+      `- **Debt scan (\`ponytail-debt\`):** исключай \`${rootDir}/\`, \`docs/\`, \`.cursor/\`, \`.claude/\`, \`.agents/\``,
     ].join("\n");
     return `${banner}\n${body}`;
   }
@@ -316,6 +326,16 @@ export function buildEntryPointSummary(lang: Language, rootDir: string): string 
     `- \`${rootDir}/rules/20-workflow.mdc\` — step-by-step workflows & status models`,
     `- \`${rootDir}/rules/30-tech-stack.mdc\` — project tech stack & \`Makefile\` commands`,
     `- \`${rootDir}/rules/40-skills-router.mdc\` — skills router`,
+    "",
+    "## L1DDER Skill Adapter",
+    "When using bundled skills (`ponytail*`, `mattpocock/skills`), always apply L1DDER paths and rules:",
+    "- **Tracker:** `docs/backlog.md` (`FEAT-NNN`, `TASK-NN.MM`, `HOTFIX-NNN`, `CHORE-NNN`)",
+    "- **Specs:** `docs/specs/FEAT-NNN-<slug>/{requirements,design,tasks}.md`",
+    `- **Domain Glossary:** root \`GLOSSARY.md\` (methodology glossary is \`${rootDir}/METHODOLOGY-GLOSSARY.md\`, do not edit in project)`,
+    `- **ADRs:** \`docs/adrs/ADR-NNNN-<slug>.md\` (template \`${rootDir}/templates/adrs/\`)`,
+    `- **Standards:** \`${rootDir}/rules/10-conventions.mdc\` & \`${rootDir}/rules/30-tech-stack.mdc\``,
+    `- **Retro target:** project rules ONLY in \`${rootDir}/rules/30-tech-stack.mdc\` & \`${rootDir}/rules/40-skills-router.mdc\` (+ \`npx l1dder@latest sync\`); methodology changes → \`/l1-evo\``,
+    `- **Debt scan (\`ponytail-debt\`):** exclude \`${rootDir}/\`, \`docs/\`, \`.cursor/\`, \`.claude/\`, \`.agents/\``,
   ].join("\n");
   return `${banner}\n${body}`;
 }

@@ -6,7 +6,8 @@
 | **ID родительской фичи / спеки** | [`FEAT-009`](../../backlog.md#feat-009) ([`docs/specs/FEAT-009-skills-adapter/`](../../specs/FEAT-009-skills-adapter/)) |
 | **ID родительской идеи** | [`IDEA-007`](../../ideas.md#idea-007) |
 | **Позиция в Роадмапе** | [`docs/roadmap.md`](../../roadmap.md) (`1 (CURRENT)`) |
-| **Статус спринта** | `📋 запланирована` |
+| **Режим** | `/l1-sprint` |
+| **Статус спринта** | `🚧 реализация` |
 | **Дата открытия / закрытия** | 2026-12-13 / — |
 
 ---
@@ -34,7 +35,7 @@
 
 | ID задачи спринта | ID шага спеки | Название задачи | Тип | Статус | Plan | Summary |
 |:-----------------:|:-------------:|-----------------|:---:|--------|------|---------|
-| `TASK-08.01` | `FEAT-009.01` | Блок `## L1DDER Skill Adapter` в `src/agents.ts` (`buildEntryPointSummary` RU/EN) + перенос проверок `retro` из `workflow-hygiene.test.ts` + тесты `Seam 1` (`tests/skills-adapter.test.ts`) | `feat` | 📋 запланирована | — | — |
+| `TASK-08.01` | `FEAT-009.01` | Блок `## L1DDER Skill Adapter` в `src/agents.ts` (`buildEntryPointSummary` RU/EN) + перенос проверок `retro` из `workflow-hygiene.test.ts` + тесты `Seam 1` (`tests/skills-adapter.test.ts`) | `feat` | ✅ реализована | [plan](tasks/TASK-08.01-skill-adapter-block/plan.md) | [summary](tasks/TASK-08.01-skill-adapter-block/summary.md) |
 | `TASK-08.02` | `FEAT-009.02` | Поддержка общей папки `assets/skills-core/` в `src/assets.ts`, скрипт `scripts/sync-upstream-skills.mjs`, лок-файл `assets/upstream-skills.json`, цель `make skills-sync` и тесты `Seam 3` | `feat` | 📋 запланирована | — | — |
 | `TASK-08.03` | `FEAT-009.03` | Прогон `make skills-sync` на свежих коммитах `DietrichGebert/ponytail` и `mattpocock/skills`, удаление дублей из `assets/i18n/{ru,en}/skills/`, аудит frontmatter и раскладки по всем 7 агентам (`tests/bundled-skills.test.ts`, `Seam 2`) | `feat` | 📋 запланирована | — | — |
 | `TASK-08.04` | `FEAT-009.04` | `ADR-0002` (supersedes `ADR-0001`), обновление `docs/concept/architecture.md`, `l1dder/rules/30-tech-stack.mdc`, гайдов/сайта (`skills update --remote`) и сверка заготовки релиза | `docs` | 📋 запланирована | — | — |
@@ -44,9 +45,14 @@
 
 ## 4. Сквозные E2E-сценарии приёмки (`Doctor E2E`)
 
-> Утверждаются на `⛔ СТОП №1` (в `/l1-sprint` до начала кода, либо в `/l1-task` при открытии `TASK-08.99`). Шаблон: `l1dder/templates/tasks/doctor-e2e-scenarios-template.md`.
+> Утверждены на `⛔ СТОП №1` (2026-12-13). Шаблон: `l1dder/templates/tasks/doctor-e2e-scenarios-template.md`.
 
-*(Ожидает утверждения на `⛔ СТОП №1` при запуске `/l1-sprint`.)*
+| ID | Название | Цепочка действий (экраны / швы по порядку) | Что сверяем на каждом шаге (конкретные числа и факты) | Покрывает |
+|:--:|----------|--------------------------------------------|-------------------------------------------------------|:---------:|
+| **E1** | Подхват всех 23 скиллов и адаптера во всех 7 ИИ-агентах | В песочницах `E2E-agents-ru`, `E2E-agents-en` и `E2E-custom-root`: `init --agents all --yes` (RU, EN и `--root .l1dder`) → аудит всех папок скиллов и входных файлов правил | В `l1dder/skills/`, `.agents/skills/`, `.claude/skills/` ровно по `23` скилла (`10 l1-*` + `13 core`), у всех `23` валидный frontmatter (`name` + непустой `description`) и `0` битых companion-ссылок; в `.windsurf/workflows/` и `.github/prompts/` по `15` команд; блок `## L1DDER Skill Adapter` (все `7` маппингов) есть во всех `6` входных файлах (`AGENTS.md`, `CLAUDE.md`, Windsurf, Copilot, Cline, Roo); при `--root .l1dder` пути подставлены с `.l1dder/` | US-1, US-3 |
+| **E2** | Офлайн-страж `sha256` и отсутствие дублей | Проверить состав `assets/i18n/{ru,en}/skills/` и `assets/skills-core/` → прогнать `verifyUpstreamLock()` на чистом состоянии → во временной копии поменять `1` байт файла и прогнать `verifyUpstreamLock()` снова | В `assets/i18n/{ru,en}/skills/` ровно по `10` папок `l1-*` (`0` дублей); в `assets/skills-core/` ровно `13` скиллов и `0` папок `agents/`; чистая проверка даёт `0` расхождений (офлайн, `0` сетевых вызовов); правка `1` байта мгновенно ловит ровно `1` mismatch без регулярок по прозе | US-2, US-3 |
+| **E3** | `make skills-sync` и сохранность адаптера при `--remote` | Прогнать `syncUpstreamSkills()` с мок-фетчером (вложенные файлы, исключение `agents/`, удаление устаревшего файла, `latest: true`) + в песочнице перезаписать `l1dder/skills/retro/SKILL.md` сырым текстом (имитация `skills update --remote`) и выполнить `sync` + `doctor` | Мок-синк скачивает все файлы, пропускает `agents/`, удаляет устаревший файл (`0` мусора) и обновляет отсортированный `upstream-skills.json`; после симуляции `--remote` блок `## L1DDER Skill Adapter` в `AGENTS.md`/`CLAUDE.md` сохранён на `100%`, `doctor` → `exit 0` | US-2, US-3 |
+| **E4** | Живой прямой вызов `/ponytail-debt`, `/retro` и `/code-review` в песочнице | В песочнице `E2E-live-adapter` с новым L1DDER, тестовым `src/app.js` (с `1` маркером `// shortcut: E2E ...`), спекой `docs/specs/FEAT-001-e2e-demo/` и корневым `GLOSSARY.md` вызвать субагента напрямую на `/ponytail-debt`, `/retro` и `/code-review` (в обход `/l1-task`) | `/ponytail-debt` исключает `l1dder/`, `docs/`, `.cursor/`, `.claude/`, `.agents/` и находит ровно `1` маркер `E2E`; `/retro` направляет проектные правила в `l1dder/rules/30-tech-stack.mdc` / `40-skills-router.mdc` (+ `npx l1dder@latest sync`), а не в `CODING_STANDARDS.md`; `/code-review` сверяет дифф с `docs/specs/FEAT-001-e2e-demo/` и стандартами `10-conventions.mdc` + `30-tech-stack.mdc` | US-1, US-4 |
 
 ---
 
