@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "sources": [
+    {
+      "repo": "DietrichGebert/ponytail",
+      "commit": "96608e0",
+      "skills": ["ponytail", "ponytail-review", "ponytail-audit", "ponytail-debt"]
+    },
+    {
+      "repo": "mattpocock/skills",
+      "commit": "4ae2317",
+      "skills": [
+        "grilling",
+        "domain-modeling",
+        "codebase-design",
+        "tdd",
+        "diagnosing-bugs",
+        "code-review",
+        "retro",
+        "prototype",
+        "writing-for-agents"
+      ]
+    }
+  ],
+  "files": {}
+}

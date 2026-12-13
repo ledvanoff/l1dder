@@ -1,6 +1,6 @@
 # Makefile — L1DDER Framework Repository (Dogfooding Contract)
 
-.PHONY: dev build lint format typecheck test test-e2e site-gate site-baseline site-check hooks-update doctor ci release
+.PHONY: dev build lint format typecheck test test-e2e site-gate site-baseline site-check hooks-update skills-sync doctor ci release
 
 REF ?= HEAD
 
@@ -37,6 +37,9 @@ site-check: site-gate
 
 hooks-update:
 	node scripts/install-hooks.mjs --force
+
+skills-sync:
+	node scripts/sync-upstream-skills.mjs $(if $(filter 1 true,$(LATEST)),--latest,)
 
 doctor:
 	node dist/cli.js doctor

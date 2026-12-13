@@ -45,18 +45,46 @@ export function resolveAssetsDir(): string {
 /**
  * Load all shipped methodology files for the given language (`ru` or `en`),
  * replacing `l1dder/` references if the user chose a custom `--root` folder.
+ * Shared upstream skills from `assets/skills-core/` are mixed in as `skills/...`
+ * verbatim (no `rootDir` rewrite): the L1DDER adapter already carries `${rootDir}`.
+ *
+ * `assetsDir` defaults to the shipped catalog. Tests pass a temp catalog so they
+ * do not touch the real `assets/` tree.
  */
-export function loadLanguageAssets(lang: Language, rootDir = "l1dder"): readonly BundledAsset[] {
-  const langRoot = join(resolveAssetsDir(), "i18n", lang);
+export function loadLanguageAssets(
+  lang: Language,
+  rootDir = "l1dder",
+  assetsDir: string = resolveAssetsDir(),
+): readonly BundledAsset[] {
+  const langRoot = join(assetsDir, "i18n", lang);
   if (!existsSync(langRoot)) {
     throw new Error(`Language catalog not found: ${langRoot}`);
   }
-  const files = walkDirectory(langRoot, "");
-  return files.map((item) => ({
+  const files: BundledAsset[] = walkDirectory(langRoot, "").map((item) => ({
     relativePath: item.relativePath,
     content: replaceRootDir(item.content, rootDir),
     isStackFile: STACK_PROTECTED_FILES.has(item.relativePath),
   }));
+
+  const coreSkillsRoot = join(assetsDir, "skills-core");
+  if (existsSync(coreSkillsRoot)) {
+    const seen = new Set(files.map((item) => item.relativePath));
+    for (const item of walkDirectory(coreSkillsRoot, "")) {
+      const rel = `skills/${item.relativePath}`;
+      if (seen.has(rel)) {
+        throw new Error(`Duplicate asset path "${rel}" between i18n/${lang} and skills-core`);
+      }
+      seen.add(rel);
+      files.push({
+        relativePath: rel,
+        content: item.content,
+        isStackFile: false,
+      });
+    }
+  }
+
+  files.sort((a, b) => (a.relativePath < b.relativePath ? -1 : a.relativePath > b.relativePath ? 1 : 0));
+  return files;
 }
 
 function replaceRootDir(content: string, rootDir: string): string {

@@ -22,7 +22,7 @@
 
 | Очередь | ID спринта | ID фичи (`FEAT-NNN`) | ID идеи (`IDEA-NNN`) | Приоритет | Цель спринта | Прогресс задач | Статус спринта | Документ спринта |
 |:-------:|:----------:|:--------------------:|:--------------------:|:---------:|--------------|:--------------:|----------------|------------------|
-| **1 (CURRENT)** | [`SPRINT-08`](./sprints/SPRINT-08-skills-adapter/README.md) | [`FEAT-009`](./backlog.md#feat-009) | [`IDEA-007`](./ideas.md#idea-007) | P1 | Адаптерный слой `## L1DDER Skill Adapter` для всех 7 агентов, единая папка `assets/skills-core/` без ручных правок, `assets/upstream-skills.json`, `make skills-sync` и `ADR-0002` | `1/4 (+ TASK-08.99)` | 🚧 реализация | [`SPRINT-08`](./sprints/SPRINT-08-skills-adapter/README.md) |
+| **1 (CURRENT)** | [`SPRINT-08`](./sprints/SPRINT-08-skills-adapter/README.md) | [`FEAT-009`](./backlog.md#feat-009) | [`IDEA-007`](./ideas.md#idea-007) | P1 | Адаптерный слой `## L1DDER Skill Adapter` для всех 7 агентов, единая папка `assets/skills-core/` без ручных правок, `assets/upstream-skills.json`, `make skills-sync` и `ADR-0002` | `2/4 (+ TASK-08.99)` | 🚧 реализация | [`SPRINT-08`](./sprints/SPRINT-08-skills-adapter/README.md) |
 
 ---
 
