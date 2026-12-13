@@ -29,7 +29,7 @@ L!DDER-REBORN/
 ├── src/                        # Исходный код тонкого CLI (Deep Modules):
 │   ├── types.ts                # Типы конфигурации, манифеста скиллов и отчётов
 │   ├── assets.ts               # Загрузка двуязычных ассетов из assets/i18n/{ru,en}/ и защита Stack-файлов
-│   ├── agents.ts               # Генерация и дедупликация файлов для 7 ИИ-агентов (Cursor, Claude, Codex, Windsurf, Copilot, OpenCode, Cline)
+│   ├── agents.ts               # Генерация и дедупликация файлов для 7 ИИ-агентов (включая блок L1DDER Skill Adapter в AGENTS.md / CLAUDE.md)
 │   ├── skills-manager.ts       # Управление манифестом l1dder/skills.json и скачивание стек-скиллов
 │   ├── changelog.ts            # Проверка версий semver, вывод чейнджлога и защита от BREAKING CHANGES
 │   ├── installer.ts            # Операции init, update/sync (включая skills-only) и doctor

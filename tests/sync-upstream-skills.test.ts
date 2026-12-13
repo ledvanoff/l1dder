@@ -64,7 +64,7 @@ function treeFor(commit: string) {
 
 function createFetcher(options: {
   commits?: Record<string, string>;
-  trees: Record<string, { tree: Array<{ path: string; type: string }> }>;
+  trees: Record<string, { tree: Array<{ path: string; type: string }>; truncated?: boolean }>;
   raw: Record<string, string>;
 }) {
   const calls: Array<{ url: string; headers: Record<string, string> }> = [];
@@ -262,6 +262,32 @@ describe("syncUpstreamSkills", () => {
     expect(readFileSync(join(skillsCoreDir, "KEEP"), "utf-8")).toBe("keep");
     expect(JSON.parse(readFileSync(lockPath, "utf-8")).files).toEqual({});
   });
+
+  it("fails fast when the GitHub tree is truncated and leaves existing files intact", async () => {
+    const dir = tempDir();
+    const { lockPath, skillsCoreDir } = writeLock(dir, PINNED);
+    mkdirSync(skillsCoreDir, { recursive: true });
+    writeFileSync(join(skillsCoreDir, "KEEP"), "keep");
+    const treeUrl = `https://api.github.com/repos/${REPO}/git/trees/${PINNED}?recursive=1`;
+    const { fetcher, calls } = createFetcher({
+      trees: {
+        [treeUrl]: {
+          tree: [{ path: "skills/alpha/SKILL.md", type: "blob" }],
+          truncated: true,
+        },
+      },
+      raw: {
+        [`https://raw.githubusercontent.com/${REPO}/${PINNED}/skills/alpha/SKILL.md`]: SKILL,
+      },
+    });
+
+    await expect(syncUpstreamSkills({ lockPath, skillsCoreDir, fetcher, token: "" })).rejects.toThrow(
+      `GitHub tree for ${REPO}@${PINNED} is truncated`,
+    );
+    expect(readFileSync(join(skillsCoreDir, "KEEP"), "utf-8")).toBe("keep");
+    expect(JSON.parse(readFileSync(lockPath, "utf-8")).files).toEqual({});
+    expect(calls.map((call) => call.url)).toEqual([treeUrl]);
+  });
 });
 
 describe("verifyUpstreamLock", () => {
@@ -337,9 +363,15 @@ describe("loadLanguageAssets skills-core", () => {
   });
 
   it("keeps the shipped catalog sorted while skills-core is absent", () => {
-    const assets = loadLanguageAssets("ru");
-    const paths = assets.map((asset) => asset.relativePath);
-    expect(paths).toEqual([...paths].sort());
-    expect(paths).toContain("skills/ponytail/SKILL.md");
+    const assetsDir = tempDir();
+    mkdirSync(join(assetsDir, "i18n", "ru", "rules"), { recursive: true });
+    writeFileSync(join(assetsDir, "i18n", "ru", "rules", "z.md"), "z\n");
+    writeFileSync(join(assetsDir, "i18n", "ru", "rules", "a.md"), "a\n");
+    expect(existsSync(join(assetsDir, "skills-core"))).toBe(false);
+
+    const assets = loadLanguageAssets("ru", "l1dder", assetsDir);
+
+    expect(assets.map((asset) => asset.relativePath)).toEqual(["rules/a.md", "rules/z.md"]);
+    expect(assets.map((asset) => asset.content)).toEqual(["a\n", "z\n"]);
   });
 });

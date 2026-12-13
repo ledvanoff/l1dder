@@ -7,8 +7,8 @@
 | **ID родительской идеи** | [`IDEA-007`](../../ideas.md#idea-007) |
 | **Позиция в Роадмапе** | [`docs/roadmap.md`](../../roadmap.md) (`1 (CURRENT)`) |
 | **Режим** | `/l1-sprint` |
-| **Статус спринта** | `🚧 реализация` |
-| **Дата открытия / закрытия** | 2026-12-13 / — |
+| **Статус спринта** | `✅ реализована` |
+| **Дата открытия / закрытия** | 2026-12-13 / 2026-12-14 |
 
 ---
 
@@ -39,7 +39,7 @@
 | `TASK-08.02` | `FEAT-009.02` | Поддержка общей папки `assets/skills-core/` в `src/assets.ts`, скрипт `scripts/sync-upstream-skills.mjs`, лок-файл `assets/upstream-skills.json`, цель `make skills-sync` и тесты `Seam 3` | `feat` | ✅ реализована | [plan](tasks/TASK-08.02-skills-core-sync-script/plan.md) | [summary](tasks/TASK-08.02-skills-core-sync-script/summary.md) |
 | `TASK-08.03` | `FEAT-009.03` | Прогон `make skills-sync` на свежих коммитах `DietrichGebert/ponytail` и `mattpocock/skills`, удаление дублей из `assets/i18n/{ru,en}/skills/`, аудит frontmatter и раскладки по всем 7 агентам (`tests/bundled-skills.test.ts`, `Seam 2`) | `feat` | ✅ реализована | [plan](tasks/TASK-08.03-sync-and-audit-7-agents/plan.md) | [summary](tasks/TASK-08.03-sync-and-audit-7-agents/summary.md) |
 | `TASK-08.04` | `FEAT-009.04` | `ADR-0003` (supersedes `ADR-0001`), обновление `docs/concept/architecture.md`, `l1dder/rules/30-tech-stack.mdc`, гайдов/сайта (`skills update --remote`) и сверка заготовки релиза | `docs` | ✅ реализована | [plan](tasks/TASK-08.04-adr-and-docs/plan.md) | [summary](tasks/TASK-08.04-adr-and-docs/summary.md) |
-| `TASK-08.99` | `FEAT-009.99` | **Гигиена спринта и Doctor Checklist (E2E + UAT + Docs Sync)** *(Обязательная)* | `chore` | 📋 запланирована | — | — |
+| `TASK-08.99` | `FEAT-009.99` | **Гигиена спринта и Doctor Checklist (E2E + UAT + Docs Sync)** *(Обязательная)* | `chore` | ✅ реализована | [plan](tasks/TASK-08.99-doctor/plan.md) | [summary](tasks/TASK-08.99-doctor/summary.md) |
 
 ---
 
@@ -58,6 +58,6 @@
 
 ## 5. Итог спринта (заполняется после закрытия `TASK-08.99`)
 
-- **Что поставлено по `FEAT-009` (`IDEA-007`):** —
-- **Обновления в долгосрочной доке (`concept` / `rules` / `specs` / `adrs`):** —
-- **Новые идеи / техдолг, вынесенные в `docs/ideas.md` или `docs/backlog.md`:** —
+- **Что поставлено по `FEAT-009` (`IDEA-007`):** компактный 9-строчный блок `## L1DDER Skill Adapter` (RU/EN с подстановкой `${rootDir}`) в `buildEntryPointSummary` (`src/agents.ts`) для всех 7 агентов; общая папка `assets/skills-core/` (13 verbatim-скиллов / 23 файла, закреплены `DietrichGebert/ponytail@5cc61361` и `mattpocock/skills@dc4eb4d7`), лок-файл `assets/upstream-skills.json`, скрипт `scripts/sync-upstream-skills.mjs` (`make skills-sync` / `LATEST=1` / `--check`), удаление 26 дублей из `assets/i18n/{ru,en}/skills/` и офлайн-тесты `sha256` + гарантия подхвата всех 23 скиллов во всех 7 средах (`tests/bundled-skills.test.ts`, `tests/skills-adapter.test.ts`, `tests/sync-upstream-skills.test.ts`).
+- **Обновления в долгосрочной доке (`concept` / `rules` / `specs` / `adrs`):** `docs/adrs/ADR-0003-skills-adapter-layer.md` (`ADR-0001` superseded), `docs/concept/architecture.md`, `docs/concept/data-model.md`, `l1dder/rules/30-tech-stack.mdc`, `site/{,en/}agents-cli.md`.
+- **Новые идеи / техдолг, вынесенные в `docs/ideas.md` или `docs/backlog.md`:** 0 новых `[no-trigger]` маркеров; 2 мелкие доводки (`D1..D2`) закрыты; E2E пройдены на Grok 4.7 (E1–E4) и Composer 2.5 (полный 6-ходовый боевой цикл REST-приложения `budget-tracker-prodsim`).
