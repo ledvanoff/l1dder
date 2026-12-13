@@ -55,7 +55,7 @@ The refusal covers building only, that is a second `/l1-fast` and `/l1-task`. Pr
 3. Work out the IDs you will reserve. Count the next number from both the registries and the rows of `docs/roadmap.md`: it may hold reservations not yet in the registries.
    - `IDEA-NNN` from `docs/ideas.md`;
    - `FEAT-NNN` from `docs/backlog.md`;
-   - `SPRINT-NN` from `docs/roadmap.md`, completed sprints included;
+   - `SPRINT-NN` from `docs/roadmap.md`, including `4. Completed Sprints`;
    - `TASK-NN.01 .. TASK-NN.0K` and `TASK-NN.99`.
 4. Print this card in chat:
 

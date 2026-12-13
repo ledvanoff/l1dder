@@ -38,7 +38,7 @@ Call `Read` for:
 
 1. Find all features in `docs/backlog.md` with status `📋 in-backlog` (ready to schedule into a sprint) and already scheduled sprints (`🗓 scheduled` / `🚧 in-progress`).
 2. Find all ideas in `docs/ideas.md` with status `📋 unrealized` (for the `Discovery Queue`).
-3. Determine the last used `SPRINT-NN` number (including `Completed Sprints` in `docs/roadmap.md`) and assign the next sequential numbers (`SPRINT-01`, `SPRINT-02`...).
+3. Determine the last used `SPRINT-NN` number (including `4. Completed Sprints` in `docs/roadmap.md`) and assign the next sequential numbers (`SPRINT-01`, `SPRINT-02`...).
 
 ---
 

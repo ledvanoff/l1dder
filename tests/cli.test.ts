@@ -872,9 +872,10 @@ describe("agent steps after npx l1dder update", () => {
     expect(output).not.toContain("🤖 AI Agent Instruction after updating");
   });
 
-  it("prints the agent block after a skills-only update too, since it also moves the project to the new version", async () => {
+  it("does not print framework agent steps after a skills-only update, because config.json version stays", async () => {
     const output = await updateOutput("en", [release("2.0.0", { ru: ["Шаг"], en: ["Step"] })], "2.0.0", ["--skills"]);
-    expect(output).toContain("🤖 AI Agent Instruction after updating");
+    expect(output).not.toContain("🤖 AI Agent Instruction after updating");
+    expect(output).toContain("config.json version remains unchanged");
   });
 });
 

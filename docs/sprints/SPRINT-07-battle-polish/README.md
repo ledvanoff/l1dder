@@ -7,8 +7,8 @@
 | **ID родительской идеи** | [`IDEA-009`](../../ideas.md#idea-009) |
 | **Позиция в Роадмапе** | [`docs/roadmap.md`](../../roadmap.md) (`1 (CURRENT)`) |
 | **Режим** | `/l1-sprint` |
-| **Статус спринта** | `🚧 реализация` |
-| **Дата открытия / закрытия** | 2026-12-13 / — |
+| **Статус спринта** | `✅ реализована` |
+| **Дата открытия / закрытия** | 2026-12-13 / 2026-12-13 |
 
 ---
 
@@ -41,7 +41,7 @@
 | `TASK-07.02` | `FEAT-008.02` | Разделение словарей (`METHODOLOGY-GLOSSARY.md` + корневой `GLOSSARY.md`), автомиграция в CLI, `doctor`, `/l1-onboard`, `sync-site-docs.mjs` и обновление всех ссылок (RU/EN) | `feat` | ✅ реализована | [plan](tasks/TASK-07.02-glossary-split/plan.md) | [summary](tasks/TASK-07.02-glossary-split/summary.md) |
 | `TASK-07.03` | `FEAT-008.03` | Похудение `20-workflow.mdc`, гигиена `10-conventions.mdc`, `30-tech-stack.mdc` (`Doctor additions`), `doctor-checklist-template.md`, `retro/SKILL.md` и `npx l1dder@latest sync` (RU/EN) | `feat` | ✅ реализована | [plan](tasks/TASK-07.03-rules-retro-hygiene/plan.md) | [summary](tasks/TASK-07.03-rules-retro-hygiene/summary.md) |
 | `TASK-07.04` | `FEAT-008.04` | Гигиена скиллов (`Ask Before Commit`, правило простого объяснения «проблема → решение» в `/l1-feature`/`spec-template.md`/`/l1-idea`, опция `prototype/UI.md`, `requirements.md` → `🚧 реализация` в `/l1-task`), обновление гайдов/сайта и сверка заготовки `breaking`/`agent` | `feat` | ✅ реализована | [plan](tasks/TASK-07.04-skills-and-docs/plan.md) | [summary](tasks/TASK-07.04-skills-and-docs/summary.md) |
-| `TASK-07.99` | `FEAT-008.99` | **Гигиена спринта и Doctor Checklist (E2E + UAT + Docs Sync)** *(Обязательная)* | `chore` | 📋 запланирована | — | — |
+| `TASK-07.99` | `FEAT-008.99` | **Гигиена спринта и Doctor Checklist (E2E + UAT + Docs Sync)** *(Обязательная)* | `chore` | ✅ реализована | [plan](tasks/TASK-07.99-doctor/plan.md) | [summary](tasks/TASK-07.99-doctor/summary.md) |
 
 ---
 
@@ -61,6 +61,6 @@
 
 ## 5. Итог спринта (заполняется после закрытия `TASK-07.99`)
 
-- **Что поставлено по `FEAT-008` (`IDEA-009`):** —
-- **Обновления в долгосрочной доке (`concept` / `rules` / `specs`):** —
-- **Новые идеи / техдолг, вынесенные в `docs/ideas.md` или `docs/backlog.md`:** —
+- **Что поставлено по `FEAT-008` (`IDEA-009`):** безопасный `sync` с `.l1dder-manifest.json` (`*.l1dder-new`, `--dry-run`, `--force`), замок от даунгрейда на `sync`/`update`/`update --skills`/`skills update`, честное направление версии, сохранение `config.json.version` при `skillsOnly`, баннеры `DO NOT EDIT` во всех 7 агентах; разделение `l1dder/METHODOLOGY-GLOSSARY.md` и корневого `GLOSSARY.md` с автомиграцией `##`-разделов; похудение `20-workflow.mdc` (RU: 212 → 61 строка, EN: 61 строка), `Doctor additions` в `30-tech-stack.mdc`, гигиена `10-conventions.mdc`/`retro`/Doctor; единый `Ask Before Commit` во всех 8 управляющих скиллах, правило простого объяснения «проблема → решение» (`/l1-feature`, `spec-template.md`, `/l1-idea`), опция `prototype/UI.md`, перевод `requirements.md` в `🚧 реализация` в `/l1-task` и унификация `npx l1dder@latest sync`.
+- **Обновления в долгосрочной доке (`concept` / `rules` / `specs`):** `docs/concept/architecture.md`, `docs/concept/data-model.md`, `l1dder/rules/30-tech-stack.mdc` (§7 `Doctor additions`), `docs/specs/FEAT-008-battle-polish/{requirements,design,tasks}.md` (с заготовкой `breaking` + `agent` для будущего релиза).
+- **Новые идеи / техдолг, вынесенные в `docs/ideas.md` или `docs/backlog.md`:** 0 новых `[no-trigger]` маркеров; 6 дефектов (`D1..D6`), найденных двухосевым ревью на `TASK-07.99`, полностью исправлены и покрыты регрессионными тестами; сквозные E2E-прогоны пройдены на Grok 4.7 (E1–E5) и Composer 2.5 (6-ходовый живой прогон мокового приложения).

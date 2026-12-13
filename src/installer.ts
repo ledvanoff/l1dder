@@ -297,7 +297,12 @@ function migrateLegacyGlossary(options: {
         ),
       )
     : new Set<string>();
-  const toMove = custom.filter((section) => !alreadyThere.has(normalizeHeading(section.heading)));
+  const toMove = custom.filter((section) => {
+    const key = normalizeHeading(section.heading);
+    if (alreadyThere.has(key)) return false;
+    alreadyThere.add(key);
+    return true;
+  });
 
   if (!options.dryRun) {
     if (toMove.length > 0) {
@@ -353,6 +358,7 @@ export function runProjectSync(options: {
   } = options;
 
   const existingConfig = readProjectConfig(projectDir, rootDir);
+  const existingManifest = readManifest(projectDir, rootDir);
   const previousVersion = existingConfig?.version ?? null;
   const effectiveVersion = skillsOnly && existingConfig ? existingConfig.version : targetVersion;
   if (!dryRun) {
@@ -365,8 +371,8 @@ export function runProjectSync(options: {
     writeProjectConfig(projectDir, config);
   }
 
-  const existingManifest = readManifest(projectDir, rootDir);
-  const manifestInitialized = existingManifest === null;
+  // A skills-only run must not invent a manifest: the next full sync would treat every core edit as a conflict.
+  const manifestInitialized = existingManifest === null && !skillsOnly;
   // A skills-only run must not drop core hashes recorded by the last full sync.
   const nextManifestFiles: Record<string, string> = skillsOnly
     ? { ...(existingManifest?.files ?? {}) }
@@ -471,7 +477,7 @@ export function runProjectSync(options: {
     glossaryMigrated = migrateLegacyGlossary({ projectDir, rootDir, language, dryRun });
   }
 
-  if (!dryRun) {
+  if (!dryRun && !(skillsOnly && existingManifest === null)) {
     writeManifest(projectDir, rootDir, nextManifestFiles);
   }
 

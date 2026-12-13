@@ -436,7 +436,6 @@ export async function runCli(
       const toVersion = deps?.targetVersion ?? PACKAGE_VERSION;
       const fromVersion = detectInstalledVersion(flags.cwd, activeRootDir);
       if (
-        !flags.skillsOnly &&
         !flags.force &&
         fromVersion !== null &&
         compareSemver(toVersion, fromVersion) < 0
@@ -483,7 +482,12 @@ export async function runCli(
 
       printOutcome("update", outcome, flags.skillsOnly);
 
-      if (!flags.dryRun && fromVersion !== null && compareSemver(fromVersion, toVersion) < 0) {
+      if (
+        !flags.dryRun &&
+        !flags.skillsOnly &&
+        fromVersion !== null &&
+        compareSemver(fromVersion, toVersion) < 0
+      ) {
         const pendingReleases = getPendingReleases(fromVersion, toVersion, deps?.releasesCatalog ?? loadReleasesCatalog());
         process.stdout.write(formatAgentUpdateSteps({ fromVersion, toVersion, pendingReleases, lang: language }));
       }
@@ -552,7 +556,6 @@ export async function runCli(
         const fromVersion = detectInstalledVersion(flags.cwd, activeRootDir);
         if (
           sub === "update" &&
-          !flags.skillsOnly &&
           !flags.force &&
           fromVersion !== null &&
           compareSemver(toVersion, fromVersion) < 0

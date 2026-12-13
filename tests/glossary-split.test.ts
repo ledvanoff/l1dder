@@ -172,6 +172,34 @@ describe("Seam 2: glossary split", () => {
     },
   );
 
+  it("copies only the first custom heading when two legacy headings normalize to the same title", () => {
+    const dir = makeTempDir();
+    writeLegacy(
+      dir,
+      `# Словарь терминов (L1DDER)
+
+## Заказ
+
+Первая формулировка.
+
+---
+
+## **Заказ**
+
+Вторая формулировка.
+
+---
+`,
+    );
+    const outcome = sync(dir, "ru");
+    expect(outcome.glossaryMigrated?.movedSections).toEqual(["Заказ"]);
+    const root = readFileSync(join(dir, "GLOSSARY.md"), "utf-8");
+    expect(root.match(/^## .+$/gm)).toEqual(["## Заказ"]);
+    expect(root).toContain("Первая формулировка.");
+    expect(root).not.toContain("Вторая формулировка.");
+    expect(existsSync(join(dir, "l1dder/GLOSSARY.md"))).toBe(false);
+  });
+
   it("does not duplicate a custom section already present in the root glossary", () => {
     const dir = makeTempDir();
     writeLegacy(dir, CUSTOM_LEGACY);

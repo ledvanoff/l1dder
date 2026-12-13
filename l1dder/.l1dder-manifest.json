@@ -2,7 +2,7 @@
   "version": 1,
   "files": {
     "METHODOLOGY-GLOSSARY.md": "9ec628ee220aabd52eb752ae2205775196a25290afc496871fe845e2e677aa8c",
-    "METHODOLOGY.md": "35f1a9b8420aa755586da570d4e31c2920dc0e46c5ae98ec1ec8faca18f05e91",
+    "METHODOLOGY.md": "84c3209470d9259fff9f4e4d77f8800638463fafa8f26ab0022c92622a93a226",
     "README.md": "8a127f62631bbb06ea1188fe6182d1a40b30a0853548ab348ca61bf2689eef67",
     "evolution/HANDOFF.md": "52368fbb3b269880686ca5b7f07552c455429079da90d70aab28c935cce16e6b",
     "evolution/METHODOLOGY-RULES.md": "a2e76c27d14b7e0758fa17f4b6aec2abbbab13fa3c402847149a488171cda290",
@@ -64,7 +64,7 @@
     "templates/tasks/plan-template.md": "204245f495608d9e0ca920ee7a144683197728bd76cba15eaa8d01306ef18729",
     "templates/tasks/summary-template.md": "3c0663614d825093c2659ee016efd53900fa736aee1cec428aafeb3e6ba774fc",
     "user-guide/01-QUICKSTART.md": "8ebccd3a331210803275815fbdb12c91df5dd7ad677bd7e75086aa1b7955d1d6",
-    "user-guide/02-FLOWS-IN-DETAIL.md": "34a82e3be53fdf85b1a3d9ebe65de37aa20a31d7f56c4ff29221f95d4ec9b3ea",
+    "user-guide/02-FLOWS-IN-DETAIL.md": "2b08e37babd53ce93db410c955ba4426d4e0755150281f1f73cb6df5b95161ff",
     "user-guide/03-CHEATSHEET.md": "27b72641b7410a71ba4e84230b984dd6dbb31388793c58a811eeb8b170d03f57",
     "user-guide/README.md": "747922cbda76018f3753dd0b300e630814577823f778a495adb7c61b2a8ca0e3"
   }

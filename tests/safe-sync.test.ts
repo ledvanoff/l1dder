@@ -482,4 +482,108 @@ describe("Seam 1: safe sync", () => {
     expect(stdout).not.toContain("updated from v");
     expect(stdout).toContain("Local-edit protection is now active");
   });
+
+  it("refuses update --skills downgrade unless --force is passed", async () => {
+    const dir = makeTempDir();
+    initProject(dir);
+    writeConfigVersion(dir, "9.9.9");
+    const before = snapshotTree(dir);
+
+    let stderr = "";
+    const errSpy = vi.spyOn(process.stderr, "write").mockImplementation((chunk) => {
+      stderr += String(chunk);
+      return true;
+    });
+    let code = 0;
+    try {
+      code = await runCli(["node", "l1dder", "update", "--skills", "--cwd", dir, "--yes"], {
+        targetVersion: "1.3.0",
+      });
+    } finally {
+      errSpy.mockRestore();
+    }
+
+    expect(code).toBe(1);
+    expect(stderr).toContain("v9.9.9");
+    expect(stderr).toContain("v1.3.0");
+    expect(snapshotTree(dir)).toEqual(before);
+  });
+
+  it("does not seed a partial manifest when update --skills runs on a legacy project", async () => {
+    const dir = makeTempDir();
+    initProject(dir);
+    rmSync(join(dir, "l1dder/.l1dder-manifest.json"));
+    const coreRel = "rules/10-conventions.mdc";
+    const corePath = join(dir, "l1dder", coreRel);
+    const shipped = readFileSync(corePath, "utf-8");
+    writeFileSync(corePath, `${shipped}\nLEGACY EDIT\n`, "utf-8");
+
+    const skillsOnly = runProjectSync({
+      projectDir: dir,
+      rootDir: "l1dder",
+      language: "ru",
+      agents: ["codex"],
+      force: false,
+      updateGitignore: false,
+      skillsOnly: true,
+    });
+
+    expect(skillsOnly.manifestInitialized).toBe(false);
+    expect(existsSync(join(dir, "l1dder/.l1dder-manifest.json"))).toBe(false);
+
+    const full = runProjectSync({
+      projectDir: dir,
+      rootDir: "l1dder",
+      language: "ru",
+      agents: ["codex"],
+      force: false,
+      updateGitignore: false,
+    });
+
+    expect(full.conflicts).toEqual([]);
+    expect(full.manifestInitialized).toBe(true);
+    expect(readFileSync(corePath, "utf-8")).toBe(shipped);
+    expect(existsSync(`${corePath}.l1dder-new`)).toBe(false);
+    const manifest = readManifest(dir);
+    expect(manifest.files[coreRel]).toBe(sha256(shipped));
+    expect(Object.keys(manifest.files).some((key) => key.startsWith("rules/"))).toBe(true);
+    expect(Object.keys(manifest.files).some((key) => key.startsWith("skills/"))).toBe(true);
+  });
+
+  it("throws on a corrupted manifest before config.json is touched", () => {
+    const dir = makeTempDir();
+    initProject(dir);
+    const configPath = join(dir, "l1dder/config.json");
+    const before = readFileSync(configPath, "utf-8");
+    writeFileSync(join(dir, "l1dder/.l1dder-manifest.json"), "{ not json", "utf-8");
+
+    expect(() =>
+      runProjectSync({
+        projectDir: dir,
+        rootDir: "l1dder",
+        language: "en",
+        agents: ["codex"],
+        force: false,
+        updateGitignore: false,
+      }),
+    ).toThrow(/not JSON/);
+    expect(readFileSync(configPath, "utf-8")).toBe(before);
+  });
+
+  it("does not print framework agent steps after update --skills", async () => {
+    const dir = makeTempDir();
+    initProject(dir);
+    writeConfigVersion(dir, "1.1.0");
+
+    const { code, stdout } = await captureStdout(() =>
+      runCli(["node", "l1dder", "update", "--skills", "--cwd", dir, "--yes"], {
+        targetVersion: "1.3.0",
+        releasesCatalog: [],
+      }),
+    );
+
+    expect(code).toBe(0);
+    expect(stdout).not.toContain("🤖");
+    expect(readConfigVersion(dir)).toBe("1.1.0");
+  });
 });

@@ -157,7 +157,7 @@ flowchart LR
 - **When a sprint is already active (`1 (CURRENT)` is occupied):** the agent refuses outright without changing any file, and asks you to either finish the current sprint via `/l1-task` or reject it with rollback via `/l1-planning`.
 - **Size check:** if the feature is too large (more than three tasks or more than one sprint; a new data model, external integration, or ADR; breaking changes; needs a separate requirements review), the agent warns you and suggests `/l1-idea` → `/l1-feature`.
 - **Two stops instead of four, zero skipped checks:** you reply "ok" twice — on the decision card before any code (`⛔ STOP #1`) and after manual testing of the finished result (`⛔ STOP #2`). In between, the agent reserves the IDs at `1 (CURRENT)` in the roadmap, writes code via TDD slices, commits each task, and runs **every** check from the regular flow and `TASK-NN.99` (`make ci`, `ponytail-review`, two-axis `code-review`, `ponytail-audit`, `ponytail-debt`, E2E, docs sync, and `retro`).
-- **Honest registries after the code:** after your second "ok", the agent records `docs/ideas.md`, `docs/backlog.md`, the spec in `docs/specs/`, and the sprint and tasks marked `Mode | /l1-fast`, and moves the sprint to `Completed Sprints`.
+- **Honest registries after the code:** after your second "ok", the agent records `docs/ideas.md`, `docs/backlog.md`, the spec in `docs/specs/`, and the sprint and tasks marked `Mode | /l1-fast`, and moves the sprint to `4. Completed Sprints`.
 
 ```mermaid
 flowchart LR

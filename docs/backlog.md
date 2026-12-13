@@ -18,7 +18,7 @@
 | [`FEAT-005`](#feat-005) | Команда `/l1-chore` для служебных правок вне роадмапа | [`IDEA-004`](./ideas.md#idea-004) | P2 | ✅ реализована | [`FEAT-005`](./specs/FEAT-005-chore-command/) | [`SPRINT-04`](./sprints/SPRINT-04-chore-command/README.md) |
 | [`FEAT-006`](#feat-006) | Режим `/l1-fast` и отклонение текущего спринта | [`IDEA-005`](./ideas.md#idea-005) | P2 | ✅ реализована | [`FEAT-006`](./specs/FEAT-006-fast-mode/) | [`SPRINT-05`](./sprints/SPRINT-05-fast-mode/README.md) |
 | [`FEAT-007`](#feat-007) | Автономный прогон спринта (`/l1-sprint`) и сквозные E2E-сценарии Doctor | [`IDEA-010`](./ideas.md#idea-010) | P0 | ✅ реализована | [`FEAT-007`](./specs/FEAT-007-sprint-mode/) | [`SPRINT-06`](./sprints/SPRINT-06-sprint-mode/README.md) |
-| [`FEAT-008`](#feat-008) | Боевая полировка L1DDER: безопасный `sync`, разделение словарей, гигиена правил/скиллов, похудение контекста и простое объяснение фич | [`IDEA-009`](./ideas.md#idea-009) | P0 | 🚧 реализация | [`FEAT-008`](./specs/FEAT-008-battle-polish/) | [`SPRINT-07`](./sprints/SPRINT-07-battle-polish/README.md) |
+| [`FEAT-008`](#feat-008) | Боевая полировка L1DDER: безопасный `sync`, разделение словарей, гигиена правил/скиллов, похудение контекста и простое объяснение фич | [`IDEA-009`](./ideas.md#idea-009) | P0 | ✅ реализована | [`FEAT-008`](./specs/FEAT-008-battle-polish/) | [`SPRINT-07`](./sprints/SPRINT-07-battle-polish/README.md) |
 
 ---
 
@@ -212,10 +212,10 @@
 | **Родительская идея** | [`IDEA-009`](./ideas.md#idea-009) |
 | **Папка спецификации** | [`docs/specs/FEAT-008-battle-polish/`](./specs/FEAT-008-battle-polish/) |
 | **Приоритет** | `P0` |
-| **Статус фичи** | `🚧 реализация` |
+| **Статус фичи** | `✅ реализована` |
 | **Назначенные спринты** | `SPRINT-07` |
 
-#### Спринт: `SPRINT-07` — Боевая полировка L1DDER (`🚧 реализация`)
+#### Спринт: `SPRINT-07` — Боевая полировка L1DDER (`✅ реализована`)
 - **ID спринта:** `SPRINT-07`
 - **Родительские ID:** `FEAT-008` → `IDEA-009`
 - **Документ спринта:** [`docs/sprints/SPRINT-07-battle-polish/README.md`](./sprints/SPRINT-07-battle-polish/README.md)
@@ -227,7 +227,7 @@
 | `FEAT-008.02` | `TASK-07.02` | Разделение словарей (`METHODOLOGY-GLOSSARY.md` + корневой `GLOSSARY.md`), автомиграция в CLI, `doctor`, `/l1-onboard`, `sync-site-docs.mjs` и обновление всех ссылок (RU/EN) | `feat` | ✅ реализована | [plan](./sprints/SPRINT-07-battle-polish/tasks/TASK-07.02-glossary-split/plan.md) | [summary](./sprints/SPRINT-07-battle-polish/tasks/TASK-07.02-glossary-split/summary.md) |
 | `FEAT-008.03` | `TASK-07.03` | Похудение `20-workflow.mdc`, гигиена `10-conventions.mdc`, `30-tech-stack.mdc` (`Doctor additions`), `doctor-checklist-template.md`, `retro/SKILL.md` и `npx l1dder@latest sync` (RU/EN) | `feat` | ✅ реализована | [plan](./sprints/SPRINT-07-battle-polish/tasks/TASK-07.03-rules-retro-hygiene/plan.md) | [summary](./sprints/SPRINT-07-battle-polish/tasks/TASK-07.03-rules-retro-hygiene/summary.md) |
 | `FEAT-008.04` | `TASK-07.04` | Гигиена скиллов (`Ask Before Commit`, правило простого объяснения «проблема → решение» в `/l1-feature`/`spec-template.md`/`/l1-idea`, опция `prototype/UI.md`, `requirements.md` → `🚧 реализация` в `/l1-task`), обновление гайдов/сайта и сверка заготовки `breaking`/`agent` | `feat` | ✅ реализована | [plan](./sprints/SPRINT-07-battle-polish/tasks/TASK-07.04-skills-and-docs/plan.md) | [summary](./sprints/SPRINT-07-battle-polish/tasks/TASK-07.04-skills-and-docs/summary.md) |
-| `FEAT-008.99` | `TASK-07.99` | **Гигиена спринта и Doctor Checklist (E2E + UAT + Docs Sync)** *(Обязательная)*: сквозные E2E-сценарии в CLI-песочницах и живой прогон обновлённых скиллов в `playground/` | `chore` | 📋 запланирована | — | — |
+| `FEAT-008.99` | `TASK-07.99` | **Гигиена спринта и Doctor Checklist (E2E + UAT + Docs Sync)** *(Обязательная)*: сквозные E2E-сценарии в CLI-песочницах и живой прогон обновлённых скиллов в `playground/` | `chore` | ✅ реализована | [plan](./sprints/SPRINT-07-battle-polish/tasks/TASK-07.99-doctor/plan.md) | [summary](./sprints/SPRINT-07-battle-polish/tasks/TASK-07.99-doctor/summary.md) |
 
 ---
 
