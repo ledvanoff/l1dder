@@ -19,6 +19,7 @@
 | [`FEAT-006`](#feat-006) | Режим `/l1-fast` и отклонение текущего спринта | [`IDEA-005`](./ideas.md#idea-005) | P2 | ✅ реализована | [`FEAT-006`](./specs/FEAT-006-fast-mode/) | [`SPRINT-05`](./sprints/SPRINT-05-fast-mode/README.md) |
 | [`FEAT-007`](#feat-007) | Автономный прогон спринта (`/l1-sprint`) и сквозные E2E-сценарии Doctor | [`IDEA-010`](./ideas.md#idea-010) | P0 | ✅ реализована | [`FEAT-007`](./specs/FEAT-007-sprint-mode/) | [`SPRINT-06`](./sprints/SPRINT-06-sprint-mode/README.md) |
 | [`FEAT-008`](#feat-008) | Боевая полировка L1DDER: безопасный `sync`, разделение словарей, гигиена правил/скиллов, похудение контекста и простое объяснение фич | [`IDEA-009`](./ideas.md#idea-009) | P0 | ✅ реализована | [`FEAT-008`](./specs/FEAT-008-battle-polish/) | [`SPRINT-07`](./sprints/SPRINT-07-battle-polish/README.md) |
+| [`FEAT-009`](#feat-009) | Адаптерный слой для встроенных скиллов (`L1DDER Skill Adapter`), `assets/skills-core/` и `make skills-sync` | [`IDEA-007`](./ideas.md#idea-007) | P1 | 📋 в бэклоге | [`FEAT-009`](./specs/FEAT-009-skills-adapter/) | — *(не назначен)* |
 
 ---
 
@@ -228,6 +229,30 @@
 | `FEAT-008.03` | `TASK-07.03` | Похудение `20-workflow.mdc`, гигиена `10-conventions.mdc`, `30-tech-stack.mdc` (`Doctor additions`), `doctor-checklist-template.md`, `retro/SKILL.md` и `npx l1dder@latest sync` (RU/EN) | `feat` | ✅ реализована | [plan](./sprints/SPRINT-07-battle-polish/tasks/TASK-07.03-rules-retro-hygiene/plan.md) | [summary](./sprints/SPRINT-07-battle-polish/tasks/TASK-07.03-rules-retro-hygiene/summary.md) |
 | `FEAT-008.04` | `TASK-07.04` | Гигиена скиллов (`Ask Before Commit`, правило простого объяснения «проблема → решение» в `/l1-feature`/`spec-template.md`/`/l1-idea`, опция `prototype/UI.md`, `requirements.md` → `🚧 реализация` в `/l1-task`), обновление гайдов/сайта и сверка заготовки `breaking`/`agent` | `feat` | ✅ реализована | [plan](./sprints/SPRINT-07-battle-polish/tasks/TASK-07.04-skills-and-docs/plan.md) | [summary](./sprints/SPRINT-07-battle-polish/tasks/TASK-07.04-skills-and-docs/summary.md) |
 | `FEAT-008.99` | `TASK-07.99` | **Гигиена спринта и Doctor Checklist (E2E + UAT + Docs Sync)** *(Обязательная)*: сквозные E2E-сценарии в CLI-песочницах и живой прогон обновлённых скиллов в `playground/` | `chore` | ✅ реализована | [plan](./sprints/SPRINT-07-battle-polish/tasks/TASK-07.99-doctor/plan.md) | [summary](./sprints/SPRINT-07-battle-polish/tasks/TASK-07.99-doctor/summary.md) |
+
+---
+
+### FEAT-009: Адаптерный слой для встроенных скиллов (`L1DDER Skill Adapter`), `assets/skills-core/` и `make skills-sync` {#feat-009}
+
+| Поле паспорта | Значение |
+|---------------|----------|
+| **ID фичи / спеки** | `FEAT-009` |
+| **Родительская идея** | [`IDEA-007`](./ideas.md#idea-007) |
+| **Папка спецификации** | [`docs/specs/FEAT-009-skills-adapter/`](./specs/FEAT-009-skills-adapter/) |
+| **Приоритет** | `P1` |
+| **Статус фичи** | `📋 в бэклоге` |
+| **Назначенные спринты** | — *(ожидает `/l1-planning`)* |
+
+#### Кандидат спринта 1 (`SPRINT-??` — номер присвоится в `/l1-planning`): Адаптерный слой `L1DDER Skill Adapter`, `assets/skills-core/` и `make skills-sync`
+- **Цель спринта:** вынести адаптацию L1DDER для 13 внешних скиллов в единый компактный блок `## L1DDER Skill Adapter` в `src/agents.ts` (работающий во всех 7 агентах), перевести 13 внешних скиллов в единую папку `assets/skills-core/` без ручных правок с лок-файлом `assets/upstream-skills.json` и командой `make skills-sync`, гарантировать 100% подхват скиллов во всех 7 средах и зафиксировать решение в `ADR-0002`.
+
+| ID шага спеки | ID задачи спринта | Название задачи | Тип | Статус | Plan | Summary |
+|:-------------:|:-----------------:|-----------------|:---:|--------|------|---------|
+| `FEAT-009.01` | — *(до `/l1-planning`)* | Блок `## L1DDER Skill Adapter` в `src/agents.ts` (`buildEntryPointSummary` RU/EN) + перенос проверок `retro` из `workflow-hygiene.test.ts` + тесты `Seam 1` (`tests/skills-adapter.test.ts`) | `feat` | 📋 запланирована | — | — |
+| `FEAT-009.02` | — *(до `/l1-planning`)* | Поддержка общей папки `assets/skills-core/` в `src/assets.ts`, скрипт `scripts/sync-upstream-skills.mjs`, лок-файл `assets/upstream-skills.json`, цель `make skills-sync` и тесты `Seam 3` | `feat` | 📋 запланирована | — | — |
+| `FEAT-009.03` | — *(до `/l1-planning`)* | Прогон `make skills-sync` на свежих коммитах `DietrichGebert/ponytail` и `mattpocock/skills`, удаление дублей из `assets/i18n/{ru,en}/skills/`, аудит frontmatter и раскладки по всем 7 агентам (`tests/bundled-skills.test.ts`, `Seam 2`) | `feat` | 📋 запланирована | — | — |
+| `FEAT-009.04` | — *(до `/l1-planning`)* | `ADR-0002` (supersedes `ADR-0001`), обновление `docs/concept/architecture.md`, `l1dder/rules/30-tech-stack.mdc`, гайдов/сайта (`skills update --remote`) и сверка заготовки релиза | `docs` | 📋 запланирована | — | — |
+| `FEAT-009.99` | — *(до `/l1-planning`)* | **Гигиена спринта и Doctor Checklist (E2E + UAT + Docs Sync)** *(Обязательная)*: сквозной E2E-прогон (7 агентов, офлайн-страж sha256, `make skills-sync` и живой прогон `/code-review`, `/retro`, `/ponytail-debt` в песочнице с проверкой чтения адаптера) | `chore` | 📋 запланирована | — | — |
 
 ---
 
