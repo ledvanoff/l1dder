@@ -48,7 +48,7 @@ Supported AI agents (`--agents`):
 
 `l1dder/skills/` is the single source of truth: `npx l1dder@latest sync` copies it into the skills folders of the selected agents, so edit skills there rather than in agent folders. Cursor always reads `.agents/skills/` and reads `.claude/skills/` only with Third-Party Imports enabled, so `cursor` + `claude` installs both; `.cursor/skills/` is used only when Cursor is the only agent with a skills folder.
 
-Preview an update without writing files: `npx l1dder@latest sync --dry-run` (short form `-n`). Core files are checked against `l1dder/.l1dder-manifest.json`; a local edit is kept and the new copy is written beside it as `*.l1dder-new`. A project newer than this CLI is not downgraded without `--force`. `npx l1dder@latest update --skills` does not change `version` in `config.json`. The methodology glossary is `l1dder/METHODOLOGY-GLOSSARY.md`; the project domain glossary is the root `GLOSSARY.md`.
+Before updating, you can preview the full plan without modifying any files: `npx l1dder@latest sync --dry-run` (or `-n`). During a sync, the CLI compares core files against `l1dder/.l1dder-manifest.json`: if you edited a core file locally, your copy stays untouched and the incoming version is written next to it as `*.l1dder-new`. If the project is already on a newer version than the CLI you ran, the update stops with an error instead of silently downgrading (an intentional downgrade requires `--force`). Running `npx l1dder@latest update --skills` updates skills only and leaves `version` in `config.json` unchanged. The L1DDER methodology glossary lives in `l1dder/METHODOLOGY-GLOSSARY.md`, while your project's own domain glossary lives in the root `GLOSSARY.md`.
 
 ### Step 2. Run Onboarding in Your Agent Chat
 

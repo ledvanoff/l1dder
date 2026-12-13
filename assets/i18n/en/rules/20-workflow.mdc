@@ -39,23 +39,23 @@ alwaysApply: true
 | **`SPRINT-NN`** (`backlog.md`, `roadmap.md`) | `📋 planned` → `🚧 in-progress` → `✅ realized` \| `⏸ paused` \| `❌ rejected` |
 | **`TASK-NN.MM`** (`backlog.md`, `SPRINT README`) | `📋 planned` → `🚧 in-progress` → `✅ realized` \| `⏸ paused` \| `❌ rejected` |
 | **`HOTFIX-NNN`** (`docs/backlog.md`) | `🚧 in-progress` → `✅ realized` |
-| **`CHORE-NNN`** (`docs/backlog.md`, section 4) | A log with no status pipeline: the row appears after `"ok"` and `make ci`. Not tied to a feature. |
+| **`CHORE-NNN`** (`docs/backlog.md`, section 4) | Maintenance log with no status pipeline: a row is appended after `"ok"` and `make ci`, not tied to a feature |
 
 ---
 
-## 3. Compact Flow Map
+## 3. Workflow Map
 
-Step-by-step instructions live in the Steps column. This table only names the command, the source, and the files.
+Detailed step-by-step instructions for every command live in its `SKILL.md` file (the single source of truth — always read the file instead of recalling steps from memory).
 
-| Flow | Steps (single source) | Key files |
-|------|----------------------|-----------|
-| `/l1-onboard` | `l1dder/skills/l1-onboard/SKILL.md` | `docs/concept/idea.md` → `vision.md` → `architecture.md` → `data-model.md` → `l1dder/rules/30-tech-stack.mdc`, `40-skills-router.mdc`, `Makefile`, then `docs/ideas.md`, `docs/backlog.md`, `docs/roadmap.md` |
-| `/l1-idea` | `l1dder/skills/l1-idea/SKILL.md` | `docs/ideas.md` (`IDEA-NNN`) |
-| `/l1-feature` | `l1dder/skills/l1-feature/SKILL.md` | `docs/specs/FEAT-NNN-<slug>/`, `docs/backlog.md`, `docs/ideas.md` |
-| `/l1-planning` (including sprint rejection: `git revert`, status `❌ rejected`) | `l1dder/skills/l1-planning/SKILL.md` | `docs/roadmap.md`, `docs/backlog.md`, `docs/sprints/SPRINT-NN-<slug>/README.md` |
-| `/l1-sprint` (default path) | `l1dder/skills/l1-sprint/SKILL.md` | `docs/sprints/SPRINT-NN-<slug>/` (`TASK-NN.01..99`) |
-| `/l1-task` (manual mode, including `TASK-NN.99` Doctor Checklist) | `l1dder/skills/l1-task/SKILL.md` | the same sprint folder: `plan.md`, `summary.md` |
-| `/l1-hotfix` | `l1dder/skills/l1-hotfix/SKILL.md` | `docs/backlog.md` (`HOTFIX-NNN`) |
-| `/l1-chore` | `l1dder/skills/l1-chore/SKILL.md` | `docs/backlog.md`, section 4 (`CHORE-NNN`) |
-| `/l1-fast` (strictly human-invoked, forbidden for the agent; only while `1 (CURRENT)` is empty) | `l1dder/skills/l1-fast/SKILL.md` | reservation at `1 (CURRENT)` in `docs/roadmap.md`, then registries marked `mode: /l1-fast` |
-| `/l1-evo` | `l1dder/skills/l1-evo/SKILL.md` | `l1dder/evolution/`, methodology rules and skills |
+| Command | Detailed Instructions (`SKILL.md`) | Files Created or Updated |
+|---------|------------------------------------|--------------------------|
+| `/l1-onboard` | `l1dder/skills/l1-onboard/SKILL.md` | Concept (`docs/concept/idea.md`, `vision.md`, `architecture.md`, `data-model.md`), stack (`l1dder/rules/30-tech-stack.mdc`, `40-skills-router.mdc`, `Makefile`), then `docs/ideas.md`, `docs/backlog.md`, `docs/roadmap.md` |
+| `/l1-idea` | `l1dder/skills/l1-idea/SKILL.md` | `docs/ideas.md` (new `IDEA-NNN` card) |
+| `/l1-feature` | `l1dder/skills/l1-feature/SKILL.md` | Feature spec `docs/specs/FEAT-NNN-<slug>/`, feature entry in `docs/backlog.md`, and link in `docs/ideas.md` |
+| `/l1-planning` *(also rejects the active sprint via `git revert` with status `❌ rejected`)* | `l1dder/skills/l1-planning/SKILL.md` | Queues in `docs/roadmap.md`, task IDs in `docs/backlog.md`, and sprint passport `docs/sprints/SPRINT-NN-<slug>/README.md` |
+| `/l1-sprint` *(default path after `/l1-planning`)* | `l1dder/skills/l1-sprint/SKILL.md` | Autonomous execution of `TASK-NN.01..99` in `docs/sprints/SPRINT-NN-<slug>/` up to Human UAT |
+| `/l1-task` *(manual mode, including `TASK-NN.99` Doctor Checklist)* | `l1dder/skills/l1-task/SKILL.md` | One task at a time inside `docs/sprints/SPRINT-NN-<slug>/tasks/TASK-NN.MM-<slug>/` (`plan.md`, `summary.md`) |
+| `/l1-hotfix` | `l1dder/skills/l1-hotfix/SKILL.md` | Urgent bug fix outside the roadmap and a `HOTFIX-NNN` row in `docs/backlog.md` |
+| `/l1-chore` | `l1dder/skills/l1-chore/SKILL.md` | Repository maintenance without changing the product and a `CHORE-NNN` row in section 4 of `docs/backlog.md` |
+| `/l1-fast` *(strictly human-invoked; forbidden for the agent; only while `1 (CURRENT)` is empty)* | `l1dder/skills/l1-fast/SKILL.md` | Reservation at `1 (CURRENT)` in `docs/roadmap.md`, code, full verification, and post-code registries marked `mode: /l1-fast` |
+| `/l1-evo` | `l1dder/skills/l1-evo/SKILL.md` | Methodology evolution in `l1dder/evolution/`, shared rules, and skills |

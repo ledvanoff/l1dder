@@ -93,12 +93,13 @@ npx l1dder@latest update
 # Update ONLY skills (leaves rules, templates, docs, and config.json version untouched):
 npx l1dder@latest update --skills
 
-# Preview a sync (no files written). Core files are checked against l1dder/.l1dder-manifest.json;
-# a local edit is kept and the new copy is written beside it as *.l1dder-new. -n is the short form.
-# A newer project is not downgraded without --force.
+# Preview what a sync would create, update, or flag as a conflict without touching disk (-n is short for --dry-run).
+# Core files are tracked in l1dder/.l1dder-manifest.json: local edits stay untouched and incoming copies are saved as *.l1dder-new.
+# Running an older CLI against a newer project stops with an error unless --force is passed.
 npx l1dder@latest sync --dry-run
 
-# Methodology terms: l1dder/METHODOLOGY-GLOSSARY.md. Project domain terms: root GLOSSARY.md.
+# Glossaries are split: L1DDER methodology terms live in l1dder/METHODOLOGY-GLOSSARY.md,
+# while your project's own domain glossary lives in the root GLOSSARY.md.
 
 # Manage skills in l1dder/skills.json:
 npx l1dder skills list

@@ -6,9 +6,9 @@
 
 ## Словарь методологии (`l1dder/METHODOLOGY-GLOSSARY.md`) и доменный словарь проекта (`GLOSSARY.md`)
 
-Это словарь **методологии L1DDER**. Он лежит в `l1dder/METHODOLOGY-GLOSSARY.md`, его обновляет CLI (`npx l1dder update` / `sync`). В проекте этот файл не правят.
+Этот файл — **словарь терминов самой методологии L1DDER**. Он лежит в `l1dder/METHODOLOGY-GLOSSARY.md` и обновляется через CLI (`npx l1dder@latest update` / `npx l1dder@latest sync`), поэтому внутри проекта его править не нужно.
 
-Доменный словарь проекта (Ubiquitous Language) живёт в корневом `GLOSSARY.md`. Его ведёт скилл `domain-modeling` по формату `l1dder/skills/domain-modeling/GLOSSARY-FORMAT.md`. CLI этот файл не трогает. Его создают на онбординге (`/l1-onboard`, этап 1 или 4), когда появляются первые термины предметной области.
+Доменный словарь твоего проекта (единый язык предметной области, *Ubiquitous Language*) хранится отдельно — в корневом файле `GLOSSARY.md`. Его ведёт скилл `domain-modeling` по формату `l1dder/skills/domain-modeling/GLOSSARY-FORMAT.md`, и CLI его никогда не затирает. Файл создают на онбординге (`/l1-onboard`, этап 1 или 4), когда появляются первые термины предметной области.
 
 ---
 

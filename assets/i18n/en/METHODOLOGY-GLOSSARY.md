@@ -6,9 +6,9 @@ Core terms and status models of the **L1DDER** framework in workflow order.
 
 ## Methodology Glossary (`l1dder/METHODOLOGY-GLOSSARY.md`) vs Project Domain Glossary (`GLOSSARY.md`)
 
-This file is the **L1DDER methodology glossary**. It lives at `l1dder/METHODOLOGY-GLOSSARY.md` and is managed by the CLI (`npx l1dder update` / `sync`). Do not edit it inside a project.
+This file is the **L1DDER methodology glossary**. It lives at `l1dder/METHODOLOGY-GLOSSARY.md` and is managed by the CLI (`npx l1dder@latest update` / `npx l1dder@latest sync`), so you do not need to edit it inside a project.
 
-The project's domain glossary (Ubiquitous Language) lives in the root `GLOSSARY.md`. `domain-modeling` maintains it using `l1dder/skills/domain-modeling/GLOSSARY-FORMAT.md`. The CLI never touches that file. Create it during `/l1-onboard` (stage 1 or 4) when the first domain terms appear.
+Your project's own domain glossary (Ubiquitous Language) lives separately in the root `GLOSSARY.md`. The `domain-modeling` skill maintains it using `l1dder/skills/domain-modeling/GLOSSARY-FORMAT.md`, and the CLI never overwrites it. Create it during `/l1-onboard` (stage 1 or 4) as soon as the first domain terms appear.
 
 ---
 

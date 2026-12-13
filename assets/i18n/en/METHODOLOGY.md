@@ -135,12 +135,12 @@ For a small product feature (up to three tasks in one sprint, with no new data m
 
 ---
 
-## 4. Safe framework update
+## 4. Safe Framework Updates
 
-`npx l1dder@latest sync` (the same core-file update as `npx l1dder@latest update`) checks shipped files against `l1dder/.l1dder-manifest.json`.
+When updating, `npx l1dder@latest update` and `npx l1dder@latest sync` compare core framework files against their recorded `sha256` hashes in `l1dder/.l1dder-manifest.json`:
 
-- **`--dry-run` (`-n`)** prints the plan and writes no files.
-- A local edit to a core file is kept: the new version is written beside it as `*.l1dder-new`.
-- If the project is newer than this CLI, the update stops (downgrade guard). A downgrade requires `--force`.
-- `npx l1dder@latest update --skills` does not change `version` in `l1dder/config.json` and updates only `skills/**` keys in the manifest.
-- The methodology glossary is `l1dder/METHODOLOGY-GLOSSARY.md`. The project domain glossary is the root `GLOSSARY.md`.
+- **Dry-run preview (`--dry-run` / `-n`):** prints every file that would be created, updated, or flagged as a conflict without touching disk.
+- **Preserving local edits:** if you edited a core file inside `l1dder/` manually, the update leaves your copy intact and writes the incoming version beside it as `*.l1dder-new`.
+- **Accidental downgrade protection:** if the project is already on a newer version than the CLI you ran, the command stops with an error and changes nothing. An intentional downgrade requires `--force`.
+- **Skills-only updates:** `npx l1dder@latest update --skills` refreshes skills only, keeps `version` in `l1dder/config.json` untouched, and updates only `skills/**` entries in the manifest.
+- **Two separate glossaries:** L1DDER methodology terms live in `l1dder/METHODOLOGY-GLOSSARY.md` (managed by the CLI), while your project's own domain glossary lives in the root `GLOSSARY.md` (never overwritten by the CLI).

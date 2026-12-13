@@ -33,21 +33,21 @@ npx l1dder@latest update
 
 > 🔒 **Stack Protection:** `npx l1dder@latest update` **never overwrites** your project-specific stack files (`l1dder/rules/30-tech-stack.mdc`, `l1dder/rules/40-skills-router.mdc`, `l1dder/ci/*`, and the `"stack"` array in `l1dder/skills.json`). Use `--force` only if you want to reset stack files to the default template.
 
-### Safe `sync`: `.l1dder-manifest.json`, `--dry-run`, and the downgrade guard
+### Safe Updates: `.l1dder-manifest.json`, `--dry-run`, and Downgrade Protection
 
-`npx l1dder@latest sync` and `npx l1dder@latest update` compare core files with `l1dder/.l1dder-manifest.json` (sha256 of the shipped content).
+When you run `npx l1dder@latest sync` or `npx l1dder@latest update`, the CLI compares core files against their recorded `sha256` hashes in `l1dder/.l1dder-manifest.json`.
 
 ```bash
-# Print the plan and write nothing:
+# Preview the full sync plan without modifying any files on disk:
 npx l1dder@latest sync --dry-run
 npx l1dder@latest sync -n
 ```
 
-- **`--dry-run` (`-n`)** prints what would be created, updated, or conflicted, and writes no files.
-- If you edited a core file and the shipped copy differs, your file stays and the new version is written beside it as `*.l1dder-new`. Merge what you need, or re-run with `--force`.
-- **Downgrade guard:** if the project is already on a newer version than this CLI, the command stops with an error and writes nothing. An intentional downgrade requires `--force`.
-- **`npx l1dder@latest update --skills`** updates skills only, keeps `version` in `l1dder/config.json`, and touches only `skills/**` keys in the manifest.
-- The methodology glossary lives in `l1dder/METHODOLOGY-GLOSSARY.md` (the CLI updates it). The project domain glossary is the root `GLOSSARY.md` (the CLI does not overwrite it). Custom sections from a legacy `l1dder/GLOSSARY.md` are moved into the root `GLOSSARY.md`.
+- **Dry-run preview (`--dry-run` / `-n`):** prints every file that would be created, updated, or flagged as a conflict, without writing anything to disk.
+- **Preserving local edits:** if you edited a core file inside `l1dder/` manually, the update keeps your copy intact and writes the incoming version beside it as `*.l1dder-new`, so you can merge what you need or overwrite it with `--force`.
+- **Downgrade protection:** if the project is already on a newer version than the CLI you ran, the command stops with a clear error and changes no files. An intentional downgrade requires `--force`.
+- **Skills-only updates (`npx l1dder@latest update --skills`):** updates skills only, keeps `version` in `l1dder/config.json` unchanged, and touches only `skills/**` entries in the manifest.
+- **Separate glossaries:** the L1DDER methodology glossary lives in `l1dder/METHODOLOGY-GLOSSARY.md` (managed by the CLI), while your project's own domain glossary lives in the root `GLOSSARY.md` (never overwritten by the CLI). When updating from older versions, any custom sections in a legacy `l1dder/GLOSSARY.md` are moved into the root `GLOSSARY.md` automatically.
 
 ### `npx l1dder changelog`
 Displays the release history, new features, and all `BREAKING CHANGES`.
@@ -141,4 +141,4 @@ Inside `l1dder/` sits **`l1dder/skills.json`**, organizing all skills into 3 cle
 
 > 🩹 Commands didn't appear in the `/` menu? See the [step-by-step guide](/en/troubleshooting).
 
-> **`## L1DDER Skill Adapter`.** Skills `ponytail*` and `mattpocock/skills` ship verbatim. L1DDER paths and rules live in one `## L1DDER Skill Adapter` block inside `AGENTS.md`, `CLAUDE.md`, and the entry files of all seven agents (Cursor, Claude Code, Codex, Windsurf, Copilot, OpenCode, Cline). `npx l1dder skills update --remote` refreshes only the upstream skill texts: the adapter block stays in place, so L1DDER paths keep working.
+> 💡 **Built-in Skills Adapter (`## L1DDER Skill Adapter`):** the bundled engineering skills (`ponytail*` and `mattpocock/skills`) ship unmodified from upstream. All L1DDER paths and conventions live in a single compact `## L1DDER Skill Adapter` block inside `AGENTS.md`, `CLAUDE.md`, and the entry files of all seven supported agents (Cursor, Claude Code, Codex, Windsurf, Copilot, OpenCode, Cline). Running `npx l1dder skills update --remote` refreshes only the upstream skill files while the adapter block stays intact, so L1DDER paths keep working automatically.

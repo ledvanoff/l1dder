@@ -1,9 +1,9 @@
 {
   "version": 1,
   "files": {
-    "METHODOLOGY-GLOSSARY.md": "9ec628ee220aabd52eb752ae2205775196a25290afc496871fe845e2e677aa8c",
-    "METHODOLOGY.md": "84c3209470d9259fff9f4e4d77f8800638463fafa8f26ab0022c92622a93a226",
-    "README.md": "8a127f62631bbb06ea1188fe6182d1a40b30a0853548ab348ca61bf2689eef67",
+    "METHODOLOGY-GLOSSARY.md": "489a62ff10620fd68d4304efb73007d683420ea6ff6f92db248d7109747fe52f",
+    "METHODOLOGY.md": "84ceab635f5fa6d82ee2957eb345f4efe2ecaddd0ef27c086797d7e92a633ece",
+    "README.md": "d2ce35ddc5413fa30e0597abf76156a89c7f216273f89a121393b610b2365595",
     "evolution/HANDOFF.md": "52368fbb3b269880686ca5b7f07552c455429079da90d70aab28c935cce16e6b",
     "evolution/METHODOLOGY-RULES.md": "a2e76c27d14b7e0758fa17f4b6aec2abbbab13fa3c402847149a488171cda290",
     "evolution/WORKLOG-CHANGELOG.md": "f52c8968cc17487ea5e3d415406f71690263456f295b0b5c4ce636c62a161006",
@@ -12,7 +12,7 @@
     "onboarding/from-scratch.md": "ffa87fd88a97bf95adf94dd24daf633c3fba63e3b1cabe851d1c72b230c0eeda",
     "rules/00-methodology.mdc": "8b17e2fdbc8df9e0054e5fd67725ab9a9db74b9d0747a34ac237b66a467f67cb",
     "rules/10-conventions.mdc": "cd49ac2b3cdde348b9207cb465828fbb22fe093535adf27765ac9ad9a1cf5fa4",
-    "rules/20-workflow.mdc": "210bb479637bf207844bdaf8827193c5b568ac0eb72ec2d5baa68d18d24f06c4",
+    "rules/20-workflow.mdc": "9231d3c4dc1baf32e0c173cae8fefe1cbf36e5d8f16790ad96cebc300428280d",
     "skills/code-review/SKILL.md": "034f9ad06a221478f76139f907727782a4f30514142838136761c7b5446bb06d",
     "skills/codebase-design/DEEPENING.md": "f3dd099ce99289bd213914d8ee3e2429b78309c3957ca4583f7659551b1d53c1",
     "skills/codebase-design/DESIGN-IT-TWICE.md": "c222ab5a82e0405672eb9062d62496139a08828e45d07fc5f18e4952c10fac1a",
@@ -65,7 +65,7 @@
     "templates/tasks/summary-template.md": "3c0663614d825093c2659ee016efd53900fa736aee1cec428aafeb3e6ba774fc",
     "user-guide/01-QUICKSTART.md": "8ebccd3a331210803275815fbdb12c91df5dd7ad677bd7e75086aa1b7955d1d6",
     "user-guide/02-FLOWS-IN-DETAIL.md": "2b08e37babd53ce93db410c955ba4426d4e0755150281f1f73cb6df5b95161ff",
-    "user-guide/03-CHEATSHEET.md": "27b72641b7410a71ba4e84230b984dd6dbb31388793c58a811eeb8b170d03f57",
+    "user-guide/03-CHEATSHEET.md": "fece3cbea074e53f90e401eaa61f1f76808a1dd522fdb92a65469fdd68494536",
     "user-guide/README.md": "747922cbda76018f3753dd0b300e630814577823f778a495adb7c61b2a8ca0e3"
   }
 }

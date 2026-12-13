@@ -39,23 +39,23 @@ alwaysApply: true
 | **`SPRINT-NN`** (`backlog.md`, `roadmap.md`) | `📋 запланирована` → `🚧 реализация` → `✅ реализована` \| `⏸ пауза` \| `❌ отклонена` |
 | **`TASK-NN.MM`** (`backlog.md`, `SPRINT README`) | `📋 запланирована` → `🚧 реализация` → `✅ реализована` \| `⏸ пауза` \| `❌ отклонена` |
 | **`HOTFIX-NNN`** (`docs/backlog.md`) | `🚧 реализация` → `✅ реализована` |
-| **`CHORE-NNN`** (`docs/backlog.md`, раздел 4) | Журнал без конвейера статусов: строка после «ок» и `make ci`. Не привязана к фиче. |
+| **`CHORE-NNN`** (`docs/backlog.md`, раздел 4) | Отдельный журнал без статусов: новая строка добавляется после «ок» и `make ci`, к фичам не привязана |
 
 ---
 
-## 3. Компактная карта цепочек
+## 3. Карта рабочих цепочек
 
-Пошаговые шаги — в колонке «Шаги». Здесь только команда, источник и файлы.
+Подробные пошаговые алгоритмы каждой команды находятся в соответствующем файле `SKILL.md` (это единственный источник инструкций — не пересказывай их по памяти, а открывай файл через `Read`).
 
-| Цепочка | Шаги (единственный источник) | Ключевые файлы |
-|---------|------------------------------|----------------|
-| `/l1-onboard` | `l1dder/skills/l1-onboard/SKILL.md` | `docs/concept/idea.md` → `vision.md` → `architecture.md` → `data-model.md` → `l1dder/rules/30-tech-stack.mdc`, `40-skills-router.mdc`, `Makefile`, затем `docs/ideas.md`, `docs/backlog.md`, `docs/roadmap.md` |
-| `/l1-idea` | `l1dder/skills/l1-idea/SKILL.md` | `docs/ideas.md` (`IDEA-NNN`) |
-| `/l1-feature` | `l1dder/skills/l1-feature/SKILL.md` | `docs/specs/FEAT-NNN-<slug>/`, `docs/backlog.md`, `docs/ideas.md` |
-| `/l1-planning` (включая отклонение текущего спринта: `git revert`, статус `❌ отклонена`) | `l1dder/skills/l1-planning/SKILL.md` | `docs/roadmap.md`, `docs/backlog.md`, `docs/sprints/SPRINT-NN-<slug>/README.md` |
-| `/l1-sprint` (по умолчанию) | `l1dder/skills/l1-sprint/SKILL.md` | `docs/sprints/SPRINT-NN-<slug>/` (`TASK-NN.01..99`) |
-| `/l1-task` (на ручнике, включая `TASK-NN.99` Doctor Checklist) | `l1dder/skills/l1-task/SKILL.md` | та же папка спринта: `plan.md`, `summary.md` |
-| `/l1-hotfix` | `l1dder/skills/l1-hotfix/SKILL.md` | `docs/backlog.md` (`HOTFIX-NNN`) |
-| `/l1-chore` | `l1dder/skills/l1-chore/SKILL.md` | `docs/backlog.md`, раздел 4 (`CHORE-NNN`) |
-| `/l1-fast` (строго только человек, агенту запрещено; только пока `1 (CURRENT)` пуста) | `l1dder/skills/l1-fast/SKILL.md` | бронь на `1 (CURRENT)` в `docs/roadmap.md`, затем реестры с пометкой `режим: /l1-fast` |
-| `/l1-evo` | `l1dder/skills/l1-evo/SKILL.md` | `l1dder/evolution/`, правила и скиллы методологии |
+| Команда | Подробный алгоритм (`SKILL.md`) | Какие файлы создаёт или обновляет |
+|---------|---------------------------------|-----------------------------------|
+| `/l1-onboard` | `l1dder/skills/l1-onboard/SKILL.md` | Концепт (`docs/concept/idea.md`, `vision.md`, `architecture.md`, `data-model.md`), стек (`l1dder/rules/30-tech-stack.mdc`, `40-skills-router.mdc`, `Makefile`), затем `docs/ideas.md`, `docs/backlog.md`, `docs/roadmap.md` |
+| `/l1-idea` | `l1dder/skills/l1-idea/SKILL.md` | `docs/ideas.md` (новая карточка `IDEA-NNN`) |
+| `/l1-feature` | `l1dder/skills/l1-feature/SKILL.md` | Спецификация `docs/specs/FEAT-NNN-<slug>/`, реестр фич в `docs/backlog.md` и ссылка в `docs/ideas.md` |
+| `/l1-planning` *(также отклонение текущего спринта через `git revert` со статусом `❌ отклонена`)* | `l1dder/skills/l1-planning/SKILL.md` | Очереди в `docs/roadmap.md`, назначение задач в `docs/backlog.md` и паспорт спринта `docs/sprints/SPRINT-NN-<slug>/README.md` |
+| `/l1-sprint` *(путь по умолчанию после `/l1-planning`)* | `l1dder/skills/l1-sprint/SKILL.md` | Автономный прогон всех задач `TASK-NN.01..99` в `docs/sprints/SPRINT-NN-<slug>/` до Human UAT |
+| `/l1-task` *(пошаговый режим «на ручнике», включая `TASK-NN.99` Doctor Checklist)* | `l1dder/skills/l1-task/SKILL.md` | По одной задаче в `docs/sprints/SPRINT-NN-<slug>/tasks/TASK-NN.MM-<slug>/` (`plan.md`, `summary.md`) |
+| `/l1-hotfix` | `l1dder/skills/l1-hotfix/SKILL.md` | Срочный фикс бага в обход очереди и запись `HOTFIX-NNN` в `docs/backlog.md` |
+| `/l1-chore` | `l1dder/skills/l1-chore/SKILL.md` | Служебная правка проекта без изменения продукта и запись `CHORE-NNN` в раздел 4 `docs/backlog.md` |
+| `/l1-fast` *(вызывает строго только человек; агенту запрещено; только пока `1 (CURRENT)` пуста)* | `l1dder/skills/l1-fast/SKILL.md` | Бронь на `1 (CURRENT)` в `docs/roadmap.md`, реализация, проверки и полная запись реестров с пометкой `режим: /l1-fast` |
+| `/l1-evo` | `l1dder/skills/l1-evo/SKILL.md` | Эволюция методологии в `l1dder/evolution/`, общих правилах и скиллах |
