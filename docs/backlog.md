@@ -18,6 +18,7 @@
 | [`FEAT-005`](#feat-005) | Команда `/l1-chore` для служебных правок вне роадмапа | [`IDEA-004`](./ideas.md#idea-004) | P2 | ✅ реализована | [`FEAT-005`](./specs/FEAT-005-chore-command/) | [`SPRINT-04`](./sprints/SPRINT-04-chore-command/README.md) |
 | [`FEAT-006`](#feat-006) | Режим `/l1-fast` и отклонение текущего спринта | [`IDEA-005`](./ideas.md#idea-005) | P2 | ✅ реализована | [`FEAT-006`](./specs/FEAT-006-fast-mode/) | [`SPRINT-05`](./sprints/SPRINT-05-fast-mode/README.md) |
 | [`FEAT-007`](#feat-007) | Автономный прогон спринта (`/l1-sprint`) и сквозные E2E-сценарии Doctor | [`IDEA-010`](./ideas.md#idea-010) | P0 | ✅ реализована | [`FEAT-007`](./specs/FEAT-007-sprint-mode/) | [`SPRINT-06`](./sprints/SPRINT-06-sprint-mode/README.md) |
+| [`FEAT-008`](#feat-008) | Боевая полировка L1DDER: безопасный `sync`, разделение словарей, гигиена правил/скиллов, похудение контекста и простое объяснение фич | [`IDEA-009`](./ideas.md#idea-009) | P0 | 📋 в бэклоге | [`FEAT-008`](./specs/FEAT-008-battle-polish/) | — *(не назначен)* |
 
 ---
 
@@ -200,6 +201,30 @@
 | `FEAT-007.03` | `TASK-06.03` | Развилка `/l1-sprint` (по умолчанию) vs `/l1-task` (на ручнике) в `00/20/40`, `GLOSSARY.md`, `l1-planning`, `sprint-template.md` и сверка шагов `agent` для будущего релиза | `feat` | ✅ реализована | [plan](./sprints/SPRINT-06-sprint-mode/tasks/TASK-06.03-sprint-rules-and-planning/plan.md) | [summary](./sprints/SPRINT-06-sprint-mode/tasks/TASK-06.03-sprint-rules-and-planning/summary.md) |
 | `FEAT-007.04` | `TASK-06.04` | Документация `/l1-sprint` и сквозного E2E простым языком в `README.md`, `METHODOLOGY.md`, `user-guide/*`, `onboarding/*` и на сайте | `docs` | ✅ реализована | [plan](./sprints/SPRINT-06-sprint-mode/tasks/TASK-06.04-sprint-docs/plan.md) | [summary](./sprints/SPRINT-06-sprint-mode/tasks/TASK-06.04-sprint-docs/summary.md) |
 | `FEAT-007.99` | `TASK-06.99` | **Гигиена спринта и Doctor Checklist (E2E + UAT + Docs Sync)** *(Обязательная)*: автономные сквозные E2E-прогоны `/l1-sprint` и Doctor E2E в песочнице на 2 живых моделях | `chore` | ✅ реализована | [plan](./sprints/SPRINT-06-sprint-mode/tasks/TASK-06.99-doctor/plan.md) | [summary](./sprints/SPRINT-06-sprint-mode/tasks/TASK-06.99-doctor/summary.md) |
+
+---
+
+### FEAT-008: Боевая полировка L1DDER: безопасный `sync`, разделение словарей, гигиена правил/скиллов, похудение контекста и простое объяснение фич {#feat-008}
+
+| Поле паспорта | Значение |
+|---------------|----------|
+| **ID фичи / спеки** | `FEAT-008` |
+| **Родительская идея** | [`IDEA-009`](./ideas.md#idea-009) |
+| **Папка спецификации** | [`docs/specs/FEAT-008-battle-polish/`](./specs/FEAT-008-battle-polish/) |
+| **Приоритет** | `P0` |
+| **Статус фичи** | `📋 в бэклоге` |
+| **Назначенные спринты** | — *(ожидает `/l1-planning`)* |
+
+#### Кандидат спринта 1 (`SPRINT-??` — номер присвоится в `/l1-planning`): Боевая полировка L1DDER
+- **Цель спринта:** защитить проекты от тихого затирания правок и даунгрейда версии при `sync` (`.l1dder-manifest.json`, `*.l1dder-new`, `--dry-run`, замок от даунгрейда, честный `skillsOnly`), развести словарь методологии (`l1dder/METHODOLOGY-GLOSSARY.md`) и доменный словарь проекта (`GLOSSARY.md`) с автомиграцией, навести гигиену в `retro`/Doctor/правилах/скиллах (`Ask Before Commit`, `DO NOT EDIT`, `Doctor additions`, `prototype/UI.md`, `requirements.md` → `🚧 реализация`), сократить `alwaysApply`-контекст `20-workflow.mdc` и закрепить правило начинать обсуждение каждой фичи простым языком («проблема → решение»).
+
+| ID шага спеки | ID задачи спринта | Название задачи | Тип | Статус | Plan | Summary |
+|:-------------:|:-----------------:|-----------------|:---:|--------|------|---------|
+| `FEAT-008.01` | — *(до `/l1-planning`)* | Безопасный `sync` с `.l1dder-manifest.json` (`*.l1dder-new`, `--dry-run`, `--force`), замок от даунгрейда, честный вывод версии, фикс `skillsOnly` и заголовки `DO NOT EDIT` в `src/agents.ts` | `feat` | 📋 запланирована | — | — |
+| `FEAT-008.02` | — *(до `/l1-planning`)* | Разделение словарей (`METHODOLOGY-GLOSSARY.md` + корневой `GLOSSARY.md`), автомиграция в CLI, `doctor`, `/l1-onboard`, `sync-site-docs.mjs` и обновление всех ссылок (RU/EN) | `feat` | 📋 запланирована | — | — |
+| `FEAT-008.03` | — *(до `/l1-planning`)* | Похудение `20-workflow.mdc`, гигиена `10-conventions.mdc`, `30-tech-stack.mdc` (`Doctor additions`), `doctor-checklist-template.md`, `retro/SKILL.md` и `npx l1dder@latest sync` (RU/EN) | `feat` | 📋 запланирована | — | — |
+| `FEAT-008.04` | — *(до `/l1-planning`)* | Гигиена скиллов (`Ask Before Commit`, правило простого объяснения «проблема → решение» в `/l1-feature`/`spec-template.md`/`/l1-idea`, опция `prototype/UI.md`, `requirements.md` → `🚧 реализация` в `/l1-task`), обновление гайдов/сайта и сверка заготовки `breaking`/`agent` | `feat` | 📋 запланирована | — | — |
+| `FEAT-008.99` | — *(до `/l1-planning`)* | **Гигиена спринта и Doctor Checklist (E2E + UAT + Docs Sync)** *(Обязательная)*: сквозные E2E-сценарии в CLI-песочницах и живой прогон обновлённых скиллов в `playground/` | `chore` | 📋 запланирована | — | — |
 
 ---
 
