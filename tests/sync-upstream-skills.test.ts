@@ -181,6 +181,70 @@ describe("syncUpstreamSkills", () => {
     expect(result.files["alpha/SKILL.md"]).toBe(HASH.skill);
   });
 
+  it("resolves skills nested one folder under skills/engineering and skills/productivity", async () => {
+    const dir = tempDir();
+    const lockPath = join(dir, "upstream-skills.json");
+    const skillsCoreDir = join(dir, "skills-core");
+    writeFileSync(
+      lockPath,
+      `${JSON.stringify(
+        {
+          version: 1,
+          sources: [{ repo: REPO, commit: PINNED, skills: ["grilling", "writing-for-agents"] }],
+          files: {},
+        },
+        null,
+        2,
+      )}\n`,
+    );
+    const treeUrl = `https://api.github.com/repos/${REPO}/git/trees/${PINNED}?recursive=1`;
+    const grillSkill = "grill\n";
+    const grillNote = "note\n";
+    const writeSkill = "write\n";
+    const raw = {
+      [`https://raw.githubusercontent.com/${REPO}/${PINNED}/skills/engineering/grilling/SKILL.md`]: grillSkill,
+      [`https://raw.githubusercontent.com/${REPO}/${PINNED}/skills/engineering/grilling/notes.md`]: grillNote,
+      [`https://raw.githubusercontent.com/${REPO}/${PINNED}/skills/engineering/grilling/agents/openai.yaml`]: "secret\n",
+      [`https://raw.githubusercontent.com/${REPO}/${PINNED}/skills/productivity/writing-for-agents/SKILL.md`]: writeSkill,
+      [`https://raw.githubusercontent.com/${REPO}/${PINNED}/.openclaw/skills/engineering/grilling/SKILL.md`]: "nope\n",
+    };
+    const { fetcher, calls } = createFetcher({
+      trees: {
+        [treeUrl]: {
+          tree: [
+            { path: "skills/engineering/grilling/SKILL.md", type: "blob" },
+            { path: "skills/engineering/grilling/notes.md", type: "blob" },
+            { path: "skills/engineering/grilling/agents/openai.yaml", type: "blob" },
+            { path: "skills/productivity/writing-for-agents/SKILL.md", type: "blob" },
+            { path: ".openclaw/skills/engineering/grilling/SKILL.md", type: "blob" },
+            { path: "skills/engineering/other/SKILL.md", type: "blob" },
+          ],
+        },
+      },
+      raw,
+    });
+
+    const result = await syncUpstreamSkills({ lockPath, skillsCoreDir, fetcher, token: "" });
+
+    expect(calls.map((call) => call.url)).toEqual([
+      treeUrl,
+      `https://raw.githubusercontent.com/${REPO}/${PINNED}/skills/engineering/grilling/SKILL.md`,
+      `https://raw.githubusercontent.com/${REPO}/${PINNED}/skills/engineering/grilling/notes.md`,
+      `https://raw.githubusercontent.com/${REPO}/${PINNED}/skills/productivity/writing-for-agents/SKILL.md`,
+    ]);
+    expect(readFileSync(join(skillsCoreDir, "grilling/SKILL.md"), "utf-8")).toBe(grillSkill);
+    expect(readFileSync(join(skillsCoreDir, "grilling/notes.md"), "utf-8")).toBe(grillNote);
+    expect(readFileSync(join(skillsCoreDir, "writing-for-agents/SKILL.md"), "utf-8")).toBe(writeSkill);
+    expect(existsSync(join(skillsCoreDir, "grilling/agents"))).toBe(false);
+    expect(existsSync(join(skillsCoreDir, ".openclaw"))).toBe(false);
+    expect(result.fileCount).toBe(3);
+    expect(Object.keys(result.files)).toEqual([
+      "grilling/SKILL.md",
+      "grilling/notes.md",
+      "writing-for-agents/SKILL.md",
+    ]);
+  });
+
   it("fails fast when a declared skill has no SKILL.md and leaves the catalog untouched", async () => {
     const dir = tempDir();
     const { lockPath, skillsCoreDir } = writeLock(dir, PINNED);

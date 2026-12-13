@@ -9,19 +9,35 @@ Actively build and sharpen the project's domain model as you design. This is the
 
 ## File structure
 
-In L1DDER repositories, the project domain glossary lives in the root `GLOSSARY.md` (format `GLOSSARY-FORMAT.md`; the CLI never touches it) and ADRs live in `docs/adrs/`. Framework terms live in `l1dder/METHODOLOGY-GLOSSARY.md` and are not part of this glossary:
+Most repos have a single [bounded context](https://martinfowler.com/bliki/BoundedContext.html), in the DDD sense:
 
 ```
 /
 ├── GLOSSARY.md
 ├── docs/
-│   └── adrs/
-│       ├── ADR-0001-event-sourced-orders.md
-│       └── ADR-0002-postgres-for-write-model.md
+│   └── adr/
+│       ├── 0001-event-sourced-orders.md
+│       └── 0002-postgres-for-write-model.md
 └── src/
 ```
 
-Create files lazily: only when you have something to write. If no `docs/adrs/` exists, create it when the first ADR is needed using `l1dder/templates/adrs/adr-template.md`.
+If a `GLOSSARY-MAP.md` exists at the root, the repo has multiple contexts. The map points to where each one lives:
+
+```
+/
+├── GLOSSARY-MAP.md
+├── docs/
+│   └── adr/                          ← system-wide decisions
+├── src/
+│   ├── ordering/
+│   │   ├── GLOSSARY.md
+│   │   └── docs/adr/                 ← context-specific decisions
+│   └── billing/
+│       ├── GLOSSARY.md
+│       └── docs/adr/
+```
+
+Create files lazily: only when you have something to write. If no `GLOSSARY.md` exists, create one when the first term is resolved. If no `docs/adr/` exists, create it when the first ADR is needed.
 
 ## During the session
 

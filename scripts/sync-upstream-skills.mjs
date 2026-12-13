@@ -107,6 +107,38 @@ export function verifyUpstreamLock({ lockPath, skillsCoreDir }) {
 }
 
 /**
+ * Exact `skills/<skill>/` wins. Otherwise exactly one `skills/<segment>/<skill>/`.
+ * Paths outside `skills/` and anything under `.openclaw/` are not candidates.
+ * @param {Array<{ path?: unknown, type?: unknown }>} tree
+ * @param {string} skill
+ * @param {string} repo
+ * @param {string} commit
+ */
+function resolveSkillPrefix(tree, skill, repo, commit) {
+  const exact = `skills/${skill}/SKILL.md`;
+  const blobs = tree.filter(
+    (entry) =>
+      entry?.type === "blob" &&
+      typeof entry.path === "string" &&
+      !entry.path.split("/").includes(".openclaw"),
+  );
+  if (blobs.some((entry) => entry.path === exact)) return `skills/${skill}/`;
+
+  const nested = blobs.filter((entry) => {
+    const parts = entry.path.split("/");
+    return parts.length === 4 && parts[0] === "skills" && parts[2] === skill && parts[3] === "SKILL.md";
+  });
+  if (nested.length === 0) {
+    throw new Error(`Skill "${skill}" in ${repo}@${commit} has no skills/${skill}/SKILL.md`);
+  }
+  if (nested.length > 1) {
+    const paths = nested.map((entry) => entry.path).sort();
+    throw new Error(`Skill "${skill}" in ${repo}@${commit} matches multiple folders: ${paths.join(", ")}`);
+  }
+  return nested[0].path.slice(0, -"SKILL.md".length);
+}
+
+/**
  * @param {typeof fetch} fetcher
  * @param {string} url
  * @param {string | undefined} token
@@ -149,7 +181,7 @@ export async function syncUpstreamSkills({
     if (treeBody.truncated === true) throw new Error(`GitHub tree for ${source.repo}@${commit} is truncated`);
 
     for (const skill of source.skills) {
-      const prefix = `skills/${skill}/`;
+      const prefix = resolveSkillPrefix(treeBody.tree, skill, source.repo, commit);
       const blobs = treeBody.tree.filter(
         (entry) =>
           entry?.type === "blob" &&

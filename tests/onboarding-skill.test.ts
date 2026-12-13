@@ -7,6 +7,9 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { runCli } from "../src/cli.js";
 
 const skillsDir = (language: string) => fileURLToPath(new URL(`../assets/i18n/${language}/skills`, import.meta.url));
+const coreSkillsDir = fileURLToPath(new URL("../assets/skills-core", import.meta.url));
+const skillShips = (language: string, name: string) =>
+  existsSync(join(skillsDir(language), name, "SKILL.md")) || existsSync(join(coreSkillsDir, name, "SKILL.md"));
 const skill = (language: string) => readFileSync(`${skillsDir(language)}/l1-onboard/SKILL.md`, "utf-8");
 const phrases = {
   ru: { round: "до 7 вопросов", choice: "Идём дальше или ещё раунд?", bearings: "Этап N из 6", code: "первоисточник фактов — код" },
@@ -36,7 +39,7 @@ describe.each(["ru", "en"] as const)("/l1-onboard skill (%s)", (language) => {
     const skillsColumn = stageRows(skill(language)).map((row) => row.split("|").at(-2) ?? "");
     const names = skillsColumn.flatMap((cell) => [...cell.matchAll(/`([a-z][a-z-]+)`/g)].map((match) => match[1] ?? ""));
     expect(names.length).toBeGreaterThan(0);
-    expect(names.filter((name) => !existsSync(`${skillsDir(language)}/${name}/SKILL.md`))).toEqual([]);
+    expect(names.filter((name) => !skillShips(language, name))).toEqual([]);
   });
 });
 

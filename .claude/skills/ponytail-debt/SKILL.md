@@ -1,28 +1,44 @@
 ---
 name: ponytail-debt
-description: "Harvest every shortcut: or ponytail: comment in the codebase into a debt ledger so deliberate shortcuts get tracked in docs/ideas.md or docs/backlog.md. Use for /ponytail-debt or during Sprint Doctor Checklist (TASK-NN.99)."
+description: >
+  List every `shortcut:` comment (and older `ponytail:` ones) as a debt ledger. One-shot report,
+  changes nothing. Use for "ponytail debt", "what did ponytail defer", "list the
+  shortcuts", /ponytail-debt.
 ---
 
-# Ponytail Debt
-
-Every deliberate ponytail shortcut is marked with a `// shortcut: <what we simplified>, <limit / trigger when to upgrade>` (or `ponytail:`) comment naming its ceiling and upgrade path. This skill collects them into a ledger so a deferral can't quietly become permanent.
+Every deliberate ponytail shortcut is marked with a `shortcut:` comment naming
+its ceiling and upgrade path (older code may say `ponytail:`). This collects them into one ledger so a deferral
+can't quietly become permanent.
 
 ## Scan
 
-Search the codebase (excluding `node_modules/`, `dist/`, `build/`, `.git/`, `docs/`, `l1dder/`, `.cursor/`, `.claude/`, `.agents/`, `.windsurf/`, `.github/`) for comment markers:
+Grep the repo for comment markers, skipping `.git` and everything the
+`.gitignore` files ignore (dependencies, build output, caches, in any stack):
 
-```
-(#|//) ?(shortcut|ponytail):
-```
+`git grep --no-index --exclude-standard -nE '(#|//|/[*]) ?(shortcut|ponytail):'`  (add other comment prefixes if your stack uses them)
 
-Each hit is one ledger row.
+If the user names their own marker word (`/ponytail-debt TODO`), grep for that word instead.
+
+Each hit is one ledger row. The comment prefix keeps prose that merely mentions
+the convention out of the ledger. Skip hits that are not a deferral, like a note
+about a keyboard shortcut.
 
 ## Output
 
 One row per marker, grouped by file:
 
-`path:line — ceiling: <what was simplified>. upgrade trigger: <when to replace>.`
+`<file>:<line>, <what was simplified>. ceiling: <the limit named>. upgrade: <the trigger to revisit>.`
 
-Flag the rot risk: any `shortcut:` or `ponytail:` comment that names no upgrade path or trigger gets a `[no-trigger]` tag — those are the ones that silently rot and must be fixed or clarified during `TASK-NN.99` (`Doctor Checklist`).
+The convention is `shortcut: <ceiling>, <upgrade path>`, so pull the ceiling
+and the trigger straight from the comment. Want an owner per row too? add
+`git blame -L<line>,<line>`.
 
-End with `<N> markers, <M> with no trigger.` Nothing found: `No shortcut/ponytail debt. Clean ledger.`
+Flag the rot risk: any marker comment that names no upgrade path or
+trigger gets a `no-trigger` tag, those are the ones that silently rot.
+
+End with `<N> markers, <M> with no trigger.` Nothing found: `No shortcut debt. Clean ledger.`
+
+## Boundaries
+
+Reads and reports only, changes nothing. To persist it, ask and it writes the
+ledger to a file (e.g. `PONYTAIL-DEBT.md`). One-shot.
