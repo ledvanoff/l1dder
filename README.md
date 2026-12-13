@@ -90,8 +90,15 @@ npx l1dder init [--lang ru|en] [--agents cursor,claude,codex] [--yes]
 # Update the ENTIRE framework when a new version of l1dder comes out (preserves 30-tech-stack.mdc & stack skills):
 npx l1dder@latest update
 
-# Update ONLY skills (leaves rules, templates, and docs untouched):
+# Update ONLY skills (leaves rules, templates, docs, and config.json version untouched):
 npx l1dder@latest update --skills
+
+# Preview a sync (no files written). Core files are checked against l1dder/.l1dder-manifest.json;
+# a local edit is kept and the new copy is written beside it as *.l1dder-new. -n is the short form.
+# A newer project is not downgraded without --force.
+npx l1dder@latest sync --dry-run
+
+# Methodology terms: l1dder/METHODOLOGY-GLOSSARY.md. Project domain terms: root GLOSSARY.md.
 
 # Manage skills in l1dder/skills.json:
 npx l1dder skills list

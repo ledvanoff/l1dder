@@ -40,7 +40,7 @@ If you want manual step-by-step control over every single task (with two stops p
    - **If no scenarios exist yet:** design **3–5 maximally autonomous end-to-end E2E scenarios** using `l1dder/templates/tasks/doctor-e2e-scenarios-template.md` (multi-screen / multi-seam user journeys with concrete numbers and facts, test data prefixed with `E2E-`).
    - **Resuming after an interruption (if scenarios are already saved in `README.md` and the sprint is already `🚧 in-progress` or at least one task is `✅ realized` / `🚧 in-progress`):** inspect `git status` and `git log -n 10 --oneline`, **do not ask for a second `⛔ STOP #1`** — state briefly which task you are resuming and what is in `git status`, and go straight to Step 3.
 2. Show the `SPRINT-NN` kickoff summary in chat: the list of tasks to execute autonomously (`TASK-NN.01..K` + `TASK-NN.99`) and the end-to-end E2E scenarios table.
-3. ⛔ **STOP #1:** Ask: *"Approve these end-to-end E2E scenarios and start autonomous execution of `SPRINT-NN` (ok / edits)?"* — and wait for the answer. Do not change project files before `"ok"`.
+3. ⛔ **STOP #1:** Ask: *"Approve these end-to-end E2E scenarios and start autonomous execution of `SPRINT-NN` (ok / edits)?"* — and wait for the answer. Do not change project files before `"ok"`. This "ok" also approves autonomous commits of tasks `TASK-NN.01..K` (**Ask Before Commit**): stage only explicit paths (`git add <paths>`). Commands `git add .`, `git add -A`, and `git commit -a` are forbidden, unless `l1dder/rules/30-tech-stack.mdc` defines a different commit policy.
 4. Right after `"ok"`, save the approved E2E scenarios table into `docs/sprints/SPRINT-NN-<slug>/README.md`, add ``| **Mode** | `/l1-sprint` |`` to the sprint passport, and mark `SPRINT-NN` and `FEAT-NNN` as `🚧 in-progress` (`SPRINT README.md`, `docs/backlog.md`, `docs/roadmap.md`, `docs/specs/FEAT-NNN-<slug>/requirements.md`).
 
 ---
@@ -59,7 +59,7 @@ Walk through every regular sprint task in order, **without stopping between task
    - **Self-check:** run `make ci` (0 errors) and review your diff against `l1dder/skills/ponytail-review/SKILL.md`.
    - **Full `summary.md`:** create `docs/sprints/SPRINT-NN-<slug>/tasks/TASK-NN.MM-<slug>/summary.md` from `l1dder/templates/tasks/summary-template.md` with all 5 passport IDs and ``| **Mode** | `/l1-sprint` |``.
    - **Sync 4 trackers:** mark `TASK-NN.MM` as `✅ realized` in `SPRINT README.md`, `[x]` in `docs/specs/FEAT-NNN-<slug>/tasks.md`, `✅ realized` in `docs/backlog.md`, and increment progress in `docs/roadmap.md`.
-   - **Commit the task:** commit this task's files (`git add <paths>` + `git commit -m "<type>(<scope>): <description> (TASK-NN.MM)"`) so git records incremental progress and supports safe resume or sprint rollback.
+   - **Commit the task:** commit this task's files by explicit paths only (`git add <paths>` + `git commit -m "<type>(<scope>): <description> (TASK-NN.MM)"`), as approved at `⛔ STOP #1`. Commands `git add .`, `git add -A`, and `git commit -a` are forbidden. This records incremental progress and supports a safe resume or sprint rollback.
 3. **When to stop early (unplanned stop):**
    - an unresolved product decision appears that is not answered by the spec `FEAT-NNN`;
    - human action is required (login/sign-in form, 2FA, captcha, external credential/access);
@@ -74,7 +74,8 @@ As soon as all regular tasks are closed, proceed directly to `TASK-NN.99`:
 
 1. Create `docs/sprints/SPRINT-NN-<slug>/tasks/TASK-NN.99-doctor/plan.md` from `l1dder/templates/tasks/doctor-checklist-template.md` with all 5 passport IDs and ``| **Mode** | `/l1-sprint` |``.
 2. **Block 1 (Code & Repo Doctor + Two-Axis `code-review`):**
-   - `make ci` — 0 errors;
+   - `make ci` — 0 errors; every warning is either fixed or recorded in tech debt;
+   - run the project checks from `Doctor additions` in `l1dder/rules/30-tech-stack.mdc`;
    - two-axis `code-review` across the full sprint diff (Axis 1 `Standards` + `ponytail-audit`; Axis 2 `Spec` against every criterion in `requirements.md`);
    - `ponytail-debt` — harvest all `shortcut:` markers and resolve any `[no-trigger]`.
 3. **Block 2 (Agent End-to-End E2E Verification):**
@@ -82,14 +83,15 @@ As soon as all regular tasks are closed, proceed directly to `TASK-NN.99`:
    - execute **every approved end-to-end scenario** from `SPRINT README.md` verifying concrete numbers and facts (prefix test data with `E2E-`; if you hit a login/2FA wall, stop and ask the human to sign in — never guess passwords);
    - log every ❌ in "Found Defects" in `docs/sprints/SPRINT-NN-<slug>/tasks/TASK-NN.99-doctor/plan.md`, fix via `diagnosing-bugs` (`RED → GREEN`), run `make ci`, rebuild, and **re-run all affected scenarios end-to-end until green strictly before Human UAT**.
 4. **Block 3 (Living Docs Sync + `retro`):**
-   - audit and update `docs/concept/*`, `docs/specs/FEAT-NNN-<slug>/{requirements,design,tasks}.md`, `docs/adrs/`, and rules/glossary based on `retro`.
+   - audit and update `docs/concept/*`, `docs/specs/FEAT-NNN-<slug>/{requirements,design,tasks}.md`, and `docs/adrs/`;
+   - **Retro (`retro`):** project rules go only in `l1dder/rules/30-tech-stack.mdc` and `l1dder/rules/40-skills-router.mdc`, then `npx l1dder@latest sync`. Methodology changes go only through `/l1-evo`.
 5. **Block 4 (Report & Human UAT):** present a complete summary in chat:
    - completed tasks `TASK-NN.01..K` with links to `plan.md`/`summary.md` and commits;
    - two-axis `code-review`, `ponytail-audit`, `ponytail-debt`, synced docs, and `retro` findings;
    - automated end-to-end E2E results per scenario and the "Found Defects" table (what the agent found and already fixed);
    - a concise step-by-step Human UAT checklist;
    - 2-line `ponytail` footer: **Ponytail skipped** and **Risk**.
-6. ⛔ **STOP #2 — END YOUR TURN HERE (DO NOT PROCEED TO STEP 5 IN THIS REPLY!):** Ask: *"Autonomous execution of `SPRINT-NN` and automated E2E are complete. Please test using the steps above and reply 'ok' to close the sprint (or share feedback)."* — and **immediately end your response** without creating `summary.md` for `TASK-NN.99` or closing the sprint until the human explicitly replies `"ok"`.
+6. ⛔ **STOP #2 — END YOUR TURN HERE (DO NOT PROCEED TO STEP 5 IN THIS REPLY!):** Ask: *"Autonomous execution of `SPRINT-NN` and automated E2E are complete. Please test using the steps above and reply 'ok' to close the sprint (or share feedback)."* That "ok", together with Human UAT, confirms the final `TASK-NN.99` commit (**Ask Before Commit**: only `git add <paths>`, never `git add .`, `git add -A`, or `git commit -a`). **Immediately end your response** without creating `summary.md` for `TASK-NN.99` or closing the sprint until the human explicitly replies `"ok"`.
 7. **Triage human UAT feedback (if feedback arrives instead of `"ok"`):**
    - **Defect** (broken or diverges from spec/expectation) → log in "Found Defects", fix here (`RED → GREEN`), run `make ci`, re-run E2E until green, and return to `⛔ STOP #2`;
    - **New capability** (not in the spec) → do not implement in `TASK-NN.99`; ask the human whether to append to a related idea or create a new one via `/l1-idea`.
@@ -105,7 +107,7 @@ Update all **6 files** strictly in order:
 4. **File 4 (`docs/backlog.md`):** mark `TASK-NN.99` and `SPRINT-NN` as `✅ realized`; if all sprints of `FEAT-NNN` are closed, set `FEAT-NNN` to `✅ realized`.
 5. **File 5 (`docs/roadmap.md`):** move `SPRINT-NN` from `Delivery Queue` to "4. Completed Sprints", promote the next sprint to `1 (CURRENT)`, and update Active Pointer and Change History.
 6. **File 6 (`docs/ideas.md`):** if all features linked to parent `IDEA-NNN` are closed, set `IDEA-NNN` status to `✅ realized`.
-7. Run `make ci` and `npx l1dder doctor`, and commit sprint closure (`chore(sprint): close TASK-NN.99 and SPRINT-NN`).
+7. Run `make ci` and `npx l1dder doctor`. The final close commit for `TASK-NN.99` (`chore(sprint): close TASK-NN.99 and SPRINT-NN`) is already confirmed by the "ok" at `⛔ STOP #2` (**Ask Before Commit**): stage only explicit paths (`git add <paths>`). Commands `git add .`, `git add -A`, and `git commit -a` are forbidden, unless `l1dder/rules/30-tech-stack.mdc` defines a different commit policy.
 
 ---
 

@@ -18,7 +18,9 @@
 | **Assigned Sprints** | `SPRINT-NN` (or `—` before `/l1-planning`) |
 
 ## 1. Context & Link to `IDEA-NNN`
-[2–3 sentences describing the user value.]
+
+- **What problem we are solving:** [what breaks or gets in the way today, in plain language]
+- **Proposed solution (plain language):** [how it works from the user's point of view]
 
 ## 2. User Stories & Acceptance Criteria
 

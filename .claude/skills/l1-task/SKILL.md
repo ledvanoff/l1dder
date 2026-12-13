@@ -42,7 +42,7 @@ description: Executes the next scheduled task TASK-NN.MM from the active sprint 
 4. ⛔ **СТОП №1:** Покажи пользователю план задачи в чате и спроси: *«План `TASK-NN.MM` готов. Начинаем реализацию (ок / правки)?»* Не пиши код до ответа «ок».
 
 ### Фаза А.2 — Реализация (`Implement`: `ponytail` + `codebase-design` + `tdd`) *(ТОЛЬКО после первого «ок»)*
-1. Обнови статус `TASK-NN.MM` на `🚧 реализация` в `docs/sprints/SPRINT-NN-<slug>/README.md` и `docs/backlog.md` (а если это первая задача спринта — также поставь `🚧 реализация` для `SPRINT-NN` и `FEAT-NNN`).
+1. Обнови статус `TASK-NN.MM` на `🚧 реализация` в `docs/sprints/SPRINT-NN-<slug>/README.md` и `docs/backlog.md` (а если это первая задача спринта — также поставь `🚧 реализация` для `SPRINT-NN`, `FEAT-NNN` и в паспорте `docs/specs/FEAT-NNN-<slug>/requirements.md`).
 2. Внеси изменения строго в файлы из раздела `Артефакты / Scope` плана:
    - Проектируй глубокие модули с простым публичным интерфейсом (`codebase-design`) и без лишнего кода (`ponytail`).
    - Для логики и вычислений иди вертикальными срезами (`tdd`): `1 публичный шов → 1 падающий тест (RED) → минимальная реализация (GREEN)`. Никаких тавтологичных тестов и моков приватных методов!
@@ -64,6 +64,7 @@ description: Executes the next scheduled task TASK-NN.MM from the active sprint 
    - **Файл 3 (`docs/backlog.md`):** у строки `FEAT-NNN.MM` / `TASK-NN.MM` поставь статус `✅ реализована` и ссылку на `summary.md`.
    - **Файл 4 (`docs/roadmap.md`):** в строке `SPRINT-NN` обнови счётчик прогресса задач (например, `1/2 (+ TASK-01.99)`).
 3. Назови пользователю точный ID следующей задачи в спринте (если обычные задачи закончились — сообщи, что следующая задача `TASK-NN.99` — обязательный `Doctor Checklist`).
+4. **Ask Before Commit:** предложи атомарный коммит со списком точных путей из своего `Scope` и сообщением `<type>(<scope>): ...`. В индекс клади только эти пути (`git add <пути>`). Команды `git add .`, `git add -A` и `git commit -a` запрещены. Запусти `git commit` только после явного «ок», если `l1dder/rules/30-tech-stack.mdc` не задаёт другую политику коммитов.
 
 ---
 
@@ -80,7 +81,7 @@ description: Executes the next scheduled task TASK-NN.MM from the active sprint 
 ### Фаза Б.2 и Б.3 — Выполнение 4 блоков `Doctor Checklist` + `⛔ СТОП №2` *(после первого «ок»)*
 Пройди строго все 4 блока подряд:
 1. **Блок 1 (Code & Repo Doctor + Двухосевой `code-review`):**
-   - Выполни `make ci` (0 ошибок).
+   - Выполни `make ci` — 0 ошибок; каждое предупреждение устранено или записано в техдолг. Прогони проектные проверки из раздела `Doctor additions` в `l1dder/rules/30-tech-stack.mdc`.
    - Проведи **двухосевое ревью диффа спринта (`code-review`)**:
      - **Ось 1 (`Standards`):** соответствие `10-conventions.mdc`, `30-tech-stack.mdc`, `ponytail-audit` (0 отладочных логов, мёртвого кода, утечек памяти) и глубина модулей (`codebase-design`).
      - **Ось 2 (`Spec`):** независимая проверка каждого критерия приёмки из `docs/specs/FEAT-NNN-<slug>/requirements.md`.
@@ -92,7 +93,7 @@ description: Executes the next scheduled task TASK-NN.MM from the active sprint 
 3. **Блок 3 (Обязательное обновление долгосрочной доки — Living Docs Sync + `retro`):**
    - Проверь и обнови `docs/concept/vision.md`, `architecture.md`, `data-model.md`, `integrations.md`, `api-contracts.md` и доменный словарь (корневой `GLOSSARY.md`).
    - Проверь и обнови `docs/specs/FEAT-NNN-<slug>/{requirements,design,tasks}.md` под фактический код.
-   - **Ретроспектива среды агента (`retro`):** проанализируй, где в ходе спринта агент спотыкался (навигация, тайпчек, линтер, правила), и обнови `l1dder/rules/*.mdc` (запустив `npx l1dder@latest sync`), `Makefile` или `docs/adrs/`.
+   - **Ретроспектива среды агента (`retro`):** проанализируй, где в ходе спринта агент спотыкался (навигация, тайпчек, линтер, правила). Проектные правила пиши только в `l1dder/rules/30-tech-stack.mdc` и `l1dder/rules/40-skills-router.mdc`, затем запусти `npx l1dder@latest sync`. Изменения методологии — только через `/l1-evo`. `Makefile` и `docs/adrs/` обновляй по месту.
 4. **Блок 4 (Предложение потестировать человеку — Human UAT):**
    - Составь для человека пошаговый сценарий ручной проверки (как запустить, что нажать, что проверить).
 5. ⛔ **СТОП №2:** Покажи пользователю отчёт по Блокам 1–3 (вердикты по осям `Standards` и `Spec`, результаты сквозного E2E, таблицу «Найденные дефекты», список обновлённых файлов доки и выводов `retro`) + сценарий Human UAT. Напиши: *«Протестируй, пожалуйста, спринт `SPRINT-NN` по шагам выше и напиши "ок" (или замечания для исправления).»*
@@ -113,3 +114,4 @@ description: Executes the next scheduled task TASK-NN.MM from the active sprint 
    - Сдвинь следующий спринт в `Delivery Queue` на позицию `1 (CURRENT)`.
 6. **Файл 6 (`docs/ideas.md`):**
    - Проверь все фичи `FEAT-NNN`, связанные с родительской идеей `IDEA-NNN`. Если все они имеют статус `✅ реализована` — измени статус `IDEA-NNN` (в таблице и в карточке) на `✅ реализована`.
+7. **Ask Before Commit:** предложи атомарный коммит закрытия со списком точных путей из своего `Scope` и сообщением `<type>(<scope>): ...`. В индекс клади только эти пути (`git add <пути>`). Команды `git add .`, `git add -A` и `git commit -a` запрещены. Запусти `git commit` только после явного «ок» на Human UAT, если `l1dder/rules/30-tech-stack.mdc` не задаёт другую политику коммитов.

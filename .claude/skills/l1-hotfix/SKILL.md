@@ -78,3 +78,5 @@ description: Performs fast, disciplined emergency bug fixes bypassing the L1DDER
 - [ ] 2. Регрессионный тест сохранён в репозитории?
 - [ ] 3. Строка `HOTFIX-NNN` со связанным ID (`FEAT-NNN` / `TASK-NN.MM` или `—`) и статусом `✅ реализована` записана в Таблицу 3 файла `docs/backlog.md`?
 - [ ] 4. Документация в `docs/concept/` или `docs/specs/` обновлена (если менялось контрактное поведение)?
+
+**Ask Before Commit:** предложи атомарный коммит со списком точных путей из своего `Scope` и сообщением `<type>(<scope>): ...`. В индекс клади только эти пути (`git add <пути>`). Команды `git add .`, `git add -A` и `git commit -a` запрещены. Запусти `git commit` только после явного «ок», если `l1dder/rules/30-tech-stack.mdc` не задаёт другую политику коммитов.

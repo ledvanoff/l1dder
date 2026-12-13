@@ -42,10 +42,19 @@ Read:
 
 ## STEP 3: `grilling` + `codebase-design` (Deep Modules & Seams) + Step Slicing `FEAT-NNN.01..99` (`⛔ STOP`)
 
-1. Resolve any open product/technical branches using `❓ Q1 ➡️ Recommendation`.
-2. Design **Deep Modules (`codebase-design`)** (passing the `Deletion Test`) and define **Pre-agreed Test Seams (`tdd`)**.
-3. Present the proposed specification summary (`requirements.md`, `design.md` with Test Seams, and `tasks.md` with steps `FEAT-NNN.01 .. FEAT-NNN.99`).
-4. ⛔ **STOP:** Ask: *"Approve specification `FEAT-NNN` (linked to `IDEA-NNN`), test seams, and task breakdown (ok / edits)?"* and wait.
+1. **Plain Language: Problem → Solution (mandatory before `grilling` questions and technical detail):** explain the feature in **3–5 plain, jargon-free sentences**: (1) what real problem or pain we are solving (what breaks or gets in the way today) and (2) the solution we propose (how it works from the user's point of view).
+2. Resolve any open product/technical branches using `❓ Q1 ➡️ Recommendation`.
+3. Design **Deep Modules (`codebase-design`)** (passing the `Deletion Test`) and define **Pre-agreed Test Seams (`tdd`)**.
+4. **UI prototype when text is not enough:** if the feature involves visual UI, screens, or interactive flows that are hard to judge from text alone, offer a quick throwaway prototype via `l1dder/skills/prototype/UI.md` (read it with `Read`) before the spec is approved.
+5. Present the proposed specification summary. The preview starts with this block, before requirements, design, and task slices:
+
+```markdown
+#### Plain Language: Problem → Solution
+- **What problem we are solving:** [what breaks or gets in the way today]
+- **Proposed solution (plain language):** [how it works from the user's point of view]
+```
+
+6. ⛔ **STOP:** Ask: *"Approve specification `FEAT-NNN` (linked to `IDEA-NNN`), test seams, and task breakdown (ok / edits)?"* and wait.
 
 ---
 
@@ -65,6 +74,8 @@ Read:
 - [ ] 4. Every sprint candidate ends with mandatory step `FEAT-NNN.99` (`Doctor Checklist`)?
 - [ ] 5. `docs/backlog.md` updated in both Table 1 and Section 2 (`📋 in-backlog`)?
 - [ ] 6. `docs/ideas.md` updated for `IDEA-NNN` (`🚧 in-progress`)?
+
+**Ask Before Commit:** propose an atomic commit listing the exact paths from your `Scope` and a `<type>(<scope>): ...` message. Stage only those paths (`git add <paths>`). Commands `git add .`, `git add -A`, and `git commit -a` are forbidden. Run `git commit` only after an explicit "ok", unless `l1dder/rules/30-tech-stack.mdc` defines a different commit policy.
 
 Reply:
 - *"Specification `FEAT-NNN` (from `IDEA-NNN`) has been created in `docs/specs/FEAT-NNN-<slug>/` and added to `docs/backlog.md` (`📋 in-backlog`)."*

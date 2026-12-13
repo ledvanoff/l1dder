@@ -37,3 +37,6 @@
 
 ### I type `/l1-` but the commands aren't in the menu. What should I do?
 Run `npx l1dder@latest update` and open a new agent session. If that doesn't help, follow the [step-by-step guide](https://ledvanoff.github.io/l1dder/en/troubleshooting).
+
+### How do I update L1DDER without overwriting my edits?
+Run `npx l1dder@latest sync --dry-run` (or `-n`) and read the plan. Core files are checked against `l1dder/.l1dder-manifest.json`: your edit stays, and the new version is written beside it as `*.l1dder-new`. If the project is newer than this CLI, the update stops on its own (downgrade guard; a downgrade needs `--force`). `npx l1dder@latest update --skills` does not change the version in `config.json`. The methodology glossary is `l1dder/METHODOLOGY-GLOSSARY.md`; project terms live in the root `GLOSSARY.md`.

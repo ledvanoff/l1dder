@@ -40,14 +40,15 @@ Use `Read` on:
 
 ## STEP 3: Brainstorm via `grilling` + `domain-modeling` & Show Draft Card (`⛔ STOP`)
 
-1. **Fact-finding rule (`grilling`):** Research facts in the codebase/docs yourself; ask the human **only product decisions**.
-2. **Design Tree Frontier questions:** If there are decision branches, ask in this exact format:
+1. **Plain language:** always open the brainstorm and the card with jargon-free wording: **What problem we are solving** → **Proposed solution (plain language)**.
+2. **Fact-finding rule (`grilling`):** Research facts in the codebase/docs yourself; ask the human **only product decisions**.
+3. **Design Tree Frontier questions:** If there are decision branches, ask in this exact format:
    ```markdown
    ❓ **Q1 — [Decision Title]**: [Options backed by facts]
    ➡️ **Recommendation:** [Recommended lean option following ponytail — phrased so replying "ok" accepts it]
    ```
-3. **Domain Glossary (`domain-modeling`):** Capture any new domain term and its 1-line definition.
-4. Present the draft card:
+4. **Domain Glossary (`domain-modeling`):** Capture any new domain term and its 1-line definition.
+5. Present the draft card:
 
 ```markdown
 ### Draft for Idea Bank (`docs/ideas.md`)
@@ -72,7 +73,7 @@ Use `Read` on:
 - **Deferred / Out of scope:** [...]
 ```
 
-5. ⛔ **STOP:** Ask: *"Approve card `IDEA-NNN` for `docs/ideas.md` (ok / edits)?"* and wait.
+6. ⛔ **STOP:** Ask: *"Approve card `IDEA-NNN` for `docs/ideas.md` (ok / edits)?"* and wait.
 
 ---
 
@@ -93,6 +94,8 @@ Verify all 4 items before replying:
 - [ ] 2. Status is `📋 unrealized`?
 - [ ] 3. Priority is `P0`, `P1`, `P2`, or `P3`?
 - [ ] 4. Linked Features column is `—`?
+
+**Ask Before Commit:** propose an atomic commit listing the exact paths from your `Scope` and a `<type>(<scope>): ...` message. Stage only those paths (`git add <paths>`). Commands `git add .`, `git add -A`, and `git commit -a` are forbidden. Run `git commit` only after an explicit "ok", unless `l1dder/rules/30-tech-stack.mdc` defines a different commit policy.
 
 Reply:
 - *"Idea `IDEA-NNN` has been added to `docs/ideas.md` with status `📋 unrealized`."*

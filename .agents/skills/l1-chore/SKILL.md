@@ -91,7 +91,7 @@ description: Makes maintenance changes to the project repository itself, not to 
 | `CHORE-001` | 2026-10-21 | Проверка имени ветки в хуке `pre-push`: ветки без типа `feat/`, `fix/`, `chore/` больше не пушатся | `chore(git): check branch names before push` |
 ```
 
-3. Закоммить правку вместе со строкой журнала с сообщением из карточки, по правилам Git проекта (`l1dder/rules/10-conventions.mdc`). Пушь только если пользователь попросил или так принято в проекте (`l1dder/rules/30-tech-stack.mdc`).
+3. **Ask Before Commit:** предложи атомарный коммит правки вместе со строкой журнала: точные пути из своего `Scope` и сообщение из карточки `<type>(<scope>): ...`. В индекс клади только эти пути (`git add <пути>`). Команды `git add .`, `git add -A` и `git commit -a` запрещены. Запусти `git commit` только после явного «ок», если `l1dder/rules/30-tech-stack.mdc` не задаёт другую политику коммитов. Пушь только если пользователь попросил или так принято в проекте.
 
 ---
 
@@ -101,3 +101,4 @@ description: Makes maintenance changes to the project repository itself, not to 
 - [ ] 2. Пользователь сказал «ок» на карточку `CHORE-NNN` до правки файлов?
 - [ ] 3. Нетривиальная логика покрыта тестами, и `make ci` завершился с 0 ошибок?
 - [ ] 4. Строка `CHORE-NNN` записана в раздел 4 файла `docs/backlog.md` (раздел создан, если его не было)?
+- [ ] 5. Коммит из Шага 5 сделан по **Ask Before Commit**: только явные пути (`git add <пути>`), без `git add .`, `git add -A` и `git commit -a`, после «ок» (или по политике `l1dder/rules/30-tech-stack.mdc`)?

@@ -54,3 +54,5 @@ Append `HOTFIX-NNN` with status `✅ realized` to Section 3 of `docs/backlog.md`
 - [ ] 1. Reproduction test went `RED → GREEN` and `make ci` passed with 0 errors?
 - [ ] 2. Regression test committed in repository?
 - [ ] 3. `HOTFIX-NNN` logged in `docs/backlog.md` (`✅ realized`)?
+
+**Ask Before Commit:** propose an atomic commit listing the exact paths from your `Scope` and a `<type>(<scope>): ...` message. Stage only those paths (`git add <paths>`). Commands `git add .`, `git add -A`, and `git commit -a` are forbidden. Run `git commit` only after an explicit "ok", unless `l1dder/rules/30-tech-stack.mdc` defines a different commit policy.

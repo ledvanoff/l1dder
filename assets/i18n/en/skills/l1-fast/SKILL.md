@@ -97,7 +97,7 @@ The refusal covers building only, that is a second `/l1-fast` and `/l1-task`. Pr
 
 1. Read the skills you need from `l1dder/rules/40-skills-router.mdc`: `ponytail`, `codebase-design`, `tdd` and the stack skills.
 2. Write the code in vertical slices using `tdd`: one public seam → one failing test (`RED`) → minimal code (`GREEN`) → the next slice. For every changed file run the `Edit → Sanitize → Verify` loop from `l1dder/rules/10-conventions.mdc`.
-3. When task `TASK-NN.MM` is done and its tests are green, commit its files by path (`git add <path>`), for example `feat(<scope>): <what was done> (TASK-NN.MM)`. This way git keeps the log of the work: an interrupted session sees which tasks are done, and a rejection rolls back only this sprint's commits.
+3. When task `TASK-NN.MM` is done and its tests are green, commit its files by path (`git add <path>`), for example `feat(<scope>): <what was done> (TASK-NN.MM)`. These commits were approved by the "ok" at Step 3: commands `git add .`, `git add -A`, and `git commit -a` are forbidden. This way git keeps the log of the work: an interrupted session sees which tasks are done, and a rejection rolls back only this sprint's commits.
 4. Work autonomously: settle any question the code, the rules or the spec can answer. Stop for two reasons only:
    - the work grew and a size sign from Step 2 fired — stop and assess the size again together with the user;
    - a decision only a human can make is needed (product behaviour the card did not cover).
@@ -126,7 +126,7 @@ Then print in chat:
 
 Ask: *"Please test feature `FEAT-NNN` with the steps above and reply "ok" (or with remarks)"* and wait for the answer.
 
-If the human sent remarks: fix them as in Step 5 (a bug through `diagnosing-bugs`), go through the whole Step 6 list again and stop again with a new report. Until "ok", do not fill the registries or make the final commit.
+If the human sent remarks: fix them as in Step 5 (a bug through `diagnosing-bugs`), go through the whole Step 6 list again and stop again with a new report. Until "ok", do not fill the registries. The final commit in Step 7 is **Ask Before Commit**: explicit paths only (`git add <paths>`), never `git add .`, `git add -A`, or `git commit -a`.
 
 ---
 
@@ -146,7 +146,7 @@ If the human sent remarks: fix them as in Step 5 (a bug through `diagnosing-bugs
    - for every `TASK-NN.MM` and for `TASK-NN.99` — `plan.md` and `summary.md` in `docs/sprints/SPRINT-NN-<slug>/tasks/`. In `plan.md`, the solution from the Step 3 card and in the passport `` `/l1-fast`, written after the build <date> ``. In `summary.md`, the Step 6 results, the manual test remarks and the user's decision on size signs, if there was one;
    - `docs/roadmap.md` — move the `SPRINT-NN` row from `Delivery Queue` to "4. Completed Sprints", free position `1 (CURRENT)`, update "1. Active Pointer" and "5. Roadmap Changelog".
 3. Run `make ci` and `npx l1dder doctor`: 0 errors.
-4. Commit the registries in a final commit following the project Git rules (`l1dder/rules/10-conventions.mdc`): `docs(<scope>): record FEAT-NNN built in /l1-fast`. The code is already committed in Step 5, and so are the fixes after the checks, in separate commits under the same rules. Stage only your own files, by path (`git add <path>`): the documents with this feature's IDs. Leave other changes as they are, such as a spec from another tab, and name them to the user. Push only if the user asked or the project does so (`l1dder/rules/30-tech-stack.mdc`).
+4. **Ask Before Commit:** make the final registries commit only after the "ok" at Step 6. Message: `docs(<scope>): record FEAT-NNN built in /l1-fast`. The code is already committed in Step 5, and so are the fixes after the checks, in separate commits. Stage only your own files, by path (`git add <paths>`): the documents with this feature's IDs. Commands `git add .`, `git add -A`, and `git commit -a` are forbidden. If `l1dder/rules/30-tech-stack.mdc` defines a different commit policy, follow it. Leave other changes as they are, such as a spec from another tab, and name them to the user. Push only if the user asked or the project does so.
 5. Tell the user the outcome: what was done and the list of created documents with their IDs.
 
 ---

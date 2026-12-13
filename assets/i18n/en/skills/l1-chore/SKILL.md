@@ -91,7 +91,7 @@ Ask: *"Shall we make maintenance change `CHORE-NNN` (ok / edits)?"* — and wait
 | `CHORE-001` | 2026-10-21 | Branch name check in the `pre-push` hook: branches without a `feat/`, `fix/`, `chore/` type are no longer pushed | `chore(git): check branch names before push` |
 ```
 
-3. Commit the change together with the log row, using the message from the card and the project's Git rules (`l1dder/rules/10-conventions.mdc`). Push only if the user asked or the project does so (`l1dder/rules/30-tech-stack.mdc`).
+3. **Ask Before Commit:** propose an atomic commit of the change together with the log row, listing the exact paths from your `Scope` and the card's `<type>(<scope>): ...` message. Stage only those paths (`git add <paths>`). Commands `git add .`, `git add -A`, and `git commit -a` are forbidden. Run `git commit` only after an explicit "ok", unless `l1dder/rules/30-tech-stack.mdc` defines a different commit policy. Push only if the user asked or the project does so.
 
 ---
 
@@ -101,3 +101,4 @@ Ask: *"Shall we make maintenance change `CHORE-NNN` (ok / edits)?"* — and wait
 - [ ] 2. The user said "ok" to the `CHORE-NNN` card before any file was changed?
 - [ ] 3. Non-trivial logic is covered by tests and `make ci` finished with 0 errors?
 - [ ] 4. The `CHORE-NNN` row is in section 4 of `docs/backlog.md` (the section was created if it was missing)?
+- [ ] 5. The Step 5 commit followed **Ask Before Commit**: explicit paths only (`git add <paths>`), never `git add .`, `git add -A`, or `git commit -a`, and only after "ok" (or the policy in `l1dder/rules/30-tech-stack.mdc`)?

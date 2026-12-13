@@ -118,7 +118,7 @@ Once `SPRINT-NN` sits at `1 (CURRENT)` in `docs/roadmap.md`, you have two paths:
 - **Mandatory final sprint task (`TASK-NN.99` — `Doctor Checklist`):**
   1. *Code & Repo Doctor* (`make ci` + 2-axis `code-review` + `ponytail-audit` + `ponytail-debt`).
   2. *Agent End-to-End E2E Verification* (`make test-e2e` if present + all approved scenarios from `doctor-e2e-scenarios-template.md` with concrete numbers, `E2E-` data prefix, login/2FA stop guard, Found Defects table, `RED → GREEN`, and a green re-run strictly before Human UAT).
-  3. *Living Docs Sync + `retro`* (mandatory update of `docs/concept/*`, `docs/specs/*`, `docs/adrs/*`, and `l1dder/rules/*.mdc`).
+  3. *Living Docs Sync + `retro`* (mandatory update of `docs/concept/*`, `docs/specs/*`, and `docs/adrs/*`). Project rules go only in `l1dder/rules/30-tech-stack.mdc` and `l1dder/rules/40-skills-router.mdc`, then `npx l1dder@latest sync`. Methodology changes go through `/l1-evo`.
   4. *Human UAT* (Found Defects table + step-by-step manual test guide at `⛔ STOP #2`; defects are fixed here, new capabilities go to `/l1-idea`; after `"ok"`, cascading closure `TASK-NN.99 ✅ → SPRINT-NN ✅ → FEAT-NNN ✅ → IDEA-NNN ✅`).
 
 ### Flow 5: Hotfix Exception (`/l1-hotfix`)
@@ -132,3 +132,15 @@ For a small product feature (up to three tasks in one sprint, with no new data m
 
 ### Flow 8: Meta Loop — Evolution & Dogfooding (`/l1-evo` → `l1dder/evolution/`)
 `L1DDER` evolves by 100% dogfooding following [`l1dder/evolution/METHODOLOGY-RULES.md`](https://github.com/ledvanoff/l1dder/tree/main/l1dder/evolution/METHODOLOGY-RULES.md), logging in [`WORKLOG-CHANGELOG.md`](https://github.com/ledvanoff/l1dder/tree/main/l1dder/evolution/WORKLOG-CHANGELOG.md), and updating [`HANDOFF.md`](https://github.com/ledvanoff/l1dder/tree/main/l1dder/evolution/HANDOFF.md).
+
+---
+
+## 4. Safe framework update
+
+`npx l1dder@latest sync` (the same core-file update as `npx l1dder@latest update`) checks shipped files against `l1dder/.l1dder-manifest.json`.
+
+- **`--dry-run` (`-n`)** prints the plan and writes no files.
+- A local edit to a core file is kept: the new version is written beside it as `*.l1dder-new`.
+- If the project is newer than this CLI, the update stops (downgrade guard). A downgrade requires `--force`.
+- `npx l1dder@latest update --skills` does not change `version` in `l1dder/config.json` and updates only `skills/**` keys in the manifest.
+- The methodology glossary is `l1dder/METHODOLOGY-GLOSSARY.md`. The project domain glossary is the root `GLOSSARY.md`.

@@ -103,6 +103,8 @@ After checking, reply to the user:
 - *"Roadmap (`docs/roadmap.md`) updated. Active sprint: `SPRINT-NN` (feature `FEAT-NNN` ← idea `IDEA-NNN`)."*
 - *"Next step — choose one of two paths: `/l1-sprint` (default path: autonomous run through `TASK-NN.99` stopping at final UAT and automated E2E review) or `/l1-task` (manual mode: step by step from `TASK-NN.01` with stops on every task)."*
 
+**Ask Before Commit:** propose an atomic commit listing the exact paths from your `Scope` and a `<type>(<scope>): ...` message. Stage only those paths (`git add <paths>`). Commands `git add .`, `git add -A`, and `git commit -a` are forbidden. Run `git commit` only after an explicit "ok", unless `l1dder/rules/30-tech-stack.mdc` defines a different commit policy.
+
 ---
 
 ## BRANCH: Reject the current sprint
@@ -155,7 +157,7 @@ Update only the documents that already exist (a `/l1-fast` reservation has none 
 
 ### R5: Commit the rejection and check yourself
 
-1. Commit the rollback and the registries in one commit: `revert(<scope>): reject SPRINT-NN`, with the reason and the reverted commits in the body. Stage only your own files, by path (`git add <path>`): the rolled-back code and the updated registries. Leave other changes as they are, such as a spec from another tab.
+1. Commit the rollback and the registries in one commit: `revert(<scope>): reject SPRINT-NN`, with the reason and the reverted commits in the body. **Ask Before Commit:** the "ok" on the rejection card approves this commit. Stage only your own paths (`git add <paths>`): the rolled-back code and the updated registries. Commands `git add .`, `git add -A`, and `git commit -a` are forbidden. If `l1dder/rules/30-tech-stack.mdc` defines a different commit policy, follow it. Leave other changes as they are, such as a spec from another tab.
 2. Push only if the user asked or the project does so (`l1dder/rules/30-tech-stack.mdc`).
 3. Go through the checklist and tell the user what was rolled back, which sprint is now at `1 (CURRENT)` and what happened to the feature and the idea:
    - [ ] The "ok" on the card came before the rollback?

@@ -48,6 +48,8 @@ npx l1dder init --lang ru --agents cursor,claude --yes
 
 `l1dder/skills/` — единственный первоисточник: `npx l1dder@latest sync` копирует его в папки скиллов выбранных агентов, поэтому правь скиллы там, а не в папках агентов. Cursor всегда читает `.agents/skills/`, а `.claude/skills/` — только с включённым Third-Party Imports, поэтому `cursor` + `claude` получает обе папки; `.cursor/skills/` используется, только если папка скиллов нужна одному Cursor.
 
+Перед обновлением можно посмотреть план без записи: `npx l1dder@latest sync --dry-run` (коротко `-n`). Ядро сверяется с `l1dder/.l1dder-manifest.json`; локальная правка не затирается и сохраняется рядом как `*.l1dder-new`. Проект новее этой копии CLI не понижается без `--force`. `npx l1dder@latest update --skills` не меняет `version` в `config.json`. Словарь методологии — `l1dder/METHODOLOGY-GLOSSARY.md`, доменный словарь проекта — корневой `GLOSSARY.md`.
+
 ### Шаг 2. Запустить онбординг в чате агента
 
 Открой чат своего агента и введи:

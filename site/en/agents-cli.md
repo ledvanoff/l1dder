@@ -33,6 +33,22 @@ npx l1dder@latest update
 
 > 🔒 **Stack Protection:** `npx l1dder@latest update` **never overwrites** your project-specific stack files (`l1dder/rules/30-tech-stack.mdc`, `l1dder/rules/40-skills-router.mdc`, `l1dder/ci/*`, and the `"stack"` array in `l1dder/skills.json`). Use `--force` only if you want to reset stack files to the default template.
 
+### Safe `sync`: `.l1dder-manifest.json`, `--dry-run`, and the downgrade guard
+
+`npx l1dder@latest sync` and `npx l1dder@latest update` compare core files with `l1dder/.l1dder-manifest.json` (sha256 of the shipped content).
+
+```bash
+# Print the plan and write nothing:
+npx l1dder@latest sync --dry-run
+npx l1dder@latest sync -n
+```
+
+- **`--dry-run` (`-n`)** prints what would be created, updated, or conflicted, and writes no files.
+- If you edited a core file and the shipped copy differs, your file stays and the new version is written beside it as `*.l1dder-new`. Merge what you need, or re-run with `--force`.
+- **Downgrade guard:** if the project is already on a newer version than this CLI, the command stops with an error and writes nothing. An intentional downgrade requires `--force`.
+- **`npx l1dder@latest update --skills`** updates skills only, keeps `version` in `l1dder/config.json`, and touches only `skills/**` keys in the manifest.
+- The methodology glossary lives in `l1dder/METHODOLOGY-GLOSSARY.md` (the CLI updates it). The project domain glossary is the root `GLOSSARY.md` (the CLI does not overwrite it). Custom sections from a legacy `l1dder/GLOSSARY.md` are moved into the root `GLOSSARY.md`.
+
 ### `npx l1dder changelog`
 Displays the release history, new features, and all `BREAKING CHANGES`.
 

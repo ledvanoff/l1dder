@@ -35,7 +35,7 @@ description: Executes the next scheduled task TASK-NN.MM from the active sprint 
 4. ⛔ **STOP #1:** Show the plan in chat and ask: *"Plan for `TASK-NN.MM` is ready. Start implementation (ok / edits)?"* Do not write code before `"ok"`.
 
 ### Phase A.2 — Implementation (`Implement`: `ponytail` + `codebase-design` + `tdd`) *(ONLY after first `"ok"`)*
-1. Set status of `TASK-NN.MM` to `🚧 in-progress` in `docs/sprints/SPRINT-NN-<slug>/README.md` and `docs/backlog.md` (and set `SPRINT-NN` / `FEAT-NNN` to `🚧 in-progress` if this is the first task).
+1. Set status of `TASK-NN.MM` to `🚧 in-progress` in `docs/sprints/SPRINT-NN-<slug>/README.md` and `docs/backlog.md` (and, if this is the first task of the sprint, set `SPRINT-NN`, `FEAT-NNN`, and the passport in `docs/specs/FEAT-NNN-<slug>/requirements.md` to `🚧 in-progress`).
 2. Modify only files listed in `Artifacts / Scope` of `plan.md`:
    - Build Deep Modules (`codebase-design`) with minimal code (`ponytail`).
    - Follow vertical TDD slices at public seams (`1 seam → 1 RED test → minimal GREEN code`).
@@ -57,6 +57,7 @@ description: Executes the next scheduled task TASK-NN.MM from the active sprint 
    - **File 3 (`docs/backlog.md`):** set `FEAT-NNN.MM` / `TASK-NN.MM` to `✅ realized` with link to `summary.md`.
    - **File 4 (`docs/roadmap.md`):** increment the task progress counter on `SPRINT-NN`.
 3. Announce the next task ID in the sprint.
+4. **Ask Before Commit:** propose an atomic commit listing the exact paths from your `Scope` and a `<type>(<scope>): ...` message. Stage only those paths (`git add <paths>`). Commands `git add .`, `git add -A`, and `git commit -a` are forbidden. Run `git commit` only after an explicit "ok", unless `l1dder/rules/30-tech-stack.mdc` defines a different commit policy.
 
 ---
 
@@ -69,7 +70,7 @@ description: Executes the next scheduled task TASK-NN.MM from the active sprint 
 
 ### Phase B.2 & B.3 — Execute All 4 `Doctor Checklist` Blocks + `⛔ STOP #2` *(after first `"ok"`)*
 1. **Block 1 (Code & Repo Doctor + Two-Axis `code-review`):**
-   - Run `make ci` (0 errors).
+   - Run `make ci` — 0 errors; every warning is either fixed or recorded in tech debt. Run the project checks from `Doctor additions` in `l1dder/rules/30-tech-stack.mdc`.
    - Perform **Two-Axis Review**: **Axis 1 (`Standards`):** `10-conventions.mdc`, `30-tech-stack.mdc`, `ponytail-audit`; **Axis 2 (`Spec`):** verify every acceptance criterion in `docs/specs/FEAT-NNN-<slug>/requirements.md`.
    - Harvest `shortcut:` markers via `l1dder/skills/ponytail-debt/SKILL.md`.
 2. **Block 2 (Agent End-to-End E2E Verification):**
@@ -79,7 +80,7 @@ description: Executes the next scheduled task TASK-NN.MM from the active sprint 
 3. **Block 3 (Mandatory Living Docs Sync + `retro`):**
    - Check and update `docs/concept/*` (`vision.md`, `architecture.md`, `data-model.md`, `integrations.md`, `api-contracts.md`) and the root `GLOSSARY.md`.
    - Check and update `docs/specs/FEAT-NNN-<slug>/{requirements,design,tasks}.md` to match the actual implementation.
-   - **Agent Environment Retro (`retro`):** update `l1dder/rules/*.mdc` (and run `npx l1dder@latest sync`), `Makefile`, or `docs/adrs/`.
+   - **Agent Environment Retro (`retro`):** record where the sprint wasted time (navigation, typecheck, linter, rules). Write project rules only in `l1dder/rules/30-tech-stack.mdc` and `l1dder/rules/40-skills-router.mdc`, then run `npx l1dder@latest sync`. Methodology changes go only through `/l1-evo`. Update `Makefile` and `docs/adrs/` in place.
 4. **Block 4 (Human UAT Guide):**
    - Write a step-by-step manual testing guide for the human.
 5. ⛔ **STOP #2:** Show the Block 1–3 report (Standards & Spec verdicts, end-to-end E2E results, Found Defects table, synced docs, and `retro` findings) + Human UAT guide and ask: *"Please test sprint `SPRINT-NN` using the steps above and reply 'ok' (or share feedback to fix)."*
@@ -94,3 +95,4 @@ description: Executes the next scheduled task TASK-NN.MM from the active sprint 
 4. **File 4 (`docs/backlog.md`):** Mark `TASK-NN.99` and `SPRINT-NN` (and `FEAT-NNN` if complete) as `✅ realized`.
 5. **File 5 (`docs/roadmap.md`):** Move `SPRINT-NN` from `Delivery Queue` to `4. Completed Sprints` and promote the next sprint to `1 (CURRENT)`.
 6. **File 6 (`docs/ideas.md`):** If all features linked to parent `IDEA-NNN` are `✅ realized`, set `IDEA-NNN` status to `✅ realized`.
+7. **Ask Before Commit:** propose an atomic close commit listing the exact paths from your `Scope` and a `<type>(<scope>): ...` message. Stage only those paths (`git add <paths>`). Commands `git add .`, `git add -A`, and `git commit -a` are forbidden. Run `git commit` only after the explicit Human UAT "ok", unless `l1dder/rules/30-tech-stack.mdc` defines a different commit policy.
