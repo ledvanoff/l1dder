@@ -42,6 +42,7 @@ export interface CliFlags {
   readonly remote: boolean;
   readonly yes: boolean;
   readonly force: boolean;
+  readonly dryRun: boolean;
   readonly help: boolean;
   readonly version: boolean;
 }
@@ -65,6 +66,7 @@ export function parseArgv(argv: readonly string[]): CliFlags {
   let remote = false;
   let yes = false;
   let force = false;
+  let dryRun = false;
   let help = false;
   let version = false;
 
@@ -80,6 +82,8 @@ export function parseArgv(argv: readonly string[]): CliFlags {
       yes = true;
     } else if (arg === "--force" || arg === "-f") {
       force = true;
+    } else if (arg === "--dry-run" || arg === "-n") {
+      dryRun = true;
     } else if (arg === "--skills-only" || arg === "--only-skills") {
       skillsOnly = true;
     } else if (arg === "--remote" || arg === "--upstream") {
@@ -156,6 +160,7 @@ export function parseArgv(argv: readonly string[]): CliFlags {
     remote,
     yes,
     force,
+    dryRun,
     help,
     version,
   };
@@ -169,7 +174,7 @@ Usage:
   npx l1dder init [options]                       Install l1dder/ and configure AI coding agents
   npx l1dder@latest update                        Update the ENTIRE framework (checks BREAKING CHANGES first)
   npx l1dder@latest update --skills               Update ONLY skills (bundled /l1-*, ponytail*, mattpocock + stack skills)
-  npx l1dder sync [options]                       Alias for update (synchronizes l1dder/ and agent folders)
+  npx l1dder@latest sync [options]                Alias for update (synchronizes l1dder/ and agent folders)
   npx l1dder changelog                            Display release history and BREAKING CHANGES
   npx l1dder skills [list]                        List all skills from l1dder/skills.json (l1dder, core, stack)
   npx l1dder skills update [--remote]             Update all skills in the project (--remote pulls latest from GitHub)
@@ -186,6 +191,7 @@ Options:
   --skill, -s <names>           Skill name(s) when running "l1dder skills add <repo> --skill <name>"
   --root <dir>                  Root methodology folder name (default: l1dder)
   --force, -f                   Overwrite Stack files on update/sync (30-tech-stack.mdc, skills.json)
+  --dry-run, -n                 Print the sync plan without writing any files
   --yes, -y                     Auto-confirm prompts (including BREAKING CHANGES confirmation)
   --cwd <path>                  Target project directory
   --version, -V                 Print version
@@ -427,17 +433,29 @@ export async function runCli(
           ? parseAgentsFlag(flags.agents)
           : (existingConfig?.agents ?? detectExistingAgents(flags.cwd));
 
-      // Read before the sync: runProjectSync writes the new version into config.json.
+      const toVersion = deps?.targetVersion ?? PACKAGE_VERSION;
       const fromVersion = detectInstalledVersion(flags.cwd, activeRootDir);
-      const allowed = await checkAndConfirmBreakingUpdate({
-        projectDir: flags.cwd,
-        rootDir: activeRootDir,
-        lang: language,
-        autoConfirm: flags.yes || flags.force,
-        deps,
-      });
-      if (!allowed) {
+      if (
+        !flags.skillsOnly &&
+        !flags.force &&
+        fromVersion !== null &&
+        compareSemver(toVersion, fromVersion) < 0
+      ) {
+        process.stderr.write(formatDowngradeRefusal(language, fromVersion, toVersion));
         return 1;
+      }
+
+      if (!flags.dryRun) {
+        const allowed = await checkAndConfirmBreakingUpdate({
+          projectDir: flags.cwd,
+          rootDir: activeRootDir,
+          lang: language,
+          autoConfirm: flags.yes || flags.force,
+          deps,
+        });
+        if (!allowed) {
+          return 1;
+        }
       }
 
       const outcome = runProjectSync({
@@ -448,21 +466,24 @@ export async function runCli(
         force: flags.force,
         updateGitignore: false,
         skillsOnly: flags.skillsOnly,
+        dryRun: flags.dryRun,
+        targetVersion: toVersion,
       });
 
-      const manifest = readSkillsManifest(flags.cwd, activeRootDir);
-      if (manifest.stack.length > 0 || flags.remote) {
-        await installSkillsFromManifest({
-          projectDir: flags.cwd,
-          rootDir: activeRootDir,
-          updateCore: flags.remote,
-        });
+      if (!flags.dryRun) {
+        const manifest = readSkillsManifest(flags.cwd, activeRootDir);
+        if (manifest.stack.length > 0 || flags.remote) {
+          await installSkillsFromManifest({
+            projectDir: flags.cwd,
+            rootDir: activeRootDir,
+            updateCore: flags.remote,
+          });
+        }
       }
 
       printOutcome("update", outcome, flags.skillsOnly);
 
-      const toVersion = deps?.targetVersion ?? PACKAGE_VERSION;
-      if (fromVersion !== null && compareSemver(fromVersion, toVersion) < 0) {
+      if (!flags.dryRun && fromVersion !== null && compareSemver(fromVersion, toVersion) < 0) {
         const pendingReleases = getPendingReleases(fromVersion, toVersion, deps?.releasesCatalog ?? loadReleasesCatalog());
         process.stdout.write(formatAgentUpdateSteps({ fromVersion, toVersion, pendingReleases, lang: language }));
       }
@@ -527,7 +548,20 @@ export async function runCli(
             ? parseAgentsFlag(flags.agents)
             : (existingConfig?.agents ?? detectExistingAgents(flags.cwd));
 
-        if (sub === "update") {
+        const toVersion = deps?.targetVersion ?? PACKAGE_VERSION;
+        const fromVersion = detectInstalledVersion(flags.cwd, activeRootDir);
+        if (
+          sub === "update" &&
+          !flags.skillsOnly &&
+          !flags.force &&
+          fromVersion !== null &&
+          compareSemver(toVersion, fromVersion) < 0
+        ) {
+          process.stderr.write(formatDowngradeRefusal(language, fromVersion, toVersion));
+          return 1;
+        }
+
+        if (sub === "update" && !flags.dryRun) {
           const allowed = await checkAndConfirmBreakingUpdate({
             projectDir: flags.cwd,
             rootDir: activeRootDir,
@@ -548,12 +582,14 @@ export async function runCli(
           force: flags.force,
           updateGitignore: false,
           skillsOnly: true,
+          dryRun: flags.dryRun,
+          targetVersion: toVersion,
         });
 
         const manifest = readSkillsManifest(flags.cwd, activeRootDir);
         const updateCoreFromRemote = flags.remote || flags.force;
         let downloadedCount = 0;
-        if (manifest.stack.length > 0 || updateCoreFromRemote) {
+        if (!flags.dryRun && (manifest.stack.length > 0 || updateCoreFromRemote)) {
           const remoteRes = await installSkillsFromManifest({
             projectDir: flags.cwd,
             rootDir: activeRootDir,
@@ -562,8 +598,13 @@ export async function runCli(
           downloadedCount = remoteRes.downloaded.length;
         }
 
+        const dryPrefix = flags.dryRun
+          ? language === "ru"
+            ? "[пробный прогон — файлы не изменены] "
+            : "[dry-run] "
+          : "";
         process.stdout.write(
-          `✓ Skills ${sub} complete (${activeRootDir}/skills.json)\n` +
+          `${dryPrefix}✓ Skills ${sub} complete (${activeRootDir}/skills.json)\n` +
             `  • Bundled skills created/updated: ${syncRes.created.length + syncRes.updated.length}\n` +
             `  • External skills downloaded from GitHub: ${downloadedCount}\n` +
             `  • Agent skill files synced: ${syncRes.agentFilesWritten.length}\n`,
@@ -592,29 +633,73 @@ export async function runCli(
   }
 }
 
+function formatDowngradeRefusal(language: Language, fromVersion: string, toVersion: string): string {
+  return language === "ru"
+    ? `Проект уже на v${fromVersion}, а эта копия CLI — v${toVersion}. Файлы не изменены.\n` +
+        `Запусти npx l1dder@latest update или npx l1dder@latest sync.\n` +
+        `Для намеренного понижения версии добавь --force.\n`
+    : `This project is on v${fromVersion} while this CLI is v${toVersion}. No files were written.\n` +
+        `Run npx l1dder@latest update or npx l1dder@latest sync.\n` +
+        `Pass --force for an intentional downgrade.\n`;
+}
+
+function versionDirection(language: Language, previous: string | null, target: string): string {
+  const isRu = language === "ru";
+  if (previous === null || compareSemver(previous, target) < 0) {
+    if (previous === null) return isRu ? `обновлён до v${target}` : `updated to v${target}`;
+    return isRu
+      ? `обновлён с v${previous} до v${target}`
+      : `updated from v${previous} to v${target}`;
+  }
+  if (compareSemver(previous, target) === 0) {
+    return isRu ? `уже на v${target} (синхронизировано)` : `already on v${target} (synced)`;
+  }
+  return isRu
+    ? `понижен с v${previous} до v${target} (--force)`
+    : `downgraded from v${previous} to v${target} (--force)`;
+}
+
 function printOutcome(
   mode: "init" | "update",
   outcome: ReturnType<typeof runProjectSync>,
   skillsOnly: boolean,
 ): void {
   const isRu = outcome.language === "ru";
+  const dryPrefix = outcome.dryRun
+    ? isRu
+      ? "[пробный прогон — файлы не изменены] "
+      : "[dry-run] "
+    : "";
+  const agents = outcome.agents.join(", ");
+
   if (mode === "init") {
     process.stdout.write(
       isRu
-        ? `\n✓ L1DDER v${PACKAGE_VERSION} установлен в ${outcome.rootDir}/ (язык: ${outcome.language}, агенты: ${outcome.agents.join(", ")})\n`
-        : `\n✓ L1DDER v${PACKAGE_VERSION} initialized in ${outcome.rootDir}/ (lang: ${outcome.language}, agents: ${outcome.agents.join(", ")})\n`,
+        ? `\n✓ ${dryPrefix}L1DDER v${outcome.targetVersion} установлен в ${outcome.rootDir}/ (язык: ${outcome.language}, агенты: ${agents})\n`
+        : `\n✓ ${dryPrefix}L1DDER v${outcome.targetVersion} initialized in ${outcome.rootDir}/ (lang: ${outcome.language}, agents: ${agents})\n`,
     );
   } else if (skillsOnly) {
     process.stdout.write(
       isRu
-        ? `\n✓ Скиллы L1DDER v${PACKAGE_VERSION} обновлены в ${outcome.rootDir}/skills/ (правила и шаблоны не тронуты; агенты: ${outcome.agents.join(", ")})\n`
-        : `\n✓ L1DDER v${PACKAGE_VERSION} skills updated in ${outcome.rootDir}/skills/ (rules & templates untouched; agents: ${outcome.agents.join(", ")})\n`,
+        ? `\n✓ ${dryPrefix}Обновлены только скиллы в ${outcome.rootDir}/skills/ (правила и шаблоны не тронуты; агенты: ${agents})\n`
+        : `\n✓ ${dryPrefix}Only skills were updated in ${outcome.rootDir}/skills/ (rules & templates untouched; agents: ${agents})\n`,
     );
+    if (
+      outcome.previousVersion !== null &&
+      outcome.previousVersion !== outcome.targetVersion
+    ) {
+      process.stdout.write(
+        isRu
+          ? `  • Версия в config.json не изменена: v${outcome.previousVersion}\n`
+          : `  • config.json version remains unchanged: v${outcome.previousVersion}\n`,
+      );
+    }
   } else {
+    const direction = versionDirection(outcome.language, outcome.previousVersion, outcome.targetVersion);
     process.stdout.write(
       isRu
-        ? `\n✓ Весь фреймворк L1DDER обновлён до v${PACKAGE_VERSION} в ${outcome.rootDir}/ (язык: ${outcome.language}, агенты: ${outcome.agents.join(", ")})\n`
-        : `\n✓ Full L1DDER framework updated to v${PACKAGE_VERSION} in ${outcome.rootDir}/ (lang: ${outcome.language}, agents: ${outcome.agents.join(", ")})\n`,
+        ? `\n✓ ${dryPrefix}L1DDER ${direction} в ${outcome.rootDir}/ (язык: ${outcome.language}, агенты: ${agents})\n`
+        : `\n✓ ${dryPrefix}L1DDER ${direction} in ${outcome.rootDir}/ (lang: ${outcome.language}, agents: ${agents})\n`,
     );
   }
 
@@ -624,11 +709,37 @@ function printOutcome(
       : `  • Files created: ${outcome.created.length}, updated: ${outcome.updated.length}\n`,
   );
 
+  if (outcome.updated.length > 0) {
+    const lines = outcome.updated.map((file) => `    - ${file}`).join("\n");
+    process.stdout.write(
+      isRu ? `  • Обновлённые файлы:\n${lines}\n` : `  • Updated files:\n${lines}\n`,
+    );
+  }
+
   if (outcome.preservedStack.length > 0) {
     process.stdout.write(
       isRu
         ? `  • Сохранены проектные файлы стека (не перезаписаны): ${outcome.preservedStack.join(", ")}\n`
         : `  • Preserved project stack files (untouched): ${outcome.preservedStack.join(", ")}\n`,
+    );
+  }
+
+  if (outcome.conflicts.length > 0) {
+    const lines = outcome.conflicts.map((file) => `    - ${file}`).join("\n");
+    process.stdout.write(
+      isRu
+        ? `  • Конфликты (локальные правки сохранены, новая версия записана рядом):\n${lines}\n` +
+            `    Слей изменения или запусти снова с --force.\n`
+        : `  • Conflicts (local edits kept, new version written beside them):\n${lines}\n` +
+            `    Merge the changes or re-run with --force.\n`,
+    );
+  }
+
+  if (outcome.manifestInitialized && mode === "update") {
+    process.stdout.write(
+      isRu
+        ? `  • Защита локальных правок включена (${outcome.rootDir}/.l1dder-manifest.json).\n`
+        : `  • Local-edit protection is now active (${outcome.rootDir}/.l1dder-manifest.json).\n`,
     );
   }
 

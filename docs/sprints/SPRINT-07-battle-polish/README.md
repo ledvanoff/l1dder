@@ -6,7 +6,8 @@
 | **ID родительской фичи / спеки** | [`FEAT-008`](../../backlog.md#feat-008) ([`docs/specs/FEAT-008-battle-polish/`](../../specs/FEAT-008-battle-polish/)) |
 | **ID родительской идеи** | [`IDEA-009`](../../ideas.md#idea-009) |
 | **Позиция в Роадмапе** | [`docs/roadmap.md`](../../roadmap.md) (`1 (CURRENT)`) |
-| **Статус спринта** | `📋 запланирована` |
+| **Режим** | `/l1-sprint` |
+| **Статус спринта** | `🚧 реализация` |
 | **Дата открытия / закрытия** | 2026-12-13 / — |
 
 ---
@@ -36,7 +37,7 @@
 
 | ID задачи спринта | ID шага спеки | Название задачи | Тип | Статус | Plan | Summary |
 |:-----------------:|:-------------:|-----------------|:---:|--------|------|---------|
-| `TASK-07.01` | `FEAT-008.01` | Безопасный `sync` с `.l1dder-manifest.json` (`*.l1dder-new`, `--dry-run`, `--force`), замок от даунгрейда, честный вывод версии, фикс `skillsOnly` и заголовки `DO NOT EDIT` в `src/agents.ts` | `feat` | 📋 запланирована | — | — |
+| `TASK-07.01` | `FEAT-008.01` | Безопасный `sync` с `.l1dder-manifest.json` (`*.l1dder-new`, `--dry-run`, `--force`), замок от даунгрейда, честный вывод версии, фикс `skillsOnly` и заголовки `DO NOT EDIT` в `src/agents.ts` | `feat` | ✅ реализована | [plan](tasks/TASK-07.01-safe-sync-cli/plan.md) | [summary](tasks/TASK-07.01-safe-sync-cli/summary.md) |
 | `TASK-07.02` | `FEAT-008.02` | Разделение словарей (`METHODOLOGY-GLOSSARY.md` + корневой `GLOSSARY.md`), автомиграция в CLI, `doctor`, `/l1-onboard`, `sync-site-docs.mjs` и обновление всех ссылок (RU/EN) | `feat` | 📋 запланирована | — | — |
 | `TASK-07.03` | `FEAT-008.03` | Похудение `20-workflow.mdc`, гигиена `10-conventions.mdc`, `30-tech-stack.mdc` (`Doctor additions`), `doctor-checklist-template.md`, `retro/SKILL.md` и `npx l1dder@latest sync` (RU/EN) | `feat` | 📋 запланирована | — | — |
 | `TASK-07.04` | `FEAT-008.04` | Гигиена скиллов (`Ask Before Commit`, правило простого объяснения «проблема → решение» в `/l1-feature`/`spec-template.md`/`/l1-idea`, опция `prototype/UI.md`, `requirements.md` → `🚧 реализация` в `/l1-task`), обновление гайдов/сайта и сверка заготовки `breaking`/`agent` | `feat` | 📋 запланирована | — | — |
@@ -46,9 +47,15 @@
 
 ## 4. Сквозные E2E-сценарии приёмки (`Doctor E2E`)
 
-> Утверждаются на `⛔ СТОП №1` (в `/l1-sprint` до начала кода, либо в `/l1-task` при открытии `TASK-07.99`). Шаблон: `l1dder/templates/tasks/doctor-e2e-scenarios-template.md`.
+> Утверждены на `⛔ СТОП №1` (2026-12-13). Шаблон: `l1dder/templates/tasks/doctor-e2e-scenarios-template.md`.
 
-*(Ожидает утверждения на `⛔ СТОП №1` при запуске `/l1-sprint`.)*
+| ID | Название | Цепочка действий (экраны / швы по порядку) | Что сверяем на каждом шаге (конкретные числа и факты) | Покрывает |
+|:--:|----------|--------------------------------------------|-------------------------------------------------------|:---------:|
+| **E1** | Безопасный `sync`: манифест, `--dry-run`, `*.l1dder-new` и `--force` | В песочнице `E2E-safe-sync`: `node dist/cli.js init --yes` → проверка `.l1dder-manifest.json` → локальная правка `l1dder/rules/10-conventions.mdc` (`E2E-custom-rule`) → `sync --lang en --dry-run --yes` → `sync --lang en --yes` → `sync --lang en --force --yes` | После `init` в `.l1dder-manifest.json` `> 40` отсортированных ключей и `0` файлов из `STACK_PROTECTED_FILES`; `--dry-run` возвращает `exit 0`, печатает конфликт и меняет `0` файлов; `sync` без `--force` сохраняет `E2E-custom-rule` в `10-conventions.mdc`, создаёт ровно `1` конфликт `10-conventions.mdc.l1dder-new` и печатает его путь; `--force` обновляет файл, обновляет sha256 в манифесте и удаляет `*.l1dder-new` (`0` оставшихся) | US-1 |
+| **E2** | Замок от даунгрейда, честное направление версии и `skillsOnly` | В песочнице `E2E-version-guard`: `init --yes` → выставить в `config.json` `version = "9.9.9"` → `sync --yes` (без `--force`) → `sync --force --yes` → выставить `version = "1.2.0"` → `update --skills --yes` → проверить `config.json` и `.l1dder-manifest.json` | Даунгрейд без `--force` возвращает `exit 1`, выводит ошибку с `npx l1dder@latest update` и меняет `0` файлов; с `--force` возвращает `exit 0` и явно пишет «понижен»; `update --skills` сохраняет `config.json.version === "1.2.0"` и обновляет в манифесте только ключи `skills/**` | US-1 |
+| **E3** | Разделение словарей, автомиграция со старого проекта и сайт | В песочнице `E2E-glossary-migration` без `.l1dder-manifest.json`: положить старый `l1dder/GLOSSARY.md` (стандартные разделы + пользовательский `## E2E-Термин-Проекта`) + кастомный `30-tech-stack.mdc` → `sync --dry-run --yes` → `sync --yes` → `doctor` → на корне репо `make test-e2e && make site-gate` | `--dry-run` показывает перенос `1` пользовательского раздела и меняет `0` файлов; реальный `sync` переносит `## E2E-Термин-Проекта` в корневой `GLOSSARY.md` (ровно `1` раз, без дублей), создаёт `l1dder/METHODOLOGY-GLOSSARY.md`, удаляет старый `l1dder/GLOSSARY.md`, не создаёт `*.l1dder-new` (`conflicts = 0`) и сохраняет `30-tech-stack.mdc`; `doctor` даёт `exit 0` (`0 fail`, `0 warn` по словарю); `make test-e2e` и `make site-gate` зелёные, `/glossary` и `/en/glossary` на месте | US-2 |
+| **E4** | Похудение `20-workflow.mdc`, заголовки `DO NOT EDIT` и чистота ссылок (RU/EN) | В песочницах `E2E-agents-ru` и `E2E-agents-en`: `init --lang ru --agents all --yes` и `init --lang en --agents all --yes` → аудит копий правил во всех 7 агентах → проверка длины `20-workflow.mdc` → `Grep` по `assets/i18n/{ru,en}/` | `20-workflow.mdc` на RU и EN имеет `< 110` строк (экономия `≥ 50%`); все генерируемые копии правил (`.cursor/rules/l1dder/*.mdc`, `.claude/rules/l1dder/*.md`, Windsurf, Cline/Roo, `AGENTS.md`, `CLAUDE.md`, Copilot) содержат `GENERATED BY npx l1dder@latest sync — DO NOT EDIT`, а YAML frontmatter в `.cursor/rules/l1dder/*.mdc` валиден; `0` ссылок на `l1dder/GLOSSARY.md` и `0` голых `npx l1dder sync` в `assets/i18n/{ru,en}/` | US-3, US-4 |
+| **E5** | Живой прогон обновлённых скиллов агентом в песочнице (на Grok 4.7) | В песочнице `E2E-live-skills` с новой установкой L1DDER и тестовой UI-идеей `E2E-IDEA-001` запустить живого субагента на Grok 4.7: проход `/l1-feature` до `⛔ СТОП`, затем после «ок» до Exit Gate + проверка `retro` | Агент начинает разбор с простого объяснения «какую проблему решаем → какое решение предлагаем», предлагает опцию `prototype/UI.md`, в Exit Gate показывает точечный `git add <пути>` и ждёт «ок» (не коммитит молча и не зовёт `git add .`), а в `retro` направляет проектные правки только в `30-tech-stack.mdc` / `40-skills-router.mdc` | US-3, US-4 |
 
 ---
 

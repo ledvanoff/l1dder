@@ -1,13 +1,20 @@
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { createHash } from "node:crypto";
+import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 
-import { L1DDER_MARKER_BEGIN, L1DDER_MARKER_END, syncAgentIntegrations } from "./agents.js";
+import {
+  L1DDER_MARKER_BEGIN,
+  L1DDER_MARKER_END,
+  renderAgentFilesMap,
+  syncAgentIntegrations,
+} from "./agents.js";
 import { loadLanguageAssets, resolveAssetsDir } from "./assets.js";
 import type {
   AgentId,
   DoctorCheck,
   DoctorReport,
   L1dderConfig,
+  L1dderManifest,
   Language,
   SkillsManifest,
   SyncOutcome,
@@ -15,6 +22,57 @@ import type {
 import { SUPPORTED_AGENTS, SUPPORTED_LANGUAGES } from "./types.js";
 
 export const CONFIG_FILENAME = "config.json";
+export const MANIFEST_FILENAME = ".l1dder-manifest.json";
+
+function sha256Hex(content: string): string {
+  return createHash("sha256").update(content, "utf8").digest("hex");
+}
+
+function readManifest(projectDir: string, rootDir: string): L1dderManifest | null {
+  const manifestPath = join(projectDir, rootDir, MANIFEST_FILENAME);
+  if (!existsSync(manifestPath)) return null;
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(readFileSync(manifestPath, "utf-8"));
+  } catch {
+    throw new Error(`Invalid ${rootDir}/${MANIFEST_FILENAME}: not JSON`);
+  }
+  if (typeof parsed !== "object" || parsed === null) {
+    throw new Error(`Invalid ${rootDir}/${MANIFEST_FILENAME}`);
+  }
+  const record = parsed as { version?: unknown; files?: unknown };
+  if (record.version !== 1 || typeof record.files !== "object" || record.files === null) {
+    throw new Error(`Invalid ${rootDir}/${MANIFEST_FILENAME}`);
+  }
+  const files: Record<string, string> = {};
+  for (const key of Object.keys(record.files)) {
+    const value = (record.files as Record<string, unknown>)[key];
+    if (typeof value !== "string") {
+      throw new Error(`Invalid ${rootDir}/${MANIFEST_FILENAME}: files["${key}"] is not a string`);
+    }
+    files[key] = value;
+  }
+  return { version: 1, files };
+}
+
+function writeManifest(
+  projectDir: string,
+  rootDir: string,
+  files: Readonly<Record<string, string>>,
+): void {
+  const sorted: Record<string, string> = {};
+  for (const key of Object.keys(files).sort()) {
+    const hash = files[key];
+    if (hash !== undefined) sorted[key] = hash;
+  }
+  const manifestPath = join(projectDir, rootDir, MANIFEST_FILENAME);
+  mkdirSync(dirname(manifestPath), { recursive: true });
+  writeFileSync(
+    manifestPath,
+    `${JSON.stringify({ version: 1, files: sorted }, null, 2)}\n`,
+    "utf-8",
+  );
+}
 
 function readPackageVersion(): string {
   try {
@@ -168,6 +226,8 @@ export function runProjectSync(options: {
   readonly force: boolean;
   readonly updateGitignore: boolean;
   readonly skillsOnly?: boolean | undefined;
+  readonly dryRun?: boolean | undefined;
+  readonly targetVersion?: string | undefined;
 }): SyncOutcome {
   const {
     projectDir,
@@ -177,19 +237,34 @@ export function runProjectSync(options: {
     force,
     updateGitignore,
     skillsOnly = false,
+    dryRun = false,
+    targetVersion = PACKAGE_VERSION,
   } = options;
 
-  const config: L1dderConfig = {
-    version: PACKAGE_VERSION,
-    language,
-    rootDir,
-    agents,
-  };
-  writeProjectConfig(projectDir, config);
+  const existingConfig = readProjectConfig(projectDir, rootDir);
+  const previousVersion = existingConfig?.version ?? null;
+  const effectiveVersion = skillsOnly && existingConfig ? existingConfig.version : targetVersion;
+  if (!dryRun) {
+    const config: L1dderConfig = {
+      version: effectiveVersion,
+      language,
+      rootDir,
+      agents,
+    };
+    writeProjectConfig(projectDir, config);
+  }
+
+  const existingManifest = readManifest(projectDir, rootDir);
+  const manifestInitialized = existingManifest === null;
+  // A skills-only run must not drop core hashes recorded by the last full sync.
+  const nextManifestFiles: Record<string, string> = skillsOnly
+    ? { ...(existingManifest?.files ?? {}) }
+    : {};
 
   const shipped = loadLanguageAssets(language, rootDir);
   const created: string[] = [];
   const updated: string[] = [];
+  const conflicts: string[] = [];
   const preservedStack: string[] = [];
 
   for (const asset of shipped) {
@@ -202,13 +277,14 @@ export function runProjectSync(options: {
     const relToProject = `${rootDir}/${asset.relativePath}`;
     const absPath = join(projectDir, rootDir, asset.relativePath);
     const exists = existsSync(absPath);
+    const isCore = !asset.isStackFile;
 
     // Special smart-merge for skills.json: keep user's `stack` array while updating `l1dder` & `core`
     if (exists && asset.relativePath === "skills.json" && !force) {
       const currentRaw = readFileSync(absPath, "utf-8");
       const mergedRaw = mergeSkillsManifestJson(currentRaw, asset.content);
       if (mergedRaw !== currentRaw) {
-        writeFileSync(absPath, mergedRaw, "utf-8");
+        if (!dryRun) writeFileSync(absPath, mergedRaw, "utf-8");
         updated.push(relToProject);
       }
       preservedStack.push(relToProject);
@@ -220,38 +296,92 @@ export function runProjectSync(options: {
       continue;
     }
 
-    mkdirSync(dirname(absPath), { recursive: true });
+    const newPath = `${absPath}.l1dder-new`;
+    const relNewPath = `${relToProject}.l1dder-new`;
+
     if (!exists) {
-      writeFileSync(absPath, asset.content, "utf-8");
-      created.push(relToProject);
-    } else {
-      const current = readFileSync(absPath, "utf-8");
-      if (current !== asset.content) {
+      if (!dryRun) {
+        mkdirSync(dirname(absPath), { recursive: true });
         writeFileSync(absPath, asset.content, "utf-8");
-        updated.push(relToProject);
+        if (isCore && existsSync(newPath)) rmSync(newPath, { force: true });
       }
+      created.push(relToProject);
+      if (isCore) nextManifestFiles[asset.relativePath] = sha256Hex(asset.content);
+      continue;
     }
+
+    const current = readFileSync(absPath, "utf-8");
+    if (current === asset.content) {
+      if (isCore) nextManifestFiles[asset.relativePath] = sha256Hex(asset.content);
+      if (isCore && !dryRun && existsSync(newPath)) rmSync(newPath, { force: true });
+      continue;
+    }
+
+    if (!isCore) {
+      if (!dryRun) {
+        mkdirSync(dirname(absPath), { recursive: true });
+        writeFileSync(absPath, asset.content, "utf-8");
+      }
+      updated.push(relToProject);
+      continue;
+    }
+
+    const recorded = existingManifest?.files[asset.relativePath];
+    // A file that already differs, and was not the last copy we shipped, is the user's.
+    // Missing from the manifest counts too: we never shipped that bytes.
+    const conflict =
+      existingManifest !== null &&
+      !force &&
+      (recorded === undefined || recorded !== sha256Hex(current));
+
+    if (conflict) {
+      if (!dryRun) {
+        mkdirSync(dirname(newPath), { recursive: true });
+        writeFileSync(newPath, asset.content, "utf-8");
+      }
+      conflicts.push(relNewPath);
+      // Keep the recorded hash so the next sync without --force still protects this file.
+      if (recorded !== undefined) nextManifestFiles[asset.relativePath] = recorded;
+      continue;
+    }
+
+    if (!dryRun) {
+      mkdirSync(dirname(absPath), { recursive: true });
+      writeFileSync(absPath, asset.content, "utf-8");
+      if (existsSync(newPath)) rmSync(newPath, { force: true });
+    }
+    updated.push(relToProject);
+    nextManifestFiles[asset.relativePath] = sha256Hex(asset.content);
   }
 
-  if (updateGitignore && !skillsOnly) {
+  if (!dryRun) {
+    writeManifest(projectDir, rootDir, nextManifestFiles);
+  }
+
+  const scope = skillsOnly ? "skills-only" : "all";
+  if (!dryRun && updateGitignore && !skillsOnly) {
     ensureGitignoreBlock(projectDir);
   }
 
-  const agentFilesWritten = syncAgentIntegrations({
-    projectDir,
-    rootDir,
-    language,
-    agents,
-    scope: skillsOnly ? "skills-only" : "all",
-  });
+  const agentFilesWritten = dryRun
+    ? Array.from(
+        renderAgentFilesMap({ projectDir, rootDir, language, agents, scope }).keys(),
+      ).sort()
+    : syncAgentIntegrations({ projectDir, rootDir, language, agents, scope });
 
   return {
     rootDir,
     language,
     agents,
+    previousVersion,
+    targetVersion,
+    dryRun,
+    manifestInitialized,
     created,
     updated,
+    conflicts,
     preservedStack,
+    glossaryMigrated: null,
     agentFilesWritten,
   };
 }

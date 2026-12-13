@@ -55,13 +55,31 @@ export interface SkillsManifest {
   readonly stack: readonly ExternalSkillSource[];
 }
 
+/** Sorted sha256 ledger of shipped core files inside `<rootDir>/`. */
+export interface L1dderManifest {
+  readonly version: 1;
+  /** POSIX paths relative to `<rootDir>/` → sha256 hex of shipped content. */
+  readonly files: Readonly<Record<string, string>>;
+}
+
 export interface SyncOutcome {
   readonly rootDir: string;
   readonly language: Language;
   readonly agents: readonly AgentId[];
+  readonly previousVersion: string | null;
+  readonly targetVersion: string;
+  readonly dryRun: boolean;
+  readonly manifestInitialized: boolean;
   readonly created: readonly string[];
   readonly updated: readonly string[];
+  /** Paths of written (or planned, in dry-run) `*.l1dder-new` files. */
+  readonly conflicts: readonly string[];
   readonly preservedStack: readonly string[];
+  /** Populated by the glossary migration in TASK-07.02. */
+  readonly glossaryMigrated: {
+    readonly legacyRemoved: boolean;
+    readonly movedSections: readonly string[];
+  } | null;
   readonly agentFilesWritten: readonly string[];
 }
 
