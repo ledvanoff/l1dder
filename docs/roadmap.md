@@ -22,7 +22,7 @@
 
 | Очередь | ID спринта | ID фичи (`FEAT-NNN`) | ID идеи (`IDEA-NNN`) | Приоритет | Цель спринта | Прогресс задач | Статус спринта | Документ спринта |
 |:-------:|:----------:|:--------------------:|:--------------------:|:---------:|--------------|:--------------:|----------------|------------------|
-| **1 (CURRENT)** | [`SPRINT-07`](./sprints/SPRINT-07-battle-polish/README.md) | [`FEAT-008`](./backlog.md#feat-008) | [`IDEA-009`](./ideas.md#idea-009) | P0 | Безопасный `sync` с `.l1dder-manifest.json` и защитой от даунгрейда, разделение словарей с автомиграцией, гигиена `retro`/Doctor/скиллов, похудение `20-workflow.mdc` и правило простого объяснения фич | `1/4 (+ TASK-07.99)` | 🚧 реализация | [`SPRINT-07`](./sprints/SPRINT-07-battle-polish/README.md) |
+| **1 (CURRENT)** | [`SPRINT-07`](./sprints/SPRINT-07-battle-polish/README.md) | [`FEAT-008`](./backlog.md#feat-008) | [`IDEA-009`](./ideas.md#idea-009) | P0 | Безопасный `sync` с `.l1dder-manifest.json` и защитой от даунгрейда, разделение словарей с автомиграцией, гигиена `retro`/Doctor/скиллов, похудение `20-workflow.mdc` и правило простого объяснения фич | `2/4 (+ TASK-07.99)` | 🚧 реализация | [`SPRINT-07`](./sprints/SPRINT-07-battle-polish/README.md) |
 
 ---
 

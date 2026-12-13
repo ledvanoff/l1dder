@@ -90,7 +90,7 @@ description: Executes the next scheduled task TASK-NN.MM from the active sprint 
    - Пройди **каждый утверждённый сквозной сценарий** целиком в живом окружении/браузере с проверкой конкретных чисел и фактов (данные с префиксом `E2E-`; встретив форму входа/логина/2FA — остановись и попроси человека войти, пароли не подбирай).
    - Каждый ❌ занеси в таблицу «Найденные дефекты», исправь по `diagnosing-bugs` (`RED → GREEN`), прогони `make ci`, пересобери стенд и **выполни повторный прогон затронутых сценариев целиком до зелёного результата строго до Human UAT**.
 3. **Блок 3 (Обязательное обновление долгосрочной доки — Living Docs Sync + `retro`):**
-   - Проверь и обнови `docs/concept/vision.md`, `architecture.md`, `data-model.md`, `integrations.md`, `api-contracts.md` и доменный словарь (`l1dder/GLOSSARY.md`).
+   - Проверь и обнови `docs/concept/vision.md`, `architecture.md`, `data-model.md`, `integrations.md`, `api-contracts.md` и доменный словарь (корневой `GLOSSARY.md`).
    - Проверь и обнови `docs/specs/FEAT-NNN-<slug>/{requirements,design,tasks}.md` под фактический код.
    - **Ретроспектива среды агента (`retro`):** проанализируй, где в ходе спринта агент спотыкался (навигация, тайпчек, линтер, правила), и обнови `l1dder/rules/*.mdc` (запустив `npx l1dder sync`), `Makefile` или `docs/adrs/`.
 4. **Блок 4 (Предложение потестировать человеку — Human UAT):**

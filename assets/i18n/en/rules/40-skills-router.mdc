@@ -46,7 +46,7 @@ All project skills are managed declaratively via **`l1dder/skills.json`** (like 
 | Whole-repo scan for over-engineering and bloat (during `TASK-NN.99` Doctor Checklist) | `ponytail-audit` | `DietrichGebert/ponytail` | `l1dder/skills/ponytail-audit/SKILL.md` |
 | Harvesting `// shortcut:` and `// ponytail:` markers into a debt ledger (during `TASK-NN.99`) | `ponytail-debt` | `DietrichGebert/ponytail` | `l1dder/skills/ponytail-debt/SKILL.md` |
 | Decision-tree frontier interviewing (`❓ Q1 ➡️ Recommendation` in `/l1-idea` and `/l1-feature`) | `grilling` | `mattpocock/skills` | `l1dder/skills/grilling/SKILL.md` |
-| Active Ubiquitous Language modeling (`GLOSSARY.md`) and ADR authoring (`GLOSSARY-FORMAT.md`, `ADR-FORMAT.md`) | `domain-modeling` | `mattpocock/skills` | `l1dder/skills/domain-modeling/SKILL.md` |
+| Active Ubiquitous Language modeling (root `GLOSSARY.md`) and ADR authoring (`GLOSSARY-FORMAT.md`, `ADR-FORMAT.md`) | `domain-modeling` | `mattpocock/skills` | `l1dder/skills/domain-modeling/SKILL.md` |
 | Deep Modules, Seams, and the Deletion Test (`DEEPENING.md`, `DESIGN-IT-TWICE.md`) | `codebase-design` | `mattpocock/skills` | `l1dder/skills/codebase-design/SKILL.md` |
 | Vertical Red-Green TDD slices at Pre-agreed Test Seams (`tests.md`, `mocking.md`) | `tdd` | `mattpocock/skills` | `l1dder/skills/tdd/SKILL.md` |
 | 6-phase bug diagnosis with mandatory `RED Reproduction Gate` (`/l1-hotfix` & `/l1-task`) | `diagnosing-bugs` | `mattpocock/skills` | `l1dder/skills/diagnosing-bugs/SKILL.md` |

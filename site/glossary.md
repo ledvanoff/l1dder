@@ -4,6 +4,14 @@
 
 ---
 
+## Словарь методологии (`l1dder/METHODOLOGY-GLOSSARY.md`) и доменный словарь проекта (`GLOSSARY.md`)
+
+Это словарь **методологии L1DDER**. Он лежит в `l1dder/METHODOLOGY-GLOSSARY.md`, его обновляет CLI (`npx l1dder update` / `sync`). В проекте этот файл не правят.
+
+Доменный словарь проекта (Ubiquitous Language) живёт в корневом `GLOSSARY.md`. Его ведёт скилл `domain-modeling` по формату `l1dder/skills/domain-modeling/GLOSSARY-FORMAT.md`. CLI этот файл не трогает. Его создают на онбординге (`/l1-onboard`, этап 1 или 4), когда появляются первые термины предметной области.
+
+---
+
 ## Концепт (`docs/concept/`)
 
 Базовый долгосрочный фундамент проекта: что строится, для кого и как устроено системно (`idea.md`, `vision.md`, `architecture.md`, `data-model.md`, `integrations.md`, `api-contracts.md`).

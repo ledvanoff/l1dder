@@ -92,7 +92,7 @@ describe.each(["ru", "en"] as const)("CHORE-NNN in templates, rules and glossary
 
   it.each([
     "rules/20-workflow.mdc",
-    "GLOSSARY.md",
+    "METHODOLOGY-GLOSSARY.md",
     "templates/roadmap/roadmap-template.md",
     "skills/l1-hotfix/SKILL.md",
   ])("names /l1-chore as a Roadmap Gate exception and drops 'the only exception' in %s", (path) => {
@@ -113,7 +113,7 @@ describe.each(["ru", "en"] as const)("CHORE-NNN in templates, rules and glossary
   });
 
   it("explains chores in the glossary in plain words and lists the chore log as the 4th backlog section", () => {
-    const glossary = asset(language, "GLOSSARY.md");
+    const glossary = asset(language, "METHODOLOGY-GLOSSARY.md");
     const start = glossary.indexOf(phrases[language].glossaryArticle);
     expect(start).toBeGreaterThan(-1);
     const article = glossary.slice(start, glossary.indexOf("\n## ", start + 1));

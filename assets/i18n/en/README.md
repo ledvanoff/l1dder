@@ -14,7 +14,7 @@ l1dder/
 ├── user-guide/             # 📖 VIBE-CODER FRIENDLY GUIDE (with visual Mermaid diagrams!)
 ├── evolution/              # 🧬 DOGFOODING & EVOLUTION: METHODOLOGY-RULES.md, WORKLOG-CHANGELOG.md, HANDOFF.md
 ├── METHODOLOGY.md          # Complete L1DDER specification: artifacts, flows, Roadmap Gate, Doctor Checklist
-├── GLOSSARY.md             # Domain glossary & status models
+├── METHODOLOGY-GLOSSARY.md # Methodology glossary (project domain terms live in the root GLOSSARY.md)
 ├── rules/                  # Core & Stack rules (00..40-*.mdc)
 ├── skills/                 # Control skills (/l1-*) + engineering discipline skills (ponytail-*)
 ├── templates/              # Templates with ID Passports for concept, ideas, backlog, roadmap, specs, sprints, tasks

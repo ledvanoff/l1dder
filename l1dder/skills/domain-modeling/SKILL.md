@@ -9,12 +9,11 @@ Actively build and sharpen the project's domain model as you design. This is the
 
 ## File structure
 
-In L1DDER repositories, the domain glossary lives in `l1dder/GLOSSARY.md` (and `docs/concept/`) and ADRs live in `docs/adrs/`:
+In L1DDER repositories, the project domain glossary lives in the root `GLOSSARY.md` (format `GLOSSARY-FORMAT.md`; the CLI never touches it) and ADRs live in `docs/adrs/`. Framework terms live in `l1dder/METHODOLOGY-GLOSSARY.md` and are not part of this glossary:
 
 ```
 /
-├── l1dder/
-│   └── GLOSSARY.md
+├── GLOSSARY.md
 ├── docs/
 │   └── adrs/
 │       ├── ADR-0001-event-sourced-orders.md

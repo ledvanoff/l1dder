@@ -141,7 +141,7 @@ describe.each(["ru", "en"] as const)("/l1-sprint in rules, glossary, l1-planning
     "rules/00-methodology.mdc",
     "rules/20-workflow.mdc",
     "rules/40-skills-router.mdc",
-    "GLOSSARY.md",
+    "METHODOLOGY-GLOSSARY.md",
     "skills/l1-planning/SKILL.md",
   ])("names /l1-sprint as the default path alongside /l1-task in %s", (path) => {
     const text = readAsset(language, path);

@@ -10,7 +10,7 @@ argument-hint: "[change description | handoff]"
 > 1. **Правило двух согласований (`⛔ СТОП №1` после плана и `⛔ СТОП №2` после самопроверки перед записью в чейнджлог).**
 > 2. **Опрос развилок по `grilling` (`❓ Q1 ➡️ Рекомендация`).**
 > 3. **Фильтр `ponytail` (6-ступенчатая лестница + `Deletion beats addition` + 2-строчный футер `Ponytail skipped / Risk`).**
-> 4. **Глубокие модули `codebase-design` (`Deletion Test`) и единый словарь `domain-modeling` (`l1dder/GLOSSARY.md`).**
+> 4. **Глубокие модули `codebase-design` (`Deletion Test`) и словарь методологии (`l1dder/METHODOLOGY-GLOSSARY.md`).**
 
 ---
 
@@ -43,7 +43,7 @@ argument-hint: "[change description | handoff]"
    - **Цель изменения:** 1 предложение.
    - **Оценка `BREAKING CHANGES` (Ломающие изменения):** явно укажи, ломает ли это изменение обратную совместимость (`Да: [что именно и как мигрировать]` / `Нет`).
    - **Фильтр `ponytail`:** что переиспользуем из текущих правил и от каких лишних усложнений отказываемся.
-   - **Список файлов по Матрице полной синхронизации (`Single Change = Full Sync`):** какие именно файлы в `l1dder/rules/`, `l1dder/skills/`, `l1dder/templates/`, `l1dder/METHODOLOGY.md`, `l1dder/GLOSSARY.md`, `l1dder/user-guide/`, `assets/releases.json`, `CHANGELOG.md` трогаем.
+   - **Список файлов по Матрице полной синхронизации (`Single Change = Full Sync`):** какие именно файлы в `l1dder/rules/`, `l1dder/skills/`, `l1dder/templates/`, `l1dder/METHODOLOGY.md`, `l1dder/METHODOLOGY-GLOSSARY.md`, `l1dder/user-guide/`, `assets/releases.json`, `CHANGELOG.md` трогаем.
 4. ⛔ **СТОП №1:** Спроси: *«План доработки `L1DDER` готов. Вносим изменения (ок / правки)?»* Не меняй файлы до слова «ок».
 
 ---
@@ -53,7 +53,7 @@ argument-hint: "[change description | handoff]"
 1. Внеси изменения строго в согласованный список файлов внутри `l1dder/`.
 2. **Железное правило синхронизации скиллов и правил агентов:**
    - После правки файлов в `l1dder/skills/` или `l1dder/rules/` запусти `npx l1dder sync` (или обнови копии в папках активных агентов `.cursor/`, `.claude/`, `.agents/`, `.windsurf/`, `.github/`), чтобы все агенты получили актуальные правила.
-   - Если появился новый термин — он синхронно добавляется в `l1dder/GLOSSARY.md` (`domain-modeling`).
+   - Если появился новый термин методологии — он синхронно добавляется в `l1dder/METHODOLOGY-GLOSSARY.md`. Доменные термины продукта пишутся в корневой `GLOSSARY.md` (`domain-modeling`).
 
 ---
 

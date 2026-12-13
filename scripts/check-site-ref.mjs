@@ -12,7 +12,7 @@ function git(...args) {
 }
 
 // Site pages are built from these files, see scripts/sync-site-docs.mjs.
-const DOCS_PAGE_SOURCES = /^assets\/i18n\/(ru|en)\/(user-guide\/|METHODOLOGY\.md$|GLOSSARY\.md$)/;
+const DOCS_PAGE_SOURCES = /^assets\/i18n\/(ru|en)\/(user-guide\/|METHODOLOGY\.md$|METHODOLOGY-GLOSSARY\.md$)/;
 
 const ref = process.argv[2] ?? "HEAD";
 const latestTag = git("tag", "--list", "v*", "--sort=-v:refname").split("\n")[0];

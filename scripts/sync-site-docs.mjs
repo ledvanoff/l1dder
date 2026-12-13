@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Syncs the canonical RU and EN user-guide, METHODOLOGY.md, and GLOSSARY.md
+ * Syncs the canonical RU and EN user-guide, METHODOLOGY.md, and METHODOLOGY-GLOSSARY.md
  * from `assets/i18n/{ru,en}/` into the VitePress `site/` pages, rewriting
  * internal markdown links so VitePress cleanUrls work seamlessly.
  */
@@ -31,7 +31,7 @@ function syncLang(lang, siteSubdir, prefix) {
     ["user-guide/02-FLOWS-IN-DETAIL.md", "flows.md"],
     ["user-guide/03-CHEATSHEET.md", "cheatsheet.md"],
     ["METHODOLOGY.md", "methodology.md"],
-    ["GLOSSARY.md", "glossary.md"],
+    ["METHODOLOGY-GLOSSARY.md", "glossary.md"],
   ];
 
   for (const [srcRel, destRel] of mappings) {

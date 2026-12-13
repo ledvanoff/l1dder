@@ -26,7 +26,7 @@ description: Brainstorms, refines, and registers product or technical ideas into
 
 Вызови инструмент `Read` для файлов:
 1. `docs/ideas.md` *(если файла ещё нет — прочитай `l1dder/templates/ideas/ideas-template.md`)*.
-2. `docs/concept/idea.md` + `l1dder/GLOSSARY.md` *(чтобы знать контекст и единый доменный словарь проекта)*.
+2. `docs/concept/idea.md` + корневой `GLOSSARY.md` *(чтобы знать контекст и единый доменный словарь проекта)*.
 
 ---
 

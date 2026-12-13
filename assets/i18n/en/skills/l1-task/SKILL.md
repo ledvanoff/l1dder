@@ -77,7 +77,7 @@ description: Executes the next scheduled task TASK-NN.MM from the active sprint 
    - Execute **every approved end-to-end scenario** in a live environment/browser verifying concrete numbers and facts (prefix test data with `E2E-`; if you hit a login/sign-in/2FA form, stop and ask the human to sign in — never guess passwords).
    - Log every ❌ in "Found Defects", fix via `diagnosing-bugs` (`RED → GREEN`), run `make ci`, rebuild, and **re-run all affected scenarios end-to-end until green strictly before Human UAT**.
 3. **Block 3 (Mandatory Living Docs Sync + `retro`):**
-   - Check and update `docs/concept/*` (`vision.md`, `architecture.md`, `data-model.md`, `integrations.md`, `api-contracts.md`) and `l1dder/GLOSSARY.md`.
+   - Check and update `docs/concept/*` (`vision.md`, `architecture.md`, `data-model.md`, `integrations.md`, `api-contracts.md`) and the root `GLOSSARY.md`.
    - Check and update `docs/specs/FEAT-NNN-<slug>/{requirements,design,tasks}.md` to match the actual implementation.
    - **Agent Environment Retro (`retro`):** update `l1dder/rules/*.mdc` (and run `npx l1dder sync`), `Makefile`, or `docs/adrs/`.
 4. **Block 4 (Human UAT Guide):**

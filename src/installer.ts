@@ -209,6 +209,117 @@ function mergeSkillsManifestJson(existingRaw: string, shippedRaw: string): strin
   }
 }
 
+/** Headings shipped before `/l1-sprint` was added to the Sprint article (v1.0–v1.3). */
+const HISTORICAL_METHODOLOGY_HEADINGS = [
+  "Sprint (`SPRINT-NN`)",
+  "Sprint (`SPRINT-NN`) & `Doctor Checklist` (`TASK-NN.99`)",
+];
+
+interface GlossarySection {
+  readonly heading: string;
+  readonly body: string;
+}
+
+function normalizeHeading(heading: string): string {
+  return heading
+    .replace(/[`*_~]/g, "")
+    .replace(/\s+/g, " ")
+    .trim()
+    .toLowerCase();
+}
+
+function parseGlossarySections(markdown: string): GlossarySection[] {
+  const sections: GlossarySection[] = [];
+  let heading: string | null = null;
+  let lines: string[] = [];
+  const flush = (): void => {
+    if (heading === null) return;
+    while (lines.length > 0 && lines[lines.length - 1]?.trim() === "") lines.pop();
+    while (lines.length > 0 && lines[lines.length - 1]?.trim() === "---") {
+      lines.pop();
+      while (lines.length > 0 && lines[lines.length - 1]?.trim() === "") lines.pop();
+    }
+    sections.push({ heading, body: lines.join("\n") });
+  };
+  for (const line of markdown.split(/\r?\n/)) {
+    const title = /^##\s+(.+)$/.exec(line)?.[1];
+    if (title !== undefined) {
+      flush();
+      heading = title.trim();
+      lines = [line];
+      continue;
+    }
+    if (heading !== null) lines.push(line);
+  }
+  flush();
+  return sections;
+}
+
+function methodologyHeadingSet(): Set<string> {
+  const headings = new Set<string>();
+  const assetsDir = resolveAssetsDir();
+  for (const lang of ["ru", "en"] as const) {
+    const path = join(assetsDir, "i18n", lang, "METHODOLOGY-GLOSSARY.md");
+    if (!existsSync(path)) continue;
+    for (const section of parseGlossarySections(readFileSync(path, "utf-8"))) {
+      headings.add(normalizeHeading(section.heading));
+    }
+  }
+  for (const heading of HISTORICAL_METHODOLOGY_HEADINGS) {
+    headings.add(normalizeHeading(heading));
+  }
+  return headings;
+}
+
+/**
+ * Move custom `##` sections from a legacy `<rootDir>/GLOSSARY.md` into the root
+ * domain glossary, then delete the legacy file. Standard methodology headings
+ * (RU, EN, and v1.0–v1.3) stay behind and are dropped with the old file.
+ */
+function migrateLegacyGlossary(options: {
+  readonly projectDir: string;
+  readonly rootDir: string;
+  readonly language: Language;
+  readonly dryRun: boolean;
+}): SyncOutcome["glossaryMigrated"] {
+  const legacyPath = join(options.projectDir, options.rootDir, "GLOSSARY.md");
+  if (!existsSync(legacyPath)) return null;
+
+  const standard = methodologyHeadingSet();
+  const custom = parseGlossarySections(readFileSync(legacyPath, "utf-8")).filter(
+    (section) => !standard.has(normalizeHeading(section.heading)),
+  );
+  const rootPath = join(options.projectDir, "GLOSSARY.md");
+  const alreadyThere = existsSync(rootPath)
+    ? new Set(
+        parseGlossarySections(readFileSync(rootPath, "utf-8")).map((section) =>
+          normalizeHeading(section.heading),
+        ),
+      )
+    : new Set<string>();
+  const toMove = custom.filter((section) => !alreadyThere.has(normalizeHeading(section.heading)));
+
+  if (!options.dryRun) {
+    if (toMove.length > 0) {
+      const block = toMove.map((section) => section.body).join("\n\n");
+      if (!existsSync(rootPath)) {
+        const title =
+          options.language === "ru"
+            ? "# Доменный словарь проекта (GLOSSARY)\n\n"
+            : "# Project Domain Glossary (GLOSSARY)\n\n";
+        writeFileSync(rootPath, `${title}${block}\n`, "utf-8");
+      } else {
+        const current = readFileSync(rootPath, "utf-8").replace(/\s*$/, "");
+        writeFileSync(rootPath, `${current}\n\n${block}\n`, "utf-8");
+      }
+    }
+    rmSync(legacyPath, { force: true });
+    rmSync(`${legacyPath}.l1dder-new`, { force: true });
+  }
+
+  return { legacyRemoved: true, movedSections: toMove.map((section) => section.heading) };
+}
+
 /**
  * Initialize, synchronize, or update `<rootDir>/` and all selected AI agent integrations.
  *
@@ -354,6 +465,12 @@ export function runProjectSync(options: {
     nextManifestFiles[asset.relativePath] = sha256Hex(asset.content);
   }
 
+  let glossaryMigrated: SyncOutcome["glossaryMigrated"] = null;
+  if (!skillsOnly) {
+    delete nextManifestFiles["GLOSSARY.md"];
+    glossaryMigrated = migrateLegacyGlossary({ projectDir, rootDir, language, dryRun });
+  }
+
   if (!dryRun) {
     writeManifest(projectDir, rootDir, nextManifestFiles);
   }
@@ -381,7 +498,7 @@ export function runProjectSync(options: {
     updated,
     conflicts,
     preservedStack,
-    glossaryMigrated: null,
+    glossaryMigrated,
     agentFilesWritten,
   };
 }
@@ -416,7 +533,7 @@ export function runProjectDoctor(projectDir: string, rootDir = "l1dder"): Doctor
 
   const requiredFrameworkFiles = [
     "METHODOLOGY.md",
-    "GLOSSARY.md",
+    "METHODOLOGY-GLOSSARY.md",
     "skills.json",
     "rules/00-methodology.mdc",
     "rules/10-conventions.mdc",
@@ -459,6 +576,17 @@ export function runProjectDoctor(projectDir: string, rootDir = "l1dder"): Doctor
         language === "ru"
           ? `Отсутствуют файлы в ${rootDir}/: ${missingFramework.join(", ")} (запусти npx l1dder update)`
           : `Missing files in ${rootDir}/: ${missingFramework.join(", ")} (run npx l1dder update)`,
+    });
+  }
+
+  if (existsSync(join(rootAbs, "GLOSSARY.md"))) {
+    checks.push({
+      id: "legacy-glossary",
+      status: "warn",
+      message:
+        language === "ru"
+          ? `Найден устаревший ${rootDir}/GLOSSARY.md. Запусти npx l1dder@latest update, чтобы перенести пользовательские термины в корневой GLOSSARY.md и удалить старый файл.`
+          : `Legacy ${rootDir}/GLOSSARY.md is still present. Run npx l1dder@latest update to move custom terms into the root GLOSSARY.md and remove the legacy file.`,
     });
   }
 

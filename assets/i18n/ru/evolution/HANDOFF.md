@@ -43,7 +43,7 @@
 |------|------|----------|
 | `l1dder/README.md` | Core | Входная страница пакета и инструкция CLI |
 | `l1dder/METHODOLOGY.md` | Core | Полное техническое описание `L1DDER` |
-| `l1dder/GLOSSARY.md` | Core | Словарь терминов и статусных моделей |
+| `l1dder/METHODOLOGY-GLOSSARY.md` | Core | Словарь терминов методологии (доменный словарь проекта — корневой `GLOSSARY.md`) |
 | `l1dder/user-guide/` | Core | **Пользовательский путеводитель для вайбкодера** (`README.md`, `01-QUICKSTART.md`, `02-FLOWS-IN-DETAIL.md`, `03-CHEATSHEET.md`) |
 | `l1dder/evolution/` | Meta | **Папка эволюции самой методологии:** `METHODOLOGY-RULES.md`, `WORKLOG-CHANGELOG.md`, `HANDOFF.md` |
 | `l1dder/rules/00-methodology.mdc` | Core | Стандарт сквозных ID, список скиллов `/l1-*`, структура `docs/` |

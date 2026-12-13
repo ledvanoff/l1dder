@@ -24,7 +24,7 @@ alwaysApply: true
      - **Risk:** `[1 line]`
   4. **Never cut:** validation at trust boundaries, error handling against data loss, security, memory cleanup, and explicit user requirements.
 - **Deep Modules (`codebase-design`):** maximize useful behavior behind a small, simple public interface (`Interface`) at a clean `Seam`. Apply the **Deletion Test** (delete pass-through wrappers; 1 adapter = speculative seam, 2 adapters = real seam).
-- **Ubiquitous Language (`domain-modeling`):** use identical domain terms across `l1dder/GLOSSARY.md`, `docs/concept/`, specs, modules, and tests.
+- **Ubiquitous Language (`domain-modeling`):** use identical domain terms across the root `GLOSSARY.md`, `docs/concept/`, specs, modules, and tests.
 
 ---
 

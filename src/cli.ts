@@ -735,6 +735,22 @@ function printOutcome(
     );
   }
 
+  if (outcome.glossaryMigrated !== null) {
+    const legacy = `${outcome.rootDir}/GLOSSARY.md`;
+    const moved = outcome.glossaryMigrated.movedSections;
+    const movedText =
+      moved.length === 0
+        ? ""
+        : isRu
+          ? ` В корневой GLOSSARY.md ${outcome.dryRun ? "будут перенесены" : "перенесены"} разделы: ${moved.join(", ")}.`
+          : ` ${outcome.dryRun ? "Sections that will move" : "Sections moved"} to the root GLOSSARY.md: ${moved.join(", ")}.`;
+    process.stdout.write(
+      isRu
+        ? `  • Старый ${legacy} ${outcome.dryRun ? "будет удалён" : "удалён"}.${movedText}\n`
+        : `  • Legacy ${legacy} ${outcome.dryRun ? "will be removed" : "was removed"}.${movedText}\n`,
+    );
+  }
+
   if (outcome.manifestInitialized && mode === "update") {
     process.stdout.write(
       isRu

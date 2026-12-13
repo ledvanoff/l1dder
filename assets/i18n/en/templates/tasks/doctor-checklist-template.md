@@ -40,7 +40,7 @@ Perform a complete technical audit of `SPRINT-NN` (`FEAT-NNN` ← `IDEA-NNN`), e
 - [ ] 2.5. Prefix test data with `E2E-`; write into external master systems only after human `"ok"`; list `E2E-` records for cleanup after UAT.
 
 ### Block 3. Mandatory Living Docs Sync & `retro`
-- [ ] 3.1. Update `docs/concept/{idea,vision,architecture,data-model,integrations,api-contracts}.md` and `l1dder/GLOSSARY.md`.
+- [ ] 3.1. Update `docs/concept/{idea,vision,architecture,data-model,integrations,api-contracts}.md` and the root `GLOSSARY.md`.
 - [ ] 3.2. Update `docs/specs/FEAT-NNN-<slug>/{requirements,design,tasks}.md` to match the actual implementation.
 - [ ] 3.3. Update `docs/adrs/` and `l1dder/rules/*.mdc` (and run `npx l1dder sync`) based on sprint lessons (`retro`).
 

@@ -46,7 +46,7 @@ alwaysApply: true
 | Полный аудит репозитория на оверинжиниринг и лишние обёртки (в рамках `TASK-NN.99` Doctor Checklist) | `ponytail-audit` | `DietrichGebert/ponytail` | `l1dder/skills/ponytail-audit/SKILL.md` |
 | Сбор всех комментариев `// shortcut:` и `// ponytail:` в реестр техдолга с проверкой триггеров апгрейда (в рамках `TASK-NN.99` Doctor Checklist) | `ponytail-debt` | `DietrichGebert/ponytail` | `l1dder/skills/ponytail-debt/SKILL.md` |
 | Стресс-тестирование идеи (`/l1-idea`) или спеки (`/l1-feature`) через дерево решений раундами (`❓ Q1 ... ➡️ Рекомендация`) | `grilling` | `mattpocock/skills` | `l1dder/skills/grilling/SKILL.md` |
-| Ведение единого доменного словаря (`Ubiquitous Language` в `GLOSSARY.md`) и фиксация ADR (`GLOSSARY-FORMAT.md`, `ADR-FORMAT.md`) | `domain-modeling` | `mattpocock/skills` | `l1dder/skills/domain-modeling/SKILL.md` |
+| Ведение единого доменного словаря (`Ubiquitous Language` в корневом `GLOSSARY.md`) и фиксация ADR (`GLOSSARY-FORMAT.md`, `ADR-FORMAT.md`) | `domain-modeling` | `mattpocock/skills` | `l1dder/skills/domain-modeling/SKILL.md` |
 | Проектирование глубоких модулей (`Deep Modules`), выбор публичных швов (`Seams`), `Deletion Test` (`DEEPENING.md`, `DESIGN-IT-TWICE.md`) | `codebase-design` | `mattpocock/skills` | `l1dder/skills/codebase-design/SKILL.md` |
 | Разработка через тестирование вертикальными срезами (`Red → Green`) по согласованным публичным швам (`tests.md`, `mocking.md`) | `tdd` | `mattpocock/skills` | `l1dder/skills/tdd/SKILL.md` |
 | 6-фазная диагностика сложных багов и регрессий с жёстким гейтом воспроизведения (`RED command first` — для `/l1-hotfix` и `/l1-task`) | `diagnosing-bugs` | `mattpocock/skills` | `l1dder/skills/diagnosing-bugs/SKILL.md` |

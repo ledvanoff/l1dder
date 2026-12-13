@@ -23,5 +23,5 @@ Any of the following **must** be listed in `breaking.ru` and `breaking.en` insid
 
 ## 2. Core vs Stack Separation
 
-- **`Core` (language-agnostic):** `00-methodology.mdc`, `10-conventions.mdc`, `20-workflow.mdc`, `skills/*`, `templates/*`, `METHODOLOGY.md`, `GLOSSARY.md`, `user-guide/*`.
+- **`Core` (language-agnostic):** `00-methodology.mdc`, `10-conventions.mdc`, `20-workflow.mdc`, `skills/*`, `templates/*`, `METHODOLOGY.md`, `METHODOLOGY-GLOSSARY.md`, `user-guide/*`.
 - **`Stack` (project-specific, preserved during `npx l1dder update` / `sync`):** `skills.json` (`"stack"` array), `30-tech-stack.mdc`, `40-skills-router.mdc`, `ci/*`.

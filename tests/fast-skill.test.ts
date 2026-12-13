@@ -264,7 +264,7 @@ describe.each(["ru", "en"] as const)("/l1-fast in rules 00, 20 and 40 (%s)", (la
 
 describe.each(["ru", "en"] as const)("/l1-fast in glossary, roadmap template and sibling skills (%s)", (language) => {
   it.each([
-    "GLOSSARY.md",
+    "METHODOLOGY-GLOSSARY.md",
     "templates/roadmap/roadmap-template.md",
     "skills/l1-task/SKILL.md",
     "skills/l1-hotfix/SKILL.md",
@@ -284,7 +284,7 @@ describe.each(["ru", "en"] as const)("/l1-fast in glossary, roadmap template and
   });
 
   it("explains /l1-fast, two chat stops and sprint rejection in the glossary", () => {
-    const glossary = asset(language, "GLOSSARY.md");
+    const glossary = asset(language, "METHODOLOGY-GLOSSARY.md");
     const start = glossary.indexOf(phrases[language].glossaryArticle);
     expect(start).toBeGreaterThan(-1);
     const article = glossary.slice(start, glossary.indexOf("\n## ", start + 1));

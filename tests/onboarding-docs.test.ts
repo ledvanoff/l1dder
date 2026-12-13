@@ -30,7 +30,7 @@ describe.each([
   });
 
   it("glossary defines the onboarding terms", () => {
-    const glossary = asset(language, "GLOSSARY.md");
+    const glossary = asset(language, "METHODOLOGY-GLOSSARY.md");
     for (const term of terms) expect(glossary).toContain(`**${term}**`);
   });
 });

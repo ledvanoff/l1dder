@@ -26,7 +26,7 @@
 ### Режим Б: Когда `l1dder/` лежит внутри продуктового проекта (Быстрый цикл через `/l1-evo`)
 Чтобы не смешивать продуктовый `docs/roadmap.md` приложения с правками самого фреймворка, точечная доработка методологии внутри продуктового проекта идёт через скилл **`/l1-evo`**, который **внутри себя воспроизводит полный микро-цикл `L1DDER`**:
 - **Фаза 1 (План + `grilling` + Фильтр `ponytail` → `⛔ СТОП №1`):** брейншторм с вопросами `❓ Q1 ➡️ Рекомендация`, проверка `Deletion Test` (не плодить лишние правила/файлы), явная оценка **есть ли `BREAKING CHANGES`**, и показ списка затрагиваемых файлов. Ожидание первого «ок».
-- **Фаза 2 (Реализация по Матрице полной синхронизации):** синхронная правка `l1dder/rules/`, `l1dder/skills/`, `l1dder/templates/`, `l1dder/METHODOLOGY.md`, `l1dder/GLOSSARY.md`, `l1dder/user-guide/` + запуск `npx l1dder sync`.
+- **Фаза 2 (Реализация по Матрице полной синхронизации):** синхронная правка `l1dder/rules/`, `l1dder/skills/`, `l1dder/templates/`, `l1dder/METHODOLOGY.md`, `l1dder/METHODOLOGY-GLOSSARY.md`, `l1dder/user-guide/` + запуск `npx l1dder sync`.
 - **Фаза 3 (Самопроверка `ponytail-review` + `code-review` → `⛔ СТОП №2`):** проверка целостности ссылок, совпадения копий скиллов и вывод обязательного 2-строчным футером `Ponytail skipped / Risk`. Ожидание второго «ок».
 - **Фаза 4 (Фиксация в `WORKLOG-CHANGELOG.md`, `CHANGELOG.md`, `assets/releases.json` и `HANDOFF.md`):** запись итерации и ломающих изменений.
 
@@ -40,7 +40,7 @@
   - `l1dder/rules/00-methodology.mdc`, `10-conventions.mdc`, `20-workflow.mdc`
   - `l1dder/skills/l1-*`, `ponytail*`, `mattpocock/skills`
   - `l1dder/templates/*`
-  - `l1dder/METHODOLOGY.md`, `l1dder/GLOSSARY.md`, `l1dder/user-guide/*`
+  - `l1dder/METHODOLOGY.md`, `l1dder/METHODOLOGY-GLOSSARY.md`, `l1dder/user-guide/*`
 - **Весь конкретный стек живёт ТОЛЬКО в изолированных файлах (`Stack`):**
   1. `l1dder/skills.json` (секция `"stack"`)
   2. `l1dder/rules/30-tech-stack.mdc`
@@ -57,6 +57,6 @@
 
 | Что меняется в методологии | Какие файлы обязательно обновить синхронно |
 |----------------------------|--------------------------------------------|
-| **Формат ID, статусы или переходы статусов** | 1. `l1dder/rules/00-methodology.mdc` и `20-workflow.mdc`<br/>2. Соответствующие `l1dder/skills/l1-*/SKILL.md`<br/>3. Шаблоны в `l1dder/templates/`<br/>4. `l1dder/GLOSSARY.md` и `l1dder/METHODOLOGY.md`<br/>5. `l1dder/user-guide/` + запись в `breaking` в `assets/releases.json` |
+| **Формат ID, статусы или переходы статусов** | 1. `l1dder/rules/00-methodology.mdc` и `20-workflow.mdc`<br/>2. Соответствующие `l1dder/skills/l1-*/SKILL.md`<br/>3. Шаблоны в `l1dder/templates/`<br/>4. `l1dder/METHODOLOGY-GLOSSARY.md` и `l1dder/METHODOLOGY.md`<br/>5. `l1dder/user-guide/` + запись в `breaking` в `assets/releases.json` |
 | **Шаги внутри скилла `/l1-*` или `ponytail*`** | 1. `l1dder/skills/<skill>/SKILL.md` (в `ru` и `en`)<br/>2. `l1dder/rules/20-workflow.mdc`<br/>3. `l1dder/user-guide/02-FLOWS-IN-DETAIL.md` + запуск `npx l1dder sync` |
 | **Новая версия npm-пакета `l1dder`** | 1. Добавить запись наверх `assets/releases.json` (`version`, `date`, `summary`, `changes`, `breaking` на `ru` и `en`)<br/>2. `assets/i18n/{ru,en}/evolution/WORKLOG-CHANGELOG.md`<br/>3. Запустить `make release` (`package.json` и `CHANGELOG.md` обновятся автоматически!) |

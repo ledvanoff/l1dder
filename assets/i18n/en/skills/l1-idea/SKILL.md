@@ -26,7 +26,7 @@ description: Brainstorms, refines, and registers product or technical ideas into
 
 Use `Read` on:
 1. `docs/ideas.md` *(if missing, read `l1dder/templates/ideas/ideas-template.md`)*.
-2. `docs/concept/idea.md` + `l1dder/GLOSSARY.md` *(for project context and domain vocabulary)*.
+2. `docs/concept/idea.md` + the root `GLOSSARY.md` *(for project context and domain vocabulary)*.
 
 ---
 

@@ -66,7 +66,7 @@ describe("check-site-ref", () => {
   it.each([
     "assets/i18n/ru/user-guide/01-QUICKSTART.md",
     "assets/i18n/en/METHODOLOGY.md",
-    "assets/i18n/ru/GLOSSARY.md",
+    "assets/i18n/ru/METHODOLOGY-GLOSSARY.md",
   ])("allows docs page source %s", (file) => {
     const { repo, commit } = prepareRepo();
     commit(file);

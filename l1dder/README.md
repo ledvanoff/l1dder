@@ -14,7 +14,7 @@ l1dder/
 ├── user-guide/             # 📖 ПОНЯТНЫЙ ПУТЕВОДИТЕЛЬ ДЛЯ ЧЕЛОВЕКА (Vibe-Coder Friendly, со схемами!)
 ├── evolution/              # 🧬 САМОРАЗВИТИЕ МЕТОДОЛОГИИ: правила доработки, WORKLOG-CHANGELOG.md и HANDOFF.md
 ├── METHODOLOGY.md          # Цельное описание L1DDER: артефакты, потоки, Roadmap Gate, Doctor Checklist
-├── GLOSSARY.md             # Словарь терминов и статусных моделей
+├── METHODOLOGY-GLOSSARY.md # Словарь терминов методологии (доменный словарь проекта — корневой GLOSSARY.md)
 ├── rules/                  # Правила процесса и стека (Core + Stack)
 ├── skills/                 # Управляющие скиллы (/l1-*) + скиллы инженерной дисциплины (ponytail-*)
 ├── templates/              # Шаблоны с ID Passport для концепта, банка идей, бэклога, роадмапа, спек, спринтов и задач

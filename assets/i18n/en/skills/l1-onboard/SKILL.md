@@ -36,6 +36,7 @@ Stage specifics:
 - **Stage 3:** ask whether the system has external integrations and APIs. If not, do not create `integrations.md` and `api-contracts.md`. Record significant decisions as `docs/adrs/ADR-NNNN-<slug>.md`.
 - **Stage 5:** derive the stack from `architecture.md` and `data-model.md`: the platform and what the project already has come first. In `existing-code` mode the stack is a fact: read it from the configs (`package.json`, `tsconfig.json`, `pyproject.toml`, `go.mod`, `Makefile`) and the folder layout instead of choosing it again. After "ok", fill in the Technologies column of `architecture.md` and run `npx l1dder skills install` and `npx l1dder sync`.
 - **Stage 6:** write ideas with the `l1dder/templates/ideas/ideas-template.md` template and the status `📋 unrealized`. In `existing-code` mode, what already works can be marked `✅ realized`. Create the backlog, the roadmap and the `docs/README.md` navigator from the `l1dder/templates/` templates.
+- **Domain glossary:** the root `GLOSSARY.md` (format `l1dder/skills/domain-modeling/GLOSSARY-FORMAT.md`) is created at stage 1 or 4 when the first domain terms appear. The CLI never touches it. L1DDER framework terms live in `l1dder/METHODOLOGY-GLOSSARY.md` and are not edited in the project.
 
 ---
 

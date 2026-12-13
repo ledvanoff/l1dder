@@ -36,6 +36,7 @@ description: Onboards a new (from-scratch) or existing (existing-code) project o
 - **Этап 3:** спроси, есть ли у системы внешние интеграции и API. Если нет, `integrations.md` и `api-contracts.md` не создавай. Значимые решения оформи как `docs/adrs/ADR-NNNN-<slug>.md`.
 - **Этап 5:** стек выводи из `architecture.md` и `data-model.md`: сначала платформа и то, что уже есть в проекте. В режиме `existing-code` стек — это факт: выпиши его из конфигов (`package.json`, `tsconfig.json`, `pyproject.toml`, `go.mod`, `Makefile`) и структуры папок, а не выбирай заново. После «ок» заполни колонку «Технологии» в `architecture.md` и запусти `npx l1dder skills install` и `npx l1dder sync`.
 - **Этап 6:** идеи оформи по шаблону `l1dder/templates/ideas/ideas-template.md` со статусом `📋 нереализована`. В режиме `existing-code` уже работающее можно отметить `✅ реализована`. Бэклог, роадмап и навигатор `docs/README.md` создай по шаблонам `l1dder/templates/`.
+- **Доменный словарь:** корневой `GLOSSARY.md` (формат `l1dder/skills/domain-modeling/GLOSSARY-FORMAT.md`) создаётся на этапе 1 или 4, когда появляются первые термины предметной области. CLI этот файл не трогает. Термины методологии L1DDER лежат в `l1dder/METHODOLOGY-GLOSSARY.md` и в проекте не правятся.
 
 ---
 
