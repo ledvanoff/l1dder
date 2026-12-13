@@ -1,9 +1,13 @@
 ---
 name: l1-sprint
-description: Default path after /l1-planning — autonomously executes the entire active sprint SPRINT-NN at 1 (CURRENT) from end-to-end E2E scenario approval (STOP #1) through every task TASK-NN.01..K (with full plan.md, summary.md, TDD, ponytail, make ci, and per-task commits) and Blocks 1-3 of TASK-NN.99 (two-axis code-review, audit, green end-to-end E2E re-run, Living Docs Sync, retro), stopping at Human UAT (STOP #2) before cascading sprint closure. Use when the user invokes /l1-sprint.
+description: "Default path after /l1-planning — autonomously executes the entire active sprint SPRINT-NN at 1 (CURRENT) from end-to-end E2E scenario approval (STOP #1) through every task TASK-NN.01..K (with full plan.md, summary.md, TDD, ponytail, make ci, and per-task commits) and Blocks 1-3 of TASK-NN.99 (two-axis code-review, audit, green end-to-end E2E re-run, Living Docs Sync, retro), stopping at Human UAT (STOP #2) before cascading sprint closure. Use when the user invokes /l1-sprint."
 ---
 
 # L1DDER — Autonomous Sprint Execution (`/l1-sprint`)
+
+> **MODEL INSTRUCTION (HARD STOPS):** Autonomy applies **strictly between `⛔ STOP #1` and `⛔ STOP #2`** (inside Step 3 and Blocks 1–3 of Step 4). You MUST **end your turn and wait for an explicit `"ok"` from the human** at:
+> - `⛔ STOP #1` — before writing code (skipped **only** when resuming after an interruption with E2E scenarios already saved in `SPRINT README.md` and the sprint already `🚧 in-progress`);
+> - `⛔ STOP #2` (Human UAT) — **ALWAYS, including when resuming after an interruption**. Proceeding to Step 5 (writing `summary.md` for `TASK-NN.99`, marking the sprint `✅ realized`, or committing sprint closure) in the same turn without an explicit human `"ok"` is **STRICTLY FORBIDDEN**.
 
 ## What this command is for
 
@@ -34,7 +38,7 @@ If you want manual step-by-step control over every single task (with two stops p
 
 1. Check whether `docs/sprints/SPRINT-NN-<slug>/README.md` already has an approved End-to-End E2E scenarios section:
    - **If no scenarios exist yet:** design **3–5 maximally autonomous end-to-end E2E scenarios** using `l1dder/templates/tasks/doctor-e2e-scenarios-template.md` (multi-screen / multi-seam user journeys with concrete numbers and facts, test data prefixed with `E2E-`).
-   - **Resuming after an interruption (if scenarios are already saved in `README.md` and at least one task is `✅ realized` or `🚧 in-progress`):** inspect `git status` and `git log -n 10 --oneline`, **do not ask for a second `⛔ STOP #1`** — state briefly which task you are resuming and what is in `git status`, and go straight to Step 3.
+   - **Resuming after an interruption (if scenarios are already saved in `README.md` and the sprint is already `🚧 in-progress` or at least one task is `✅ realized` / `🚧 in-progress`):** inspect `git status` and `git log -n 10 --oneline`, **do not ask for a second `⛔ STOP #1`** — state briefly which task you are resuming and what is in `git status`, and go straight to Step 3.
 2. Show the `SPRINT-NN` kickoff summary in chat: the list of tasks to execute autonomously (`TASK-NN.01..K` + `TASK-NN.99`) and the end-to-end E2E scenarios table.
 3. ⛔ **STOP #1:** Ask: *"Approve these end-to-end E2E scenarios and start autonomous execution of `SPRINT-NN` (ok / edits)?"* — and wait for the answer. Do not change project files before `"ok"`.
 4. Right after `"ok"`, save the approved E2E scenarios table into `docs/sprints/SPRINT-NN-<slug>/README.md`, add ``| **Mode** | `/l1-sprint` |`` to the sprint passport, and mark `SPRINT-NN` and `FEAT-NNN` as `🚧 in-progress` (`SPRINT README.md`, `docs/backlog.md`, `docs/roadmap.md`, `docs/specs/FEAT-NNN-<slug>/requirements.md`).
@@ -85,7 +89,7 @@ As soon as all regular tasks are closed, proceed directly to `TASK-NN.99`:
    - automated end-to-end E2E results per scenario and the "Found Defects" table (what the agent found and already fixed);
    - a concise step-by-step Human UAT checklist;
    - 2-line `ponytail` footer: **Ponytail skipped** and **Risk**.
-6. ⛔ **STOP #2:** Ask: *"Autonomous execution of `SPRINT-NN` and automated E2E are complete. Please test using the steps above and reply 'ok' to close the sprint (or share feedback)."* — and wait. Do not close the sprint before `"ok"`.
+6. ⛔ **STOP #2 — END YOUR TURN HERE (DO NOT PROCEED TO STEP 5 IN THIS REPLY!):** Ask: *"Autonomous execution of `SPRINT-NN` and automated E2E are complete. Please test using the steps above and reply 'ok' to close the sprint (or share feedback)."* — and **immediately end your response** without creating `summary.md` for `TASK-NN.99` or closing the sprint until the human explicitly replies `"ok"`.
 7. **Triage human UAT feedback (if feedback arrives instead of `"ok"`):**
    - **Defect** (broken or diverges from spec/expectation) → log in "Found Defects", fix here (`RED → GREEN`), run `make ci`, re-run E2E until green, and return to `⛔ STOP #2`;
    - **New capability** (not in the spec) → do not implement in `TASK-NN.99`; ask the human whether to append to a related idea or create a new one via `/l1-idea`.
@@ -96,7 +100,7 @@ As soon as all regular tasks are closed, proceed directly to `TASK-NN.99`:
 
 Update all **6 files** strictly in order:
 1. **File 1 (`summary.md`):** create `docs/sprints/SPRINT-NN-<slug>/tasks/TASK-NN.99-doctor/summary.md` with all 5 passport IDs and ``| **Mode** | `/l1-sprint` |``.
-2. **File 2 (`docs/sprints/SPRINT-NN-<slug>/README.md`):** mark `TASK-NN.99` and `SPRINT-NN` as `✅ realized` and fill in section "4. Sprint Summary".
+2. **File 2 (`docs/sprints/SPRINT-NN-<slug>/README.md`):** mark `TASK-NN.99` and `SPRINT-NN` as `✅ realized` and fill in the Sprint Outcome section (section 5 in the template).
 3. **File 3 (`docs/specs/FEAT-NNN-<slug>/tasks.md` & `requirements.md`):** mark `[x]` on `FEAT-NNN.99`; if all sprints of `FEAT-NNN` are done, set `requirements.md` status to `✅ realized`.
 4. **File 4 (`docs/backlog.md`):** mark `TASK-NN.99` and `SPRINT-NN` as `✅ realized`; if all sprints of `FEAT-NNN` are closed, set `FEAT-NNN` to `✅ realized`.
 5. **File 5 (`docs/roadmap.md`):** move `SPRINT-NN` from `Delivery Queue` to "4. Completed Sprints", promote the next sprint to `1 (CURRENT)`, and update Active Pointer and Change History.

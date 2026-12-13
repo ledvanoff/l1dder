@@ -3,7 +3,7 @@
 > **Методология:** L1DDER (100% Dogfooding)
 > **Скиллы управления:** пополняется через `/l1-feature`, привязывается к спринтам через `/l1-planning`, статусы задач обновляются через `/l1-task` и `/l1-hotfix`.
 > **Источник истины по очерёдности:** [`docs/roadmap.md`](./roadmap.md)
-> **Последнее обновление:** 2026-12-12
+> **Последнее обновление:** 2026-12-13
 
 ---
 
@@ -17,7 +17,7 @@
 | [`FEAT-004`](#feat-004) | Пошаговый онбординг и свежие встроенные скиллы | [`IDEA-006`](./ideas.md#idea-006) | P1 | ✅ реализована | [`FEAT-004`](./specs/FEAT-004-step-by-step-onboarding/) | [`SPRINT-03`](./sprints/SPRINT-03-step-by-step-onboarding/README.md) |
 | [`FEAT-005`](#feat-005) | Команда `/l1-chore` для служебных правок вне роадмапа | [`IDEA-004`](./ideas.md#idea-004) | P2 | ✅ реализована | [`FEAT-005`](./specs/FEAT-005-chore-command/) | [`SPRINT-04`](./sprints/SPRINT-04-chore-command/README.md) |
 | [`FEAT-006`](#feat-006) | Режим `/l1-fast` и отклонение текущего спринта | [`IDEA-005`](./ideas.md#idea-005) | P2 | ✅ реализована | [`FEAT-006`](./specs/FEAT-006-fast-mode/) | [`SPRINT-05`](./sprints/SPRINT-05-fast-mode/README.md) |
-| [`FEAT-007`](#feat-007) | Автономный прогон спринта (`/l1-sprint`) и сквозные E2E-сценарии Doctor | [`IDEA-010`](./ideas.md#idea-010) | P0 | 🚧 реализация | [`FEAT-007`](./specs/FEAT-007-sprint-mode/) | [`SPRINT-06`](./sprints/SPRINT-06-sprint-mode/README.md) |
+| [`FEAT-007`](#feat-007) | Автономный прогон спринта (`/l1-sprint`) и сквозные E2E-сценарии Doctor | [`IDEA-010`](./ideas.md#idea-010) | P0 | ✅ реализована | [`FEAT-007`](./specs/FEAT-007-sprint-mode/) | [`SPRINT-06`](./sprints/SPRINT-06-sprint-mode/README.md) |
 
 ---
 
@@ -184,10 +184,10 @@
 | **Родительская идея** | [`IDEA-010`](./ideas.md#idea-010) |
 | **Папка спецификации** | [`docs/specs/FEAT-007-sprint-mode/`](./specs/FEAT-007-sprint-mode/) |
 | **Приоритет** | `P0` |
-| **Статус фичи** | `🚧 реализация` |
+| **Статус фичи** | `✅ реализована` |
 | **Назначенные спринты** | `SPRINT-06` |
 
-#### Спринт: `SPRINT-06` — Автономный режим `/l1-sprint` и сквозные E2E-сценарии в Doctor Checklist (`🚧 реализация`)
+#### Спринт: `SPRINT-06` — Автономный режим `/l1-sprint` и сквозные E2E-сценарии в Doctor Checklist (`✅ реализована`)
 - **ID спринта:** `SPRINT-06`
 - **Родительские ID:** `FEAT-007` → `IDEA-010`
 - **Документ спринта:** [`docs/sprints/SPRINT-06-sprint-mode/README.md`](./sprints/SPRINT-06-sprint-mode/README.md)
@@ -199,7 +199,7 @@
 | `FEAT-007.02` | `TASK-06.02` | Скилл `/l1-sprint` на RU и EN, регистрация в `skills.json`, `src/agents.ts` и `src/installer.ts` + контрактные и CLI-тесты | `feat` | ✅ реализована | [plan](./sprints/SPRINT-06-sprint-mode/tasks/TASK-06.02-sprint-skill/plan.md) | [summary](./sprints/SPRINT-06-sprint-mode/tasks/TASK-06.02-sprint-skill/summary.md) |
 | `FEAT-007.03` | `TASK-06.03` | Развилка `/l1-sprint` (по умолчанию) vs `/l1-task` (на ручнике) в `00/20/40`, `GLOSSARY.md`, `l1-planning`, `sprint-template.md` и сверка шагов `agent` для будущего релиза | `feat` | ✅ реализована | [plan](./sprints/SPRINT-06-sprint-mode/tasks/TASK-06.03-sprint-rules-and-planning/plan.md) | [summary](./sprints/SPRINT-06-sprint-mode/tasks/TASK-06.03-sprint-rules-and-planning/summary.md) |
 | `FEAT-007.04` | `TASK-06.04` | Документация `/l1-sprint` и сквозного E2E простым языком в `README.md`, `METHODOLOGY.md`, `user-guide/*`, `onboarding/*` и на сайте | `docs` | ✅ реализована | [plan](./sprints/SPRINT-06-sprint-mode/tasks/TASK-06.04-sprint-docs/plan.md) | [summary](./sprints/SPRINT-06-sprint-mode/tasks/TASK-06.04-sprint-docs/summary.md) |
-| `FEAT-007.99` | `TASK-06.99` | **Гигиена спринта и Doctor Checklist (E2E + UAT + Docs Sync)** *(Обязательная)*: автономные сквозные E2E-прогоны `/l1-sprint` и Doctor E2E в песочнице на 2 живых моделях | `chore` | 📋 запланирована | — | — |
+| `FEAT-007.99` | `TASK-06.99` | **Гигиена спринта и Doctor Checklist (E2E + UAT + Docs Sync)** *(Обязательная)*: автономные сквозные E2E-прогоны `/l1-sprint` и Doctor E2E в песочнице на 2 живых моделях | `chore` | ✅ реализована | [plan](./sprints/SPRINT-06-sprint-mode/tasks/TASK-06.99-doctor/plan.md) | [summary](./sprints/SPRINT-06-sprint-mode/tasks/TASK-06.99-doctor/summary.md) |
 
 ---
 

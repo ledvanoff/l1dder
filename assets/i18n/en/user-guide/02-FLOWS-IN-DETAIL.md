@@ -109,6 +109,8 @@ flowchart TB
     B1 --> B2 --> B3 --> B4 -->|"You test & reply 'ok'"| CLOSE
 ```
 
+If manual testing in Block 4 turns up a **defect**, the agent logs it in "Found Defects", fixes it here (`RED → GREEN`), re-runs E2E until green, and presents it again. If a **new capability** comes up (not in the spec), the agent keeps `.99` clean and suggests capturing it via `/l1-idea`.
+
 ---
 
 ## 🚑 Button 5: `/l1-hotfix` — Emergency Bug Fix Bypassing Roadmap

@@ -46,6 +46,7 @@ describe.each(["ru", "en"] as const)("/l1-sprint skill (%s)", (language) => {
   it("exists and explains its purpose (default path vs /l1-task manual mode) before Step 1", () => {
     expect(existsSync(assetPath(language, rel))).toBe(true);
     const text = readAsset(language, rel);
+    expect(text).toMatch(/^description: ".*STOP #1.*STOP #2.*"/m);
     const purposeIdx = text.indexOf(p.purpose);
     const step1Idx = text.indexOf(`${p.step} 1:`);
     expect(purposeIdx).toBeGreaterThan(-1);
@@ -118,6 +119,8 @@ describe.each(["ru", "en"] as const)("/l1-sprint skill (%s)", (language) => {
     expect(tail).toMatch(p.greenRerun);
     expect(tail).toMatch(p.uatTriage);
     expect(tail).toMatch(p.cascade6);
+    expect(text).toMatch(language === "ru" ? /СТРОГО ЗАПРЕЩЕНО/u : /STRICTLY FORBIDDEN/u);
+    expect(tail).toMatch(language === "ru" ? /КОНЕЦ ХОДА/u : /END YOUR TURN HERE/u);
   });
 });
 

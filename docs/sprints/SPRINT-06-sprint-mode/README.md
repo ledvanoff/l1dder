@@ -5,9 +5,9 @@
 | **ID спринта** | `SPRINT-06` |
 | **ID родительской фичи / спеки** | [`FEAT-007`](../../backlog.md#feat-007) ([`docs/specs/FEAT-007-sprint-mode/`](../../specs/FEAT-007-sprint-mode/)) |
 | **ID родительской идеи** | [`IDEA-010`](../../ideas.md#idea-010) |
-| **Позиция в Роадмапе** | [`docs/roadmap.md`](../../roadmap.md) (`1 (CURRENT)`) |
-| **Статус спринта** | `🚧 реализация` |
-| **Дата открытия / закрытия** | 2026-12-12 / — |
+| **Позиция в Роадмапе** | [`docs/roadmap.md`](../../roadmap.md) (`4. Завершённые спринты`) |
+| **Статус спринта** | `✅ реализована` |
+| **Дата открытия / закрытия** | 2026-12-12 / 2026-12-13 |
 
 ---
 
@@ -39,12 +39,12 @@
 | `TASK-06.02` | `FEAT-007.02` | Скилл `/l1-sprint` на RU и EN, регистрация в `skills.json`, `src/agents.ts` и `src/installer.ts` + контрактные и CLI-тесты | `feat` | ✅ реализована | [plan](tasks/TASK-06.02-sprint-skill/plan.md) | [summary](tasks/TASK-06.02-sprint-skill/summary.md) |
 | `TASK-06.03` | `FEAT-007.03` | Развилка `/l1-sprint` (по умолчанию) vs `/l1-task` (на ручнике) в `00/20/40`, `GLOSSARY.md`, `l1-planning`, `sprint-template.md` и сверка шагов `agent` для будущего релиза | `feat` | ✅ реализована | [plan](tasks/TASK-06.03-sprint-rules-and-planning/plan.md) | [summary](tasks/TASK-06.03-sprint-rules-and-planning/summary.md) |
 | `TASK-06.04` | `FEAT-007.04` | Документация `/l1-sprint` и сквозного E2E простым языком в `README.md`, `METHODOLOGY.md`, `user-guide/*`, `onboarding/*` и на сайте | `docs` | ✅ реализована | [plan](tasks/TASK-06.04-sprint-docs/plan.md) | [summary](tasks/TASK-06.04-sprint-docs/summary.md) |
-| `TASK-06.99` | `FEAT-007.99` | **Гигиена спринта и Doctor Checklist (E2E + UAT + Docs Sync)** *(Обязательная)*: автономные сквозные E2E-прогоны `/l1-sprint` и Doctor E2E в песочнице на 2 живых моделях | `chore` | 📋 запланирована | — | — |
+| `TASK-06.99` | `FEAT-007.99` | **Гигиена спринта и Doctor Checklist (E2E + UAT + Docs Sync)** *(Обязательная)*: автономные сквозные E2E-прогоны `/l1-sprint` и Doctor E2E в песочнице на 2 живых моделях | `chore` | ✅ реализована | [plan](tasks/TASK-06.99-doctor/plan.md) | [summary](tasks/TASK-06.99-doctor/summary.md) |
 
 ---
 
 ## 4. Итог спринта (заполняется после закрытия `TASK-06.99`)
 
-- **Что поставлено по `FEAT-007` (`IDEA-010`):** —
-- **Обновления в долгосрочной доке (`concept` / `rules` / `specs`):** —
-- **Новые идеи / техдолг, вынесенные в `docs/ideas.md` или `docs/backlog.md`:** —
+- **Что поставлено по `FEAT-007` (`IDEA-010`):** двуязычный скилл `/l1-sprint` (путь по умолчанию после `/l1-planning` с 23 скиллами в коробке, регистрация в CLI/агентах/`doctor`, явное возобновление после обрыва интернета и жёсткий стоп на `⛔ СТОП №2`), шаблон сквозных E2E-сценариев `doctor-e2e-scenarios-template.md`, обновлённый `doctor-checklist-template.md` (Блок 2, таблица «Найденные дефекты», защита логина/2FA, разбор замечаний UAT) и Ветка Б `l1-task`, развилка `/l1-sprint` vs `/l1-task` во всех правилах, словаре, `l1-planning`, `sprint-template.md`, гайдах и на сайте.
+- **Обновления в долгосрочной доке (`concept` / `rules` / `specs`):** обновлены `docs/concept/idea.md`, `docs/concept/data-model.md`, синхронизирована спека `docs/specs/FEAT-007-sprint-mode/`, исправлено 7 дефектов (`D1..D7`), найденных двухосевым `code-review` и живыми E2E-прогонами на `Composer 2.5 Fast` и `Gemini 3 Flash`.
+- **Новые идеи / техдолг, вынесенные в `docs/ideas.md` или `docs/backlog.md`:** новых нет; следующая идея в `Discovery Queue` — `IDEA-009` (пойдёт сразу через `/l1-sprint`).

@@ -148,18 +148,18 @@ alwaysApply: true
   3. Обнови счётчик прогресса задач спринта (например, `1/2 (+ TASK-01.99)`) в `docs/roadmap.md`.
 
 #### Ветка Б: Обязательная финальная задача спринта `TASK-NN.99` (`Doctor Checklist`)
-- **Фаза 1 (План Doctor Checklist + ⛔ СТОП №1):**
-  1. Создай `docs/sprints/SPRINT-NN-<slug>/tasks/TASK-NN.99-doctor/plan.md` по шаблону `l1dder/templates/tasks/doctor-checklist-template.md` с полным Паспортом ID (`TASK-NN.99`, `FEAT-NNN.99`, `SPRINT-NN`, `FEAT-NNN`, `IDEA-NNN`).
-  2. ⛔ **СТОП №1:** Покажи план ревизии спринта и жди «ок».
+- **Фаза 1 (План Doctor Checklist и E2E-сценарии + ⛔ СТОП №1):**
+  1. Создай `docs/sprints/SPRINT-NN-<slug>/tasks/TASK-NN.99-doctor/plan.md` по шаблону `l1dder/templates/tasks/doctor-checklist-template.md` с полным Паспортом ID (`TASK-NN.99`, `FEAT-NNN.99`, `SPRINT-NN`, `FEAT-NNN`, `IDEA-NNN`). Если в `SPRINT README.md` ещё нет утверждённой таблицы сквозных E2E-сценариев — включи 3–5 сценариев по `l1dder/templates/tasks/doctor-e2e-scenarios-template.md` в `plan.md`.
+  2. ⛔ **СТОП №1:** Покажи план ревизии спринта и сквозные E2E-сценарии и жди «ок».
 - **Фаза 2 и 3 (Выполнение 4 блоков Doctor Checklist + ⛔ СТОП №2):**
   1. **Блок 1 (Code & Repo Doctor):** запусти `make ci` (0 ошибок) + двухосевой `code-review` (`Standards` vs `Spec`) + `ponytail-audit` + `ponytail-debt`.
-  2. **Блок 2 (Agent E2E Verification):** запусти `make test-e2e` + пройди все сценарии спринта в живом окружении/браузере.
+  2. **Блок 2 (Сквозной E2E-прогон агентом):** запусти `make test-e2e` (если есть) + пройди все утверждённые сквозные сценарии с конкретными числами (данные `E2E-`; форма входа/2FA — остановиться и попросить человека войти); каждый ❌ → таблица «Найденные дефекты» → `RED → GREEN` → повторный зелёный прогон до Human UAT.
   3. **Блок 3 (Обязательное обновление долгосрочной доки — Living Docs Sync):**
      - Проверь и обнови `docs/concept/*` (`vision.md`, `architecture.md`, `data-model.md`, `integrations.md`, `api-contracts.md`).
      - Проверь и обнови `docs/specs/FEAT-NNN-<slug>/{requirements,design,tasks}.md`.
      - Проверь и обнови правила `l1dder/rules/*.mdc` (запусти `npx l1dder sync` для обновления правил агентов) и `docs/adrs/`.
   4. **Блок 4 (Human UAT):** напиши для человека пошаговый сценарий ручной проверки.
-  5. ⛔ **СТОП №2:** Покажи отчёт по Блокам 1–3 (со списком обновлённых файлов доки и результатами E2E) + сценарий Human UAT. Жди ручной проверки человеком и его явного «ок».
+  5. ⛔ **СТОП №2:** Покажи отчёт по Блокам 1–3 (со списком обновлённых файлов доки, результатами E2E и таблицей дефектов) + сценарий Human UAT. Жди ручной проверки человеком и его явного «ок» (дефект → починить здесь же; новая возможность → `/l1-idea`).
 - **Фаза 4 (Каскадное закрытие спринта после «ок» человека):**
   1. Создай `docs/sprints/SPRINT-NN-<slug>/tasks/TASK-NN.99-doctor/summary.md`.
   2. В `docs/sprints/SPRINT-NN-<slug>/README.md`: поставь `TASK-NN.99` и всему `SPRINT-NN` статус `✅ реализована`, заполни раздел «Итог спринта».

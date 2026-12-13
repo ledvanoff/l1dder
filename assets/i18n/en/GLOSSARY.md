@@ -55,7 +55,7 @@ Operational tracker containing:
 1. **Delivery Queue:** strict execution order for sprints (`SPRINT-NN`).
 2. **Discovery Queue:** strict grooming order for ideas (`IDEA-NNN`).
 
-**Roadmap Gate:** no feature or task may be executed in `/l1-task` unless it sits at position `1 (CURRENT)` in `docs/roadmap.md`. Exceptions: `/l1-hotfix` (an urgent product bug), `/l1-chore` (changes to the project itself that leave the product unchanged), and `/l1-fast` (a small product feature — **strictly human-invoked**, forbidden for the agent on its own initiative, and only while position `1 (CURRENT)` is empty).
+**Roadmap Gate:** no feature or task may be executed in `/l1-sprint` or `/l1-task` unless it sits at position `1 (CURRENT)` in `docs/roadmap.md`. Exceptions: `/l1-hotfix` (an urgent product bug), `/l1-chore` (changes to the project itself that leave the product unchanged), and `/l1-fast` (a small product feature — **strictly human-invoked**, forbidden for the agent on its own initiative, and only while position `1 (CURRENT)` is empty).
 
 ---
 
@@ -77,11 +77,12 @@ If the team decides to abandon the active sprint at `1 (CURRENT)`, it is rejecte
 
 ## Task (`TASK-NN.MM` ↔ `FEAT-NNN.MM`) & Two-Approval Rule
 
-An atomic unit of work inside a sprint executed via **`/l1-task`** with two mandatory stops:
-- **STOP #1:** after creating `plan.md` (before writing code).
-- **STOP #2:** after running DoD self-check (before writing `summary.md` and closing).
-
-In `/l1-fast`, both stops happen in chat — before the code (`⛔ STOP #1`) and after every check (`⛔ STOP #2`) — while `plan.md` and the other documents are written after the code with `Mode | /l1-fast`.
+An atomic unit of work inside a sprint:
+- In **`/l1-sprint` (default path)**, there are two stops per sprint: approving end-to-end E2E scenarios (`⛔ STOP #1`) and final Human UAT (`⛔ STOP #2`), while tasks `TASK-NN.01..K` run autonomously with full `plan.md` and `summary.md`.
+- In **`/l1-task` (manual mode)**, each task has two mandatory stops:
+  - **STOP #1:** after creating `plan.md` (before writing code).
+  - **STOP #2:** after running DoD self-check (before writing `summary.md` and closing).
+- In **`/l1-fast`**, both stops happen in chat — before the code (`⛔ STOP #1`) and after every check (`⛔ STOP #2`) — while `plan.md` and the other documents are written after the code with `Mode | /l1-fast`.
 
 ---
 

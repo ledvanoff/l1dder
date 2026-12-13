@@ -103,7 +103,7 @@ description: Executes the next scheduled task TASK-NN.MM from the active sprint 
 ### Фаза Б.4 — Каскадное закрытие спринта, фичи и идеи *(ТОЛЬКО после «ок» человека по Human UAT)*
 Выполни обновления строго в **6 файлах по списку**:
 1. **Файл 1 (`summary.md`):** Создай `docs/sprints/SPRINT-NN-<slug>/tasks/TASK-NN.99-doctor/summary.md` с полным паспортом ID.
-2. **Файл 2 (`docs/sprints/SPRINT-NN-<slug>/README.md`):** Поставь `TASK-NN.99` и всему спринту `SPRINT-NN` статус `✅ реализована`, заполни раздел «4. Итог спринта».
+2. **Файл 2 (`docs/sprints/SPRINT-NN-<slug>/README.md`):** Поставь `TASK-NN.99` и всему спринту `SPRINT-NN` статус `✅ реализована`, заполни раздел «Итог спринта».
 3. **Файл 3 (`docs/specs/FEAT-NNN-<slug>/tasks.md` и `requirements.md`):** Поставь `[x]` у `FEAT-NNN.99`. Если все спринты фичи `FEAT-NNN` завершены — в паспорте `requirements.md` поставь статус `✅ реализована`.
 4. **Файл 4 (`docs/backlog.md`):**
    - У `TASK-NN.99` и `SPRINT-NN` поставь статус `✅ реализована`.

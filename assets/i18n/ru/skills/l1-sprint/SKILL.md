@@ -1,9 +1,13 @@
 ---
 name: l1-sprint
-description: Default path after /l1-planning — autonomously executes the entire active sprint SPRINT-NN at 1 (CURRENT) from end-to-end E2E scenario approval (STOP #1) through every task TASK-NN.01..K (with full plan.md, summary.md, TDD, ponytail, make ci, and per-task commits) and Blocks 1-3 of TASK-NN.99 (two-axis code-review, audit, green end-to-end E2E re-run, Living Docs Sync, retro), stopping at Human UAT (STOP #2) before cascading sprint closure. Use when the user invokes /l1-sprint.
+description: "Default path after /l1-planning — autonomously executes the entire active sprint SPRINT-NN at 1 (CURRENT) from end-to-end E2E scenario approval (STOP #1) through every task TASK-NN.01..K (with full plan.md, summary.md, TDD, ponytail, make ci, and per-task commits) and Blocks 1-3 of TASK-NN.99 (two-axis code-review, audit, green end-to-end E2E re-run, Living Docs Sync, retro), stopping at Human UAT (STOP #2) before cascading sprint closure. Use when the user invokes /l1-sprint."
 ---
 
 # L1DDER — Автономный прогон спринта (`/l1-sprint`)
+
+> **ПРАВИЛО ДЛЯ МОДЕЛИ (ЖЕЛЕЗНЫЕ ОСТАНОВКИ):** Автономность действует **строго между `⛔ СТОП №1` и `⛔ СТОП №2`** (внутри Шага 3 и Блоков 1–3 Шага 4). Ты обязан **завершить свой ход и ждать явного «ок» человека** на:
+> - `⛔ СТОП №1` — перед началом кода (пропускается **только** при возобновлении после обрыва, когда E2E-сценарии уже записаны в `SPRINT README.md` и спринт уже в `🚧 реализация`);
+> - `⛔ СТОП №2` (Human UAT) — **ВСЕГДА, включая возобновление после обрыва**. Переходить к Шагу 5 (создавать `summary.md` для `TASK-NN.99`, переводить спринт в `✅ реализована` и делать коммит закрытия) в том же ответе без явного «ок» пользователя **СТРОГО ЗАПРЕЩЕНО**.
 
 ## Для чего эта команда
 
@@ -34,7 +38,7 @@ description: Default path after /l1-planning — autonomously executes the entir
 
 1. Проверь, есть ли в `docs/sprints/SPRINT-NN-<slug>/README.md` уже утверждённый раздел сквозных E2E-сценариев приёмки:
    - **Если сценариев ещё нет:** составь **3–5 максимально автономных сквозных E2E-сценариев** строго по шаблону `l1dder/templates/tasks/doctor-e2e-scenarios-template.md` (цепочка действий пользователя через несколько экранов/швов с конкретными числами и фактами, данные с префиксом `E2E-`).
-   - **Возобновление после обрыва (если сценарии уже записаны в `README.md` и есть задачи со статусом `✅ реализована` или `🚧 реализация`):** проверь `git status` и `git log -n 10 --oneline`, **повторный `⛔ СТОП №1` не нужен** — кратко напиши в чат, с какой задачи продолжаешь и что уже есть в `git status`, и сразу переходи к Шагу 3.
+   - **Возобновление после обрыва (если сценарии уже записаны в `README.md` и спринт уже в статусе `🚧 реализация` или есть задачи `✅ реализована` / `🚧 реализация`):** проверь `git status` и `git log -n 10 --oneline`, **повторный `⛔ СТОП №1` не нужен** — кратко напиши в чат, с какой задачи продолжаешь и что уже есть в `git status`, и сразу переходи к Шагу 3.
 2. Покажи в чате сводку старта `SPRINT-NN`: список задач к автономному выполнению (`TASK-NN.01..K` + `TASK-NN.99`) и таблицу сквозных E2E-сценариев.
 3. ⛔ **СТОП №1:** Спроси: *«Утверждаем сквозные E2E-сценарии и запускаем автономный прогон `SPRINT-NN` (ок / правки)?»* — и жди ответа. До слова «ок» файлы проекта не меняй.
 4. Сразу после «ок» запиши утверждённую таблицу сквозных E2E-сценариев в `docs/sprints/SPRINT-NN-<slug>/README.md`, добавь в паспорт спринта строку ``| **Режим** | `/l1-sprint` |`` и переведи `SPRINT-NN` и `FEAT-NNN` в статус `🚧 реализация` (`SPRINT README.md`, `docs/backlog.md`, `docs/roadmap.md`, `docs/specs/FEAT-NNN-<slug>/requirements.md`).
@@ -85,7 +89,7 @@ description: Default path after /l1-planning — autonomously executes the entir
    - результаты сквозного авто-E2E по каждому сценарию и таблицу «Найденные дефекты» (что нашёл и уже починил агент);
    - короткий пошаговый сценарий ручной проверки для человека (Human UAT);
    - 2-строчный футер `ponytail`: **Ponytail skipped** и **Risk**.
-6. ⛔ **СТОП №2:** Спроси: *«Автономный прогон `SPRINT-NN` и авто-E2E завершены. Протестируй результат по шагам выше и напиши "ок" для закрытия спринта (или замечания).»* — и жди ответа. До «ок» спринт не закрывай.
+6. ⛔ **СТОП №2 — КОНЕЦ ХОДА (НЕ ПЕРЕХОДИ К ШАГУ 5 В ЭТОМ ОТВЕТЕ!):** Спроси: *«Автономный прогон `SPRINT-NN` и авто-E2E завершены. Протестируй результат по шагам выше и напиши "ок" для закрытия спринта (или замечания).»* — и **немедленно заверши ответ**, не создавая `summary.md` для `TASK-NN.99` и не закрывая спринт до явного «ок» пользователя.
 7. **Разбор замечаний человека на UAT (если пришли замечания):**
    - **Дефект** (работает не так, как задумано или ожидалось) → строка в «Найденных дефектах», фикс здесь же (`RED → GREEN`), `make ci`, повторный зелёный E2E и возврат к `⛔ СТОП №2`;
    - **Новая возможность** (этого не было в спеке) → не реализуй в `TASK-NN.99`; спроси человека, дописать ли в похожую идею или оформить новую через `/l1-idea`.
@@ -96,7 +100,7 @@ description: Default path after /l1-planning — autonomously executes the entir
 
 Выполни обновления строго во всех **6 файлах по списку**:
 1. **Файл 1 (`summary.md`):** создай `docs/sprints/SPRINT-NN-<slug>/tasks/TASK-NN.99-doctor/summary.md` со всеми 5 ID паспорта и строкой ``| **Режим** | `/l1-sprint` |``.
-2. **Файл 2 (`docs/sprints/SPRINT-NN-<slug>/README.md`):** поставь `TASK-NN.99` и `SPRINT-NN` статус `✅ реализована`, заполни раздел «4. Итог спринта».
+2. **Файл 2 (`docs/sprints/SPRINT-NN-<slug>/README.md`):** поставь `TASK-NN.99` и `SPRINT-NN` статус `✅ реализована`, заполни раздел «Итог спринта» (раздел 5 в шаблоне).
 3. **Файл 3 (`docs/specs/FEAT-NNN-<slug>/tasks.md` и `requirements.md`):** поставь `[x]` у `FEAT-NNN.99`; если все спринты `FEAT-NNN` завершены — статус в `requirements.md` → `✅ реализована`.
 4. **Файл 4 (`docs/backlog.md`):** поставь `TASK-NN.99` и `SPRINT-NN` статус `✅ реализована`; если все спринты `FEAT-NNN` закрыты — `FEAT-NNN` → `✅ реализована`.
 5. **Файл 5 (`docs/roadmap.md`):** перенеси `SPRINT-NN` из `Delivery Queue` в «4. Завершённые спринты», сдвинь следующий спринт на `1 (CURRENT)` и обнови «Текущий фокус» и «Историю изменений».
