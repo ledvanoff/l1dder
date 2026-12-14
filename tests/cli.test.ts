@@ -565,6 +565,10 @@ describe("L1DDER CLI — Cursor, Claude Code & OpenAI Codex Installation", () =>
   it("HOTFIX-001 regression: docs site and user-guide have clean wording (no state.yml or матрёшка) and include GitHub links to ponytail and mattpocock/skills", () => {
     const siteRu = readFileSync(join(process.cwd(), "site/index.md"), "utf-8");
     const siteEn = readFileSync(join(process.cwd(), "site/en/index.md"), "utf-8");
+    const siteHome = readFileSync(
+      join(process.cwd(), "site/.vitepress/theme/components/L1Home.vue"),
+      "utf-8",
+    );
     const guideRu = readFileSync(
       join(process.cwd(), "assets/i18n/ru/user-guide/README.md"),
       "utf-8",
@@ -575,16 +579,18 @@ describe("L1DDER CLI — Cursor, Claude Code & OpenAI Codex Installation", () =>
     );
     const rootReadme = readFileSync(join(process.cwd(), "README.md"), "utf-8");
 
-    for (const content of [siteRu, siteEn, guideRu, guideEn, rootReadme]) {
+    for (const content of [siteRu, siteEn, siteHome, guideRu, guideEn, rootReadme]) {
       expect(content).not.toContain("state.yml");
       expect(content).not.toMatch(/матрёшк/iu);
       expect(content).not.toMatch(/Russian dolls/iu);
     }
 
-    for (const content of [siteRu, siteEn, rootReadme]) {
-      expect(content).toContain("https://github.com/DietrichGebert/ponytail");
-      expect(content).toContain("https://github.com/mattpocock/skills");
-    }
+    expect(siteRu).toContain('<L1Home lang="ru"');
+    expect(siteEn).toContain('<L1Home lang="en"');
+    expect(siteHome.match(/https:\/\/github\.com\/DietrichGebert\/ponytail/g)?.length).toBeGreaterThanOrEqual(2);
+    expect(siteHome.match(/https:\/\/github\.com\/mattpocock\/skills/g)?.length).toBeGreaterThanOrEqual(2);
+    expect(rootReadme).toContain("https://github.com/DietrichGebert/ponytail");
+    expect(rootReadme).toContain("https://github.com/mattpocock/skills");
   });
 
   it("HOTFIX-002 regression: never generates duplicate skill/command folders across agents and prunes stale duplicate directories on sync", () => {
