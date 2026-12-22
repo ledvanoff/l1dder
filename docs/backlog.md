@@ -282,3 +282,4 @@
 | `CHORE-003` | 2026-11-04 | `package-lock.json` держит версию релиза: раньше оставался на `1.0.0` и менялся при `npm install` в каждом новом клоне | `fix(release): keep package-lock.json on the released version` |
 | `CHORE-004` | 2026-11-04 | Порядок служебных правок и этот журнал | `chore(rules): add a chore flow and a CHORE-NNN journal` |
 | `CHORE-005` | 2026-11-07 | Добавлен `opencode` в список агентов догфудинг-синхронизации (`scripts/sync-root-l1dder.mjs`, `l1dder/config.json`) и `.claude/launch.json` в `.gitignore` | `chore(repo): add opencode to root sync agents and ignore .claude/launch.json` |
+| `CHORE-006` | 2026-12-22 | После релиза агент проверяет версию в npm и просит зеркало npmmirror обновиться: через зеркало `npx l1dder@latest` ставил `1.3.0` вместо `2.0.0`, без `/l1-sprint` | `chore(rules): check npm and sync npmmirror after a release` |
